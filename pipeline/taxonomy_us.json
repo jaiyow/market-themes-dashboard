@@ -1,0 +1,210 @@
+{
+  "market": "US",
+  "themes": [
+    {
+      "id": "ai-semis",
+      "name": "AI & Semiconductors",
+      "color": "#38bdf8",
+      "subthemes": [
+        {
+          "id": "ai-compute",
+          "name": "AI Compute & GPUs",
+          "tickers": ["NVDA", "AMD", "AVGO", "MRVL", "ARM", "QCOM", "INTC"]
+        },
+        {
+          "id": "semicap-foundry",
+          "name": "Semicap & Foundry",
+          "tickers": ["TSM", "ASML", "AMAT", "LRCX", "KLAC", "TER", "ENTG"]
+        },
+        {
+          "id": "optical-networking",
+          "name": "Optical & AI Networking",
+          "tickers": ["ANET", "COHR", "LITE", "CIEN", "CRDO", "ALAB", "FN"]
+        },
+        {
+          "id": "memory-servers",
+          "name": "Memory & AI Servers",
+          "tickers": ["MU", "WDC", "STX", "NTAP", "DELL", "SMCI", "CLS"]
+        }
+      ]
+    },
+    {
+      "id": "cloud-software",
+      "name": "Cloud & Enterprise Software",
+      "color": "#818cf8",
+      "subthemes": [
+        {
+          "id": "hyperscalers",
+          "name": "Hyperscalers & AI Platforms",
+          "tickers": ["MSFT", "GOOGL", "AMZN", "META", "ORCL", "IBM"]
+        },
+        {
+          "id": "cybersecurity",
+          "name": "Cybersecurity",
+          "tickers": ["CRWD", "PANW", "FTNT", "ZS", "NET", "OKTA", "S"]
+        },
+        {
+          "id": "data-devops",
+          "name": "Data, AI & DevOps Cloud",
+          "tickers": ["PLTR", "SNOW", "DDOG", "MDB", "NOW", "CRM", "GTLB"]
+        }
+      ]
+    },
+    {
+      "id": "power-energy",
+      "name": "Power Grid & Energy",
+      "color": "#f59e0b",
+      "subthemes": [
+        {
+          "id": "nuclear-ai-power",
+          "name": "Nuclear & AI Power Gen",
+          "tickers": ["VST", "CEG", "NRG", "GEV", "TLN", "CCJ", "OKLO"]
+        },
+        {
+          "id": "grid-cooling",
+          "name": "Electrical Grid & Cooling",
+          "tickers": ["VRT", "ETN", "PWR", "EME", "FIX", "HUBB", "NVT"]
+        },
+        {
+          "id": "oil-gas-lng",
+          "name": "Oil, Gas & LNG",
+          "tickers": ["XOM", "CVX", "COP", "EOG", "SLB", "LNG", "FANG"]
+        }
+      ]
+    },
+    {
+      "id": "defense-space",
+      "name": "Defense, Aero & Space",
+      "color": "#ef4444",
+      "subthemes": [
+        {
+          "id": "defense-drones",
+          "name": "Prime Defense & Drones",
+          "tickers": ["LMT", "RTX", "NOC", "GD", "LHX", "AVAV", "KTOS"]
+        },
+        {
+          "id": "commercial-aero",
+          "name": "Commercial Aero & MRO",
+          "tickers": ["GE", "HWM", "TDG", "HEI", "BA", "CW"]
+        },
+        {
+          "id": "space-sat",
+          "name": "Space & Satellite",
+          "tickers": ["RKLB", "ASTS", "LUNR", "PL", "GSAT"]
+        }
+      ]
+    },
+    {
+      "id": "fintech-capital",
+      "name": "Fintech & Capital Markets",
+      "color": "#10b981",
+      "subthemes": [
+        {
+          "id": "payments-networks",
+          "name": "Payments & Merchant Tech",
+          "tickers": ["V", "MA", "AXP", "PYPL", "TOST", "FIS", "CPAY"]
+        },
+        {
+          "id": "crypto-digital-fin",
+          "name": "Crypto & Digital Finance",
+          "tickers": ["COIN", "HOOD", "MSTR", "SOFI", "AFRM", "MARA", "CLSK"]
+        },
+        {
+          "id": "capital-markets",
+          "name": "Banks & Exchanges",
+          "tickers": ["JPM", "GS", "MS", "BLK", "CME", "ICE", "IBKR"]
+        }
+      ]
+    },
+    {
+      "id": "healthcare-biotech",
+      "name": "Healthcare & Biotech",
+      "color": "#ec4899",
+      "subthemes": [
+        {
+          "id": "glp1-pharma",
+          "name": "GLP-1 & Large Pharma",
+          "tickers": ["LLY", "NVO", "AMGN", "ABBV", "MRK", "JNJ"]
+        },
+        {
+          "id": "medtech-robotics",
+          "name": "MedTech & Surgical Robotics",
+          "tickers": ["ISRG", "SYK", "BSX", "MDT", "DXCM", "PODD", "EW"]
+        },
+        {
+          "id": "precision-biotech",
+          "name": "Precision Biotech",
+          "tickers": ["VRTX", "REGN", "GILD", "ARGX", "ALNY", "EXEL", "INSM"]
+        }
+      ]
+    },
+    {
+      "id": "consumer-digital",
+      "name": "Consumer & Digital Media",
+      "color": "#a855f7",
+      "subthemes": [
+        {
+          "id": "ecommerce-gig",
+          "name": "E-Commerce & Marketplaces",
+          "tickers": ["SHOP", "MELI", "DASH", "UBER", "ABNB", "BKNG", "SE"]
+        },
+        {
+          "id": "streaming-adtech",
+          "name": "Streaming, Gaming & AdTech",
+          "tickers": ["NFLX", "SPOT", "APP", "TTD", "RBLX", "TTWO", "DIS"]
+        },
+        {
+          "id": "retail-brands",
+          "name": "Retail & Apparel Leaders",
+          "tickers": ["WMT", "COST", "HD", "DECK", "ONON", "LULU", "TJX"]
+        }
+      ]
+    },
+    {
+      "id": "industrials-auto",
+      "name": "Industrials & Automation",
+      "color": "#06b6d4",
+      "subthemes": [
+        {
+          "id": "robotics-automation",
+          "name": "Robotics & Automation",
+          "tickers": ["ROK", "HON", "EMR", "PH", "SYM", "CGNX", "ZBRA"]
+        },
+        {
+          "id": "heavy-infra",
+          "name": "Heavy Machinery & Infra",
+          "tickers": ["CAT", "DE", "URI", "VMC", "MLM", "GWW", "TT"]
+        }
+      ]
+    },
+    {
+      "id": "metals-materials",
+      "name": "Metals & Critical Minerals",
+      "color": "#eab308",
+      "subthemes": [
+        {
+          "id": "precious-metals",
+          "name": "Gold & Silver Miners",
+          "tickers": ["NEM", "AEM", "WPM", "FNV", "PAAS", "KGC", "AU"]
+        },
+        {
+          "id": "copper-uranium",
+          "name": "Copper, Uranium & Lithium",
+          "tickers": ["FCX", "SCCO", "TECK", "UEC", "UUUU", "ALB", "MP"]
+        }
+      ]
+    },
+    {
+      "id": "digital-reits",
+      "name": "Digital & Infra REITs",
+      "color": "#14b8a6",
+      "subthemes": [
+        {
+          "id": "datacenter-towers",
+          "name": "Data Centers & Towers",
+          "tickers": ["EQIX", "DLR", "AMT", "CCI", "IRM", "SBAC"]
+        }
+      ]
+    }
+  ]
+}

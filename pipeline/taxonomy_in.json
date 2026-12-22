@@ -1,0 +1,205 @@
+{
+  "market": "INDIA",
+  "themes": [
+    {
+      "id": "digital-it",
+      "name": "IT Services & Digital India",
+      "color": "#38bdf8",
+      "subthemes": [
+        {
+          "id": "tier1-it",
+          "name": "Tier-1 IT Services",
+          "tickers": ["TCS.NS", "INFY.NS", "HCLTECH.NS", "WIPRO.NS", "TECHM.NS"]
+        },
+        {
+          "id": "erd-midcap-it",
+          "name": "ER&D & Mid-Cap IT",
+          "tickers": ["PERSISTENT.NS", "COFORGE.NS", "KPITTECH.NS", "OFSS.NS", "TATAELXSI.NS", "LTTS.NS", "MPHASIS.NS"]
+        },
+        {
+          "id": "new-age-tech",
+          "name": "Consumer Internet & Platforms",
+          "tickers": ["NAUKRI.NS", "POLICYBZR.NS", "PAYTM.NS", "NYKAA.NS", "DELHIVERY.NS", "INDIAMART.NS"]
+        }
+      ]
+    },
+    {
+      "id": "bfsi-financialization",
+      "name": "Banking & Financialization",
+      "color": "#10b981",
+      "subthemes": [
+        {
+          "id": "private-banks",
+          "name": "Private Sector Banks",
+          "tickers": ["HDFCBANK.NS", "ICICIBANK.NS", "KOTAKBANK.NS", "AXISBANK.NS", "INDUSINDBK.NS", "FEDERALBNK.NS"]
+        },
+        {
+          "id": "psu-banks",
+          "name": "PSU Banks",
+          "tickers": ["SBIN.NS", "BANKBARODA.NS", "PNB.NS", "CANBK.NS", "UNIONBANK.NS", "INDIANB.NS"]
+        },
+        {
+          "id": "nbfc-capital-mkts",
+          "name": "NBFCs & Capital Markets",
+          "tickers": ["BAJFINANCE.NS", "CHOLAFIN.NS", "SHRIRAMFIN.NS", "BSE.NS", "CDSL.NS", "MCX.NS", "ANGELONE.NS", "HDFCAMC.NS"]
+        }
+      ]
+    },
+    {
+      "id": "power-renewables",
+      "name": "Power, Grid & Renewables",
+      "color": "#f59e0b",
+      "subthemes": [
+        {
+          "id": "power-utilities",
+          "name": "Power Generation & Utilities",
+          "tickers": ["NTPC.NS", "POWERGRID.NS", "TATAPOWER.NS", "ADANIPOWER.NS", "JSWENERGY.NS", "NHPC.NS", "TORNTPOWER.NS"]
+        },
+        {
+          "id": "grid-equipment",
+          "name": "Transformers, Cables & Grid",
+          "tickers": ["CGPOWER.NS", "ABB.NS", "SIEMENS.NS", "CUMMINSIND.NS", "POLYCAB.NS", "KEI.NS", "BHEL.NS"]
+        },
+        {
+          "id": "solar-wind",
+          "name": "Solar & Wind Energy",
+          "tickers": ["SUZLON.NS", "INOXWIND.NS", "KPIGREEN.NS", "BORORENEW.NS", "WAAREEENER.NS"]
+        }
+      ]
+    },
+    {
+      "id": "defense-rail-capex",
+      "name": "Defense, Railways & Capex",
+      "color": "#ef4444",
+      "subthemes": [
+        {
+          "id": "defense-aero",
+          "name": "Defense & Aerospace",
+          "tickers": ["HAL.NS", "BEL.NS", "MAZDOCK.NS", "BDL.NS", "COCHINSHIP.NS", "DATAPATTNS.NS", "SOLARINDS.NS"]
+        },
+        {
+          "id": "railways-epc",
+          "name": "Railways & Infra EPC",
+          "tickers": ["LT.NS", "RVNL.NS", "IRFC.NS", "IRCON.NS", "TITAGARH.NS", "KEC.NS", "KPIL.NS"]
+        }
+      ]
+    },
+    {
+      "id": "ems-manufacturing",
+      "name": "EMS & Make-in-India",
+      "color": "#818cf8",
+      "subthemes": [
+        {
+          "id": "ems-electronics",
+          "name": "Electronics Manufacturing (EMS)",
+          "tickers": ["DIXON.NS", "KAYNES.NS", "AMBER.NS", "SYRMA.NS", "AVALON.NS", "PGEL.NS"]
+        },
+        {
+          "id": "precision-engg",
+          "name": "Bearings & Precision Engg",
+          "tickers": ["SCHAEFFLER.NS", "TIMKEN.NS", "SKFINDIA.NS", "BHARATFORG.NS", "AIAENG.NS", "THERMAX.NS"]
+        }
+      ]
+    },
+    {
+      "id": "auto-ev",
+      "name": "Auto, EV & Mobility",
+      "color": "#06b6d4",
+      "subthemes": [
+        {
+          "id": "auto-oems",
+          "name": "Passenger & 2W OEMs",
+          "tickers": ["M&M.NS", "MARUTI.NS", "ASHOKLEY.NS", "BAJAJ-AUTO.NS", "EICHERMOT.NS", "TVSMOTOR.NS", "HEROMOTOCO.NS"]
+        },
+        {
+          "id": "auto-ancillaries",
+          "name": "Auto Ancillaries & Batteries",
+          "tickers": ["MOTHERSON.NS", "SONACOMS.NS", "UNOMINDA.NS", "BOSCHLTD.NS", "EXIDEIND.NS", "ARE&M.NS"]
+        }
+      ]
+    },
+    {
+      "id": "pharma-healthcare",
+      "name": "Pharma, CDMO & Hospitals",
+      "color": "#ec4899",
+      "subthemes": [
+        {
+          "id": "us-generics",
+          "name": "US Generics & Specialty",
+          "tickers": ["SUNPHARMA.NS", "CIPLA.NS", "DRREDDY.NS", "LUPIN.NS", "AUROPHARMA.NS", "TORNTPHARM.NS"]
+        },
+        {
+          "id": "api-cdmo",
+          "name": "API & CDMO",
+          "tickers": ["DIVISLAB.NS", "LAURUSLABS.NS", "SYNGENE.NS", "NEULANDLAB.NS", "GLAND.NS", "GRANULES.NS"]
+        },
+        {
+          "id": "hospitals-diag",
+          "name": "Hospitals & Diagnostics",
+          "tickers": ["APOLLOHOSP.NS", "MAXHEALTH.NS", "FORTIS.NS", "KIMS.NS", "LALPATHLAB.NS", "METROPOLIS.NS"]
+        }
+      ]
+    },
+    {
+      "id": "chemicals-metals",
+      "name": "Chemicals, Metals & Cement",
+      "color": "#eab308",
+      "subthemes": [
+        {
+          "id": "specialty-chem",
+          "name": "Specialty Chemicals",
+          "tickers": ["SRF.NS", "PIDILITIND.NS", "DEEPAKNTR.NS", "NAVINFLUOR.NS", "AARTIIND.NS", "PIIND.NS", "FLUOROCHEM.NS"]
+        },
+        {
+          "id": "metals-mining",
+          "name": "Metals & Mining",
+          "tickers": ["TATASTEEL.NS", "JSWSTEEL.NS", "HINDALCO.NS", "VEDL.NS", "NATIONALUM.NS", "JINDALSTEL.NS", "HINDCOPPER.NS"]
+        },
+        {
+          "id": "cement-building",
+          "name": "Cement & Building Materials",
+          "tickers": ["ULTRACEMCO.NS", "AMBUJACEM.NS", "SHREECEM.NS", "GRASIM.NS", "ASTRAL.NS", "SUPREMEIND.NS"]
+        }
+      ]
+    },
+    {
+      "id": "consumer-realty",
+      "name": "Consumer, Retail & Realty",
+      "color": "#a855f7",
+      "subthemes": [
+        {
+          "id": "fmcg-staples",
+          "name": "FMCG & Staples",
+          "tickers": ["HINDUNILVR.NS", "ITC.NS", "NESTLEIND.NS", "BRITANNIA.NS", "TATACONSUM.NS", "VBL.NS", "DABUR.NS"]
+        },
+        {
+          "id": "retail-hotels",
+          "name": "Retail, Luxury & Hotels",
+          "tickers": ["TRENT.NS", "TITAN.NS", "INDHOTEL.NS", "DMART.NS", "JUBLFOOD.NS", "KALYANKJIL.NS", "CHALET.NS"]
+        },
+        {
+          "id": "real-estate",
+          "name": "Real Estate Developers",
+          "tickers": ["DLF.NS", "GODREJPROP.NS", "LODHA.NS", "OBEROIRLTY.NS", "PRESTIGE.NS", "PHOENIXLTD.NS"]
+        }
+      ]
+    },
+    {
+      "id": "energy-telecom",
+      "name": "Oil, Gas & Telecom",
+      "color": "#14b8a6",
+      "subthemes": [
+        {
+          "id": "oil-gas-india",
+          "name": "Oil, Gas & Refining",
+          "tickers": ["RELIANCE.NS", "ONGC.NS", "BPCL.NS", "IOC.NS", "GAIL.NS", "IGL.NS"]
+        },
+        {
+          "id": "telecom-infra",
+          "name": "Telecom & Digital Infra",
+          "tickers": ["BHARTIARTL.NS", "INDUSTOWER.NS", "TATACOMM.NS", "HFCL.NS", "TEJASNET.NS"]
+        }
+      ]
+    }
+  ]
+}

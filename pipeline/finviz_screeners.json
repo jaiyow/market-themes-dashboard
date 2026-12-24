@@ -4,6 +4,18 @@
   "news_lookback_hours": 48,
   "screeners": [
     {
+      "id": "earnings-24h",
+      "name": "Earnings 24h",
+      "icon": "📊",
+      "color": "#a855f7",
+      "urls": [
+        "https://elite.finviz.com/screener.ashx?v=111&f=earningsdate_todaybefore&o=-change",
+        "https://elite.finviz.com/screener.ashx?v=111&f=earningsdate_yesterdayafter&o=-change",
+        "https://elite.finviz.com/screener.ashx?v=111&f=earningsdate_today&o=-change",
+        "https://elite.finviz.com/screener.ashx?v=111&f=earningsdate_yesterday&o=-change"
+      ]
+    },
+    {
       "id": "pre-market",
       "name": "Pre-Market",
       "icon": "⚡",

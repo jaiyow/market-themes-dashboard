@@ -147,7 +147,24 @@ def fetch_screener_rows(
     token: str,
     max_rows: int = 25,
 ) -> List[Dict[str, str]]:
-    """Fetch rows from Finviz Elite export.ashx for one screener configuration."""
+    """Fetch rows from Finviz Elite export.ashx for one screener (supports single 'url' or multi-'urls' merged)."""
+    urls = screener_cfg.get("urls")
+    if isinstance(urls, list) and urls:
+        merged: List[Dict[str, str]] = []
+        seen: set[str] = set()
+        for u in urls:
+            sub_cfg = {**screener_cfg, "url": u, "urls": None}
+            sub_rows = fetch_screener_rows(session, sub_cfg, token, max_rows=max_rows)
+            for row in sub_rows:
+                sym = (row.get("Ticker") or "").strip().upper()
+                if sym and sym not in seen:
+                    seen.add(sym)
+                    merged.append(row)
+                    if len(merged) >= max_rows:
+                        return merged
+            time.sleep(0.15)
+        return merged
+
     params = _extract_screener_params(screener_cfg)
     params.update({"v": "152", "c": FINVIZ_CUSTOM_COLS, "auth": token})
     try:

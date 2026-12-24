@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import html
 import io
 import json
 import logging
@@ -10,10 +11,11 @@ import os
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlparse
+from zoneinfo import ZoneInfo
 
 import requests
 import yfinance as yf
@@ -190,31 +192,120 @@ def _format_age(pub_dt: datetime, now_utc: datetime) -> Tuple[str, str, float]:
     return day_time, age_str, round(hours_ago, 2)
 
 
+def _fetch_finviz_news_48h(
+    ticker: str,
+    lookback_hours: int,
+    now_utc: datetime,
+) -> List[Dict[str, Any]]:
+    """Fetch last-48h news directly from Finviz's quote news-table (matches Finviz UI exactly)."""
+    news_items: List[Dict[str, Any]] = []
+    try:
+        resp = requests.get(
+            "https://finviz.com/quote.ashx",
+            params={"t": ticker},
+            headers={"User-Agent": USER_AGENT},
+            timeout=15,
+        )
+        if resp.status_code != 200:
+            return []
+
+        m = re.search(r'<table[^>]*id="news-table"[^>]*>(.*?)</table>', resp.text, re.S)
+        if not m:
+            return []
+
+        try:
+            ny_tz = ZoneInfo("America/New_York")
+        except Exception:  # noqa: BLE001
+            ny_tz = timezone(timedelta(hours=-5))
+
+        now_ny = now_utc.astimezone(ny_tz)
+        cutoff = now_utc - timedelta(hours=lookback_hours)
+        current_date: Optional[date] = None
+
+        rows = re.findall(r"<tr[^>]*>(.*?)</tr>", m.group(1), re.S)
+        for row in rows:
+            td_time = re.search(r"<td[^>]*>(.*?)</td>", row, re.S)
+            a_tag = re.search(r'<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', row, re.S)
+            if not td_time or not a_tag:
+                continue
+
+            time_str = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", td_time.group(1))).strip()
+            href = html.unescape(a_tag.group(1).strip())
+            if href.startswith("/"):
+                href = f"https://finviz.com{href}"
+            title = html.unescape(re.sub(r"<[^>]+>", "", a_tag.group(2))).strip()
+            if not title:
+                continue
+
+            # Parse Finviz date/time: "Today 08:30AM", "Dec-23-26 05:15PM", or "04:10PM"
+            parts = time_str.split(" ")
+            pub_dt_ny: Optional[datetime] = None
+            try:
+                if len(parts) == 2:
+                    d_part, t_part = parts
+                    if d_part.lower() == "today":
+                        current_date = now_ny.date()
+                    else:
+                        current_date = datetime.strptime(d_part, "%b-%d-%y").date()
+                    t_obj = datetime.strptime(t_part, "%I:%M%p").time()
+                    pub_dt_ny = datetime.combine(current_date, t_obj, tzinfo=ny_tz)
+                elif len(parts) == 1 and current_date is not None:
+                    t_obj = datetime.strptime(parts[0], "%I:%M%p").time()
+                    pub_dt_ny = datetime.combine(current_date, t_obj, tzinfo=ny_tz)
+            except ValueError:
+                pub_dt_ny = None
+
+            if pub_dt_ny is None:
+                continue
+
+            pub_dt_utc = pub_dt_ny.astimezone(timezone.utc)
+            if pub_dt_utc < cutoff:
+                # News table is reverse-chronological; stop once older than lookback window
+                break
+
+            src_match = re.search(r"<span[^>]*>\s*\(([^)]+)\)\s*</span>", row, re.S)
+            source = html.unescape(src_match.group(1).strip()) if src_match else "Finviz"
+
+            day_time, age_str, hours_ago = _format_age(pub_dt_utc, now_utc)
+            news_items.append(
+                {
+                    "title": title,
+                    "source": source,
+                    "url": href,
+                    "published_utc": pub_dt_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "day_time": pub_dt_ny.strftime("%a %H:%M"),
+                    "age": age_str,
+                    "hours_ago": hours_ago,
+                }
+            )
+            if len(news_items) >= 3:
+                break
+    except Exception as exc:  # noqa: BLE001
+        logger.debug("Finviz news fetch failed for %s: %s", ticker, exc)
+    return news_items
+
+
 def _fetch_ticker_enrichment(
     ticker: str,
     lookback_hours: int,
     now_utc: datetime,
 ) -> Tuple[str, Dict[str, Any]]:
     """
-    Fetch pre-market change % and last-48h news for a single US ticker using yfinance.
-    Runs inside a thread pool for fast parallel refresh.
+    Fetch pre-market change % (yfinance) and last-48h news (Finviz news-table) for a US ticker.
     """
-    cutoff = now_utc - timedelta(hours=lookback_hours)
     premarket_pct: Optional[float] = None
     premarket_price: Optional[float] = None
     postmarket_pct: Optional[float] = None
-    news_items: List[Dict[str, Any]] = []
 
+    # 1. Pre-market & post-market quotes from yfinance (isolated try/except)
     try:
         tk = yf.Ticker(ticker)
-        # 1. Pre-market & post-market quotes from info
         info = tk.info or {}
         pm_chg = info.get("preMarketChangePercent")
         pm_px = info.get("preMarketPrice")
         ah_chg = info.get("postMarketChangePercent")
 
         if pm_chg is not None:
-            # yfinance sometimes returns fraction (0.025) or percent (2.5); normalize cleanly
             pm_f = float(pm_chg)
             if pm_px and info.get("regularMarketPreviousClose"):
                 prev = float(info["regularMarketPreviousClose"])
@@ -227,58 +318,11 @@ def _fetch_ticker_enrichment(
         if ah_chg is not None:
             ah_f = float(ah_chg)
             postmarket_pct = round(ah_f * 100.0 if abs(ah_f) < 1.0 else ah_f, 2)
-
-        # 2. Last 48h news
-        raw_news = tk.news or []
-        for entry in raw_news:
-            content = entry.get("content") if isinstance(entry.get("content"), dict) else entry
-            title = (content.get("title") or "").strip()
-            if not title:
-                continue
-
-            pub_dt: Optional[datetime] = None
-            pub_str = content.get("pubDate") or content.get("displayTime")
-            if pub_str:
-                try:
-                    pub_dt = datetime.fromisoformat(str(pub_str).replace("Z", "+00:00"))
-                    if pub_dt.tzinfo is None:
-                        pub_dt = pub_dt.replace(tzinfo=timezone.utc)
-                except ValueError:
-                    pub_dt = None
-            elif entry.get("providerPublishTime"):
-                pub_dt = datetime.fromtimestamp(int(entry["providerPublishTime"]), tz=timezone.utc)
-
-            if pub_dt is None or pub_dt < cutoff:
-                continue
-
-            url = ""
-            canonical = content.get("canonicalUrl") or content.get("clickThroughUrl")
-            if isinstance(canonical, dict):
-                url = canonical.get("url") or ""
-            elif isinstance(canonical, str):
-                url = canonical
-            if not url:
-                url = entry.get("link") or ""
-
-            provider = content.get("provider")
-            source = provider.get("displayName", "") if isinstance(provider, dict) else str(entry.get("publisher") or "")
-
-            day_time, age_str, hours_ago = _format_age(pub_dt, now_utc)
-            news_items.append(
-                {
-                    "title": title,
-                    "source": source,
-                    "url": url,
-                    "published_utc": pub_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                    "day_time": day_time,
-                    "age": age_str,
-                    "hours_ago": hours_ago,
-                }
-            )
-            if len(news_items) >= 3:
-                break
     except Exception as exc:  # noqa: BLE001
-        logger.debug("Enrichment failed for %s: %s", ticker, exc)
+        logger.debug("Pre-market quote enrichment failed for %s: %s", ticker, exc)
+
+    # 2. Last 48h news directly from Finviz quote news-table
+    news_items = _fetch_finviz_news_48h(ticker, lookback_hours, now_utc)
 
     return ticker, {
         "premarket_pct": premarket_pct,
@@ -317,7 +361,7 @@ def build_us_watchlist() -> Dict[str, Any]:
     enrichment: Dict[str, Dict[str, Any]] = {}
     logger.info("[Finviz] Enriching %d unique tickers with pre-market quotes & %dh news...", len(unique_tickers), lookback_hours)
 
-    with ThreadPoolExecutor(max_workers=10) as pool:
+    with ThreadPoolExecutor(max_workers=6) as pool:
         futures = {
             pool.submit(_fetch_ticker_enrichment, sym, lookback_hours, now_utc): sym
             for sym in unique_tickers

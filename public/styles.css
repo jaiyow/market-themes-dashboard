@@ -1416,3 +1416,123 @@ html, body {
     flex-wrap: wrap;
   }
 }
+
+/* GitHub Live Refresh Gear Button & Token Modal */
+.wl-gear-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0d121c;
+  border: 1px solid #263144;
+  color: #cbd5e1;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.wl-gear-btn:hover {
+  border-color: #475569;
+  color: #ffffff;
+}
+
+.wl-gear-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #475569;
+}
+
+.wl-gear-dot.connected {
+  background: #10d876;
+  box-shadow: 0 0 7px #10d876;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 6, 12, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 60;
+}
+
+.modal-card {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(460px, 92vw);
+  background: #0c121e;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-lg);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.modal-desc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-1);
+  line-height: 1.5;
+}
+
+.modal-desc code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.modal-link {
+  color: #10d876;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.modal-link:hover {
+  text-decoration: underline;
+}
+
+.modal-input {
+  width: 100%;
+  background: #06090f;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  color: var(--text-0);
+  padding: 9px 11px;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.modal-input:focus {
+  border-color: #10d876;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 2px;
+}

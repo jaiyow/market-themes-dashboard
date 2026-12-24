@@ -208,7 +208,11 @@
         </div>
         <div class="wl-topbar-right">
           <span class="wl-timestamp mono" id="wl-timestamp">--</span>
-          <button id="wl-refresh-btn" class="wl-refresh-btn" type="button" title="Refresh Finviz screeners, Pre-Market %, and 48h news">
+          <button id="wl-gh-config-btn" class="wl-gear-btn" type="button" title="Configure GitHub token for 1-click live refresh">
+            <span class="wl-gear-dot" id="wl-gear-dot"></span>
+            <span>⚙ GitHub</span>
+          </button>
+          <button id="wl-refresh-btn" class="wl-refresh-btn" type="button" title="Trigger Finviz GitHub Action and reload live Pre-Market % & 48h news">
             <span class="wl-refresh-icon" id="wl-refresh-icon">⟳</span>
             <span id="wl-refresh-label">Refresh</span>
           </button>
@@ -329,6 +333,30 @@
       </table>
     </div>
   </aside>
+
+  <!-- GitHub Fine-Grained Token Modal (stored strictly in browser localStorage) -->
+  <div class="modal-backdrop hidden" id="gh-modal-backdrop"></div>
+  <div class="modal-card hidden" id="gh-token-modal" role="dialog" aria-modal="true" aria-labelledby="gh-modal-title">
+    <div class="modal-header">
+      <h3 id="gh-modal-title">GitHub Live Refresh Setup</h3>
+      <button type="button" class="drawer-close" id="gh-modal-close" aria-label="Close">&times;</button>
+    </div>
+    <p class="modal-desc">
+      Paste a <strong>Fine-Grained GitHub Token</strong> scoped only to <code>Actions: Read and write</code> on
+      <code>jaiyow/market-themes-dashboard</code>. It is saved strictly in your browser's <code>localStorage</code>
+      and never sent anywhere except <code>api.github.com</code>.
+    </p>
+    <p class="modal-desc">
+      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="modal-link">Create Fine-Grained Token on GitHub ↗</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/jaiyow/market-themes-dashboard/settings/secrets/actions" target="_blank" rel="noopener noreferrer" class="modal-link">Add FINVIZ_API_TOKEN Secret ↗</a>
+    </p>
+    <input id="gh-token-input" class="modal-input mono" type="password" placeholder="github_pat_..." autocomplete="off" />
+    <div class="modal-actions">
+      <button type="button" class="icon-btn" id="gh-token-clear">Clear Token</button>
+      <button type="button" class="wl-refresh-btn" id="gh-token-save">Save &amp; Enable Refresh</button>
+    </div>
+  </div>
 
   <script src="./app.js" defer></script>
 </body>

@@ -87,6 +87,14 @@
     wlTimestamp: document.getElementById("wl-timestamp"),
     wlRefreshBtn: document.getElementById("wl-refresh-btn"),
     wlRefreshLabel: document.getElementById("wl-refresh-label"),
+    wlGhConfigBtn: document.getElementById("wl-gh-config-btn"),
+    wlGearDot: document.getElementById("wl-gear-dot"),
+    ghModalBackdrop: document.getElementById("gh-modal-backdrop"),
+    ghTokenModal: document.getElementById("gh-token-modal"),
+    ghModalClose: document.getElementById("gh-modal-close"),
+    ghTokenInput: document.getElementById("gh-token-input"),
+    ghTokenSave: document.getElementById("gh-token-save"),
+    ghTokenClear: document.getElementById("gh-token-clear"),
     wlScreenerTabs: document.getElementById("wl-screener-tabs"),
     wlNewsOnlyBtn: document.getElementById("wl-news-only-btn"),
     wlTagFilter: document.getElementById("wl-tag-filter"),
@@ -1040,29 +1048,131 @@
     }
   }
 
+  const GH_REPO = "jaiyow/market-themes-dashboard";
+  const GH_WORKFLOW = "us_watchlist_refresh.yml";
+  const GH_PAT_KEY = "gmt_gh_pat";
+
+  function getGhPat() {
+    return (localStorage.getItem(GH_PAT_KEY) || "").trim();
+  }
+
+  function syncGhDot() {
+    if (el.wlGearDot) {
+      el.wlGearDot.classList.toggle("connected", Boolean(getGhPat()));
+    }
+  }
+
+  function openGhModal() {
+    el.ghTokenInput.value = getGhPat();
+    el.ghModalBackdrop.classList.remove("hidden");
+    el.ghTokenModal.classList.remove("hidden");
+    el.ghTokenInput.focus();
+  }
+
+  function closeGhModal() {
+    el.ghModalBackdrop.classList.add("hidden");
+    el.ghTokenModal.classList.add("hidden");
+  }
+
+  async function sleep(ms) {
+    return new Promise((r) => setTimeout(r, ms));
+  }
+
   async function refreshWatchlistLive() {
+    const pat = getGhPat();
+    if (!pat) {
+      await loadWatchlist(true);
+      el.wlStatusMsg.textContent = "Connect a GitHub token (⚙ GitHub) to trigger live Finviz runs from this button.";
+      openGhModal();
+      return;
+    }
+
     el.wlRefreshBtn.disabled = true;
     el.wlRefreshBtn.classList.add("spinning");
-    el.wlRefreshLabel.textContent = "Refreshing...";
-    el.wlStatusMsg.textContent = "Fetching Finviz screeners, Pre-Market % & 48h news...";
+    el.wlRefreshLabel.textContent = "Running...";
+    el.wlStatusMsg.textContent = "Triggering Finviz workflow on GitHub Actions...";
+
+    const ghHeaders = {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${pat}`,
+      "X-GitHub-Api-Version": "2022-11-28",
+    };
 
     try {
-      // Try live local server endpoint first (when running `python server.py`)
-      const apiRes = await fetch("/api/refresh-watchlist", { method: "POST" });
-      if (apiRes.ok) {
-        state.watchlistData = await apiRes.json();
+      const dispatchTime = Date.now();
+      const dispRes = await fetch(
+        `https://api.github.com/repos/${GH_REPO}/actions/workflows/${GH_WORKFLOW}/dispatches`,
+        {
+          method: "POST",
+          headers: { ...ghHeaders, "Content-Type": "application/json" },
+          body: JSON.stringify({ ref: "main" }),
+        }
+      );
+
+      if (dispRes.status === 401 || dispRes.status === 403) {
+        throw new Error("GitHub token rejected (needs Actions: Read & Write permission).");
+      }
+      if (!dispRes.ok) {
+        throw new Error(`GitHub dispatch failed (HTTP ${dispRes.status})`);
+      }
+
+      el.wlStatusMsg.textContent = "Workflow queued on GitHub (~45-75s)...";
+
+      // Poll workflow run status until completed (max ~3 minutes)
+      let runId = null;
+      let runUrl = `https://github.com/${GH_REPO}/actions/workflows/${GH_WORKFLOW}`;
+      let completed = false;
+
+      for (let attempt = 0; attempt < 36; attempt++) {
+        await sleep(5000);
+        const runsRes = await fetch(
+          `https://api.github.com/repos/${GH_REPO}/actions/workflows/${GH_WORKFLOW}/runs?event=workflow_dispatch&per_page=3`,
+          { headers: ghHeaders, cache: "no-store" }
+        );
+        if (!runsRes.ok) continue;
+        const runsJson = await runsRes.json();
+        const runs = runsJson.workflow_runs || [];
+        const match =
+          (runId && runs.find((r) => r.id === runId)) ||
+          runs.find((r) => new Date(r.created_at).getTime() >= dispatchTime - 15000);
+
+        if (match) {
+          runId = match.id;
+          runUrl = match.html_url;
+          if (match.status === "completed") {
+            if (match.conclusion !== "success") {
+              throw new Error(`GitHub Action ended with '${match.conclusion}'. Check Actions log.`);
+            }
+            completed = true;
+            break;
+          }
+          el.wlStatusMsg.innerHTML = `GitHub Action: <strong>${escapeHtml(match.status)}</strong> · <a href="${escapeHtml(runUrl)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;">View Run ↗</a>`;
+        }
+      }
+
+      if (!completed) {
+        el.wlStatusMsg.innerHTML = `Still running on GitHub · <a href="${escapeHtml(runUrl)}" target="_blank" rel="noopener noreferrer" style="color:#10d876;text-decoration:underline;">Open Run ↗</a>`;
+        return;
+      }
+
+      // Fetch directly from raw.githubusercontent.com first to bypass GitHub Pages CDN cache lag
+      el.wlStatusMsg.textContent = "Workflow complete! Loading fresh Finviz snapshot...";
+      const rawRes = await fetch(
+        `https://raw.githubusercontent.com/${GH_REPO}/main/public/data/us_watchlist.json?t=${Date.now()}`,
+        { cache: "no-store" }
+      );
+      if (rawRes.ok) {
+        state.watchlistData = await rawRes.json();
         if (!state.activeScreenerId && state.watchlistData.screeners?.length) {
           state.activeScreenerId = state.watchlistData.screeners[0].id;
         }
-        el.wlStatusMsg.textContent = "Live Finviz refresh complete";
         renderWatchlist();
       } else {
-        throw new Error("static-host");
+        await loadWatchlist(true);
       }
-    } catch (_err) {
-      // Fallback on static GitHub Pages host: cache-bust reload latest JSON
-      await loadWatchlist(true);
-      el.wlStatusMsg.innerHTML = `Reloaded latest snapshot · <a href="https://github.com/jaiyow/market-themes-dashboard/actions/workflows/us_watchlist_refresh.yml" target="_blank" rel="noopener noreferrer" style="color:#10d876;text-decoration:underline;">Run Finviz Action ↗</a>`;
+      el.wlStatusMsg.textContent = "Refreshed live from GitHub Actions ✓";
+    } catch (err) {
+      el.wlStatusMsg.textContent = `Refresh error: ${err.message}`;
     } finally {
       el.wlRefreshBtn.disabled = false;
       el.wlRefreshBtn.classList.remove("spinning");
@@ -1210,6 +1320,26 @@
   }
 
   el.wlRefreshBtn.addEventListener("click", refreshWatchlistLive);
+  el.wlGhConfigBtn.addEventListener("click", openGhModal);
+  el.ghModalClose.addEventListener("click", closeGhModal);
+  el.ghModalBackdrop.addEventListener("click", closeGhModal);
+  el.ghTokenSave.addEventListener("click", () => {
+    const val = el.ghTokenInput.value.trim();
+    if (val) {
+      localStorage.setItem(GH_PAT_KEY, val);
+    }
+    syncGhDot();
+    closeGhModal();
+    el.wlStatusMsg.textContent = "GitHub token saved in browser. Click Refresh to run Finviz on GitHub.";
+  });
+  el.ghTokenClear.addEventListener("click", () => {
+    localStorage.removeItem(GH_PAT_KEY);
+    el.ghTokenInput.value = "";
+    syncGhDot();
+    closeGhModal();
+    el.wlStatusMsg.textContent = "GitHub token cleared.";
+  });
+  syncGhDot();
   el.wlNewsOnlyBtn.addEventListener("click", () => {
     state.wlNewsOnly = !state.wlNewsOnly;
     renderWatchlist();

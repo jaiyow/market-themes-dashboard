@@ -43,13 +43,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main
           git add public/data/us_watchlist.json
           if git diff --staged --quiet; then
             echo "No US watchlist changes to commit."
           else
             DATE=$(date -u +"%Y-%m-%d %H:%M UTC")
             git commit -m "chore(us-watchlist): Finviz screener & 48h news refresh (${DATE})"
+            git pull --rebase origin main
             git push
           fi
 

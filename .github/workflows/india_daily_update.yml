@@ -66,13 +66,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main
           git add public/data/india.json
           if git diff --staged --quiet; then
             echo "No India dataset changes to commit."
           else
             DATE=$(date -u +"%Y-%m-%d %H:%M UTC")
             git commit -m "chore(india): ${{ steps.session.outputs.tag }} NSE MCP refresh (${DATE})"
+            git pull --rebase origin main
             git push
           fi
 

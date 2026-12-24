@@ -7,6 +7,7 @@
   "use strict";
 
   const HORIZON_LABELS = {
+    "1d": "1D",
     "1w": "1W",
     "1m": "1M",
     "3m": "3M",
@@ -240,7 +241,12 @@
     const benchVol = data.benchmark.volatility[state.horizon];
     const items = getFilteredItems(data);
 
-    el.asofText.textContent = `${data.meta.market_code.toUpperCase()} · As of ${data.meta.data_as_of}`;
+    if (data.meta.nse_mcp_timestamp) {
+      const tag = data.meta.session_tag ? ` (${data.meta.session_tag})` : "";
+      el.asofText.textContent = `INDIA · NSE ${data.meta.nse_mcp_timestamp} IST${tag}`;
+    } else {
+      el.asofText.textContent = `${data.meta.market_code.toUpperCase()} · As of ${data.meta.data_as_of}`;
+    }
     el.footerCoverage.textContent = `${data.meta.theme_count} themes · ${data.meta.subtheme_count} sub-themes · ${data.meta.stock_count} stocks`;
 
     const levelLabel = state.level === "themes" ? "Themes" : "Sub-Themes";

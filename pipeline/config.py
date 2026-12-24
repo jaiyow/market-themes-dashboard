@@ -63,6 +63,7 @@ MARKETS: Dict[str, MarketConfig] = {
 
 # Lookback horizons in trading days (YTD is computed dynamically from calendar year start)
 HORIZONS: Dict[str, int] = {
+    "1d": 1,
     "1w": 5,
     "1m": 21,
     "3m": 63,

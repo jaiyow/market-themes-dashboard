@@ -10,6 +10,7 @@ from typing import Any, Dict, List
 
 from config import MARKETS, MarketConfig
 from fetch_data import fetch_market_ohlcv
+from fetch_nse_mcp import apply_nse_quote_to_df, fetch_nse_live_snapshot
 from metrics import aggregate_basket, compute_benchmark_metrics, compute_stock_metrics
 
 logging.basicConfig(
@@ -33,11 +34,23 @@ def collect_universe_tickers(taxonomy: Dict[str, Any]) -> List[str]:
     return sorted(set(tickers))
 
 
-def build_market_dataset(market: MarketConfig) -> Dict[str, Any]:
+def build_market_dataset(market: MarketConfig, use_nse_mcp: bool = True, session_tag: str = "") -> Dict[str, Any]:
     taxonomy = load_taxonomy(market)
     universe_tickers = collect_universe_tickers(taxonomy)
 
     benchmark_df, valid_stocks, dropped = fetch_market_ohlcv(universe_tickers, market)
+
+    nse_mcp_timestamp = None
+    nse_mcp_applied = 0
+    if market.code == "india" and use_nse_mcp:
+        bench_q, stock_qs, nse_mcp_timestamp = fetch_nse_live_snapshot(list(valid_stocks.keys()))
+        if bench_q is not None:
+            benchmark_df = apply_nse_quote_to_df(benchmark_df, bench_q)
+        for ticker, q in stock_qs.items():
+            if ticker in valid_stocks:
+                valid_stocks[ticker] = apply_nse_quote_to_df(valid_stocks[ticker], q)
+                nse_mcp_applied += 1
+
     benchmark_metrics = compute_benchmark_metrics(benchmark_df, market)
     stock_metrics = compute_stock_metrics(valid_stocks, market)
 
@@ -119,6 +132,9 @@ def build_market_dataset(market: MarketConfig) -> Dict[str, Any]:
             "currency_symbol": market.currency_symbol,
             "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "data_as_of": benchmark_metrics["as_of"],
+            "nse_mcp_timestamp": nse_mcp_timestamp,
+            "nse_mcp_stocks": nse_mcp_applied,
+            "session_tag": session_tag or None,
             "theme_count": len(themes_out),
             "subtheme_count": len(subthemes_out),
             "stock_count": len(all_stocks),
@@ -161,10 +177,24 @@ def main() -> None:
         default=list(MARKETS.keys()),
         help="Markets to build (default: us india)",
     )
+    parser.add_argument(
+        "--no-nse-mcp",
+        action="store_true",
+        help="Disable live NSE MCP quote overlay for India",
+    )
+    parser.add_argument(
+        "--session-tag",
+        default="",
+        help="Optional session label (e.g., 'Morning 09:45 IST' or 'Pre-Close 15:00 IST')",
+    )
     args = parser.parse_args()
 
     for code in args.markets:
-        build_market_dataset(MARKETS[code])
+        build_market_dataset(
+            MARKETS[code],
+            use_nse_mcp=not args.no_nse_mcp,
+            session_tag=args.session_tag,
+        )
 
 
 if __name__ == "__main__":

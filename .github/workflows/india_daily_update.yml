@@ -1,0 +1,95 @@
+name: India Twice-Daily Market Themes Update (NSE MCP)
+
+on:
+  schedule:
+    # Morning: 30 min after NSE open (09:15 IST + 30m = 09:45 IST = 04:15 UTC, Mon-Fri)
+    - cron: "15 4 * * 1-5"
+    # Evening / Pre-Close: 30 min before NSE close (15:30 IST - 30m = 15:00 IST = 09:30 UTC, Mon-Fri)
+    - cron: "30 9 * * 1-5"
+  workflow_dispatch: # Allow manual on-demand refresh from GitHub Actions UI
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "india-market-themes-daily"
+  cancel-in-progress: false
+
+jobs:
+  update-india:
+    name: Refresh India Dataset via NSE MCP & Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install pipeline dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Determine India market session tag
+        id: session
+        run: |
+          HOUR_UTC=$(date -u +"%H")
+          if [ "$GITHUB_EVENT_SCHEDULE" = "15 4 * * 1-5" ] || [ "$HOUR_UTC" -lt 7 ]; then
+            echo "tag=Morning 09:45 IST" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_SCHEDULE" = "30 9 * * 1-5" ] || [ "$HOUR_UTC" -lt 12 ]; then
+            echo "tag=Pre-Close 15:00 IST" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=Manual Refresh" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run India ETL with NSE Live MCP Overlay
+        run: python pipeline/build_datasets.py --markets india --session-tag "${{ steps.session.outputs.tag }}"
+
+      - name: Validate India JSON dataset
+        run: |
+          python -c "
+          import json
+          with open('public/data/india.json', encoding='utf-8') as f:
+              d = json.load(f)
+          assert d['meta']['stock_count'] >= 50, 'India stock_count too low'
+          assert len(d['themes']) >= 5, 'India themes too low'
+          print(f\"INDIA OK: {d['meta']['stock_count']} stocks | NSE MCP: {d['meta'].get('nse_mcp_stocks')} | As of {d['meta'].get('nse_mcp_timestamp') or d['meta']['data_as_of']}\")
+          "
+
+      - name: Commit updated India dataset if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
+          git add public/data/india.json
+          if git diff --staged --quiet; then
+            echo "No India dataset changes to commit."
+          else
+            DATE=$(date -u +"%Y-%m-%d %H:%M UTC")
+            git commit -m "chore(india): ${{ steps.session.outputs.tag }} NSE MCP refresh (${DATE})"
+            git push
+          fi
+
+      - name: Upload static site artifact for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy-pages:
+    name: Deploy Dashboard to GitHub Pages
+    needs: update-india
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

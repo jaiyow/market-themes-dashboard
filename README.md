@@ -7,12 +7,14 @@ A production-ready, zero-cost, automated quantitative market rotation dashboard 
 ```text
 market-themes-dashboard/
 ├── .github/workflows/
-│   └── weekly_update.yml          # Automated post-Friday-close refresh & GitHub Pages deploy
+│   ├── weekly_update.yml          # Automated post-Friday-close US & India refresh & deploy
+│   └── india_daily_update.yml     # Twice-daily India NSE MCP refresh (09:45 IST & 15:00 IST, Mon-Fri)
 ├── pipeline/
 │   ├── config.py                  # Market settings, benchmarks, horizons, liquidity thresholds
 │   ├── taxonomy_us.json           # Theme -> Sub-Theme -> US Tickers mapping
 │   ├── taxonomy_in.json           # Theme -> Sub-Theme -> India (.NS) Tickers mapping
 │   ├── fetch_data.py              # Batch OHLCV fetcher with retries & corporate-action hygiene
+│   ├── fetch_nse_mcp.py           # Official NSE India Live MCP client (mcp.nseindia.in/cmmkt/mcp)
 │   ├── metrics.py                 # Exact math for Return, Volatility, RS Rating (1-99), ADR%
 │   ├── build_datasets.py          # Orchestrator generating public/data/us.json & india.json
 │   └── requirements.txt
@@ -78,8 +80,10 @@ Open `http://localhost:8080` in your browser.
 ### Option A: GitHub Actions + GitHub Pages (Recommended — $0/month)
 1. Push this repository to GitHub.
 2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. The workflow in `.github/workflows/weekly_update.yml` automatically runs every **Saturday at 03:00 UTC** (after both Friday NSE and NYSE/NASDAQ closes + EOD settlement), refreshes `public/data/us.json` and `public/data/india.json`, commits the updated JSONs, and deploys `public/` to GitHub Pages.
-4. Trigger a manual refresh anytime via **Actions → Weekly Market Themes Update & Deploy → Run workflow**.
+3. Two workflows run automatically:
+   - **India Twice-Daily (`.github/workflows/india_daily_update.yml`)**: Runs Mon–Fri at **09:45 IST (`04:15 UTC`)** (30 min after NSE open) and **15:00 IST (`09:30 UTC`)** (30 min before NSE close), overlaying live quotes from NSE's official MCP (`https://mcp.nseindia.in/cmmkt/mcp`) onto `public/data/india.json` and redeploying GitHub Pages.
+   - **Global Weekly (`.github/workflows/weekly_update.yml`)**: Runs every **Saturday at 03:00 UTC** to refresh both **US** and **India** datasets after Friday market close.
+4. Trigger a manual refresh anytime from the **Actions** tab via `workflow_dispatch`.
 
 ### Option B: Local Cron (Linux/macOS) or Windows Task Scheduler
 **Linux/macOS (`crontab -e`)**:

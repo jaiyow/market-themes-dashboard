@@ -33,8 +33,8 @@
       </div>
 
       <div class="topbar-right">
-        <!-- Country Toggle -->
-        <div class="segmented-control country-toggle" role="group" aria-label="Select Market">
+        <!-- Country / Watchlist Toggle -->
+        <div class="segmented-control country-toggle" role="group" aria-label="Select View">
           <button id="btn-market-us" class="seg-btn active" data-market="us" type="button">
             <span class="market-code">US</span>
             <span class="market-bench">SPX</span>
@@ -42,6 +42,10 @@
           <button id="btn-market-india" class="seg-btn" data-market="india" type="button">
             <span class="market-code">INDIA</span>
             <span class="market-bench">NIFTY 50</span>
+          </button>
+          <button id="btn-market-watchlist" class="seg-btn" data-market="watchlist" type="button">
+            <span class="market-code">US WATCHLIST</span>
+            <span class="market-bench">FINVIZ</span>
           </button>
         </div>
 
@@ -52,6 +56,8 @@
       </div>
     </header>
 
+    <!-- Themes Dashboard Container -->
+    <div id="themes-dashboard-view" class="themes-view">
     <!-- KPI Summary Strip -->
     <section class="kpi-grid" aria-label="Market Summary">
       <div class="kpi-card">
@@ -186,6 +192,75 @@
           </thead>
           <tbody id="leaderboard-body"></tbody>
         </table>
+      </div>
+    </section>
+    </div>
+
+    <!-- US Watchlist Tab (Finviz Screeners · Pre-Market % · Last 48h News) -->
+    <section id="watchlist-view" class="watchlist-shell hidden" aria-label="US Watchlist Finviz Terminal">
+      <div class="wl-topbar">
+        <div class="wl-brand">
+          <div class="wl-logo" aria-hidden="true">FV</div>
+          <div>
+            <h2 class="wl-title" id="wl-active-title">Pre-Market</h2>
+            <div class="wl-subtitle" id="wl-active-count">0 Tickers</div>
+          </div>
+        </div>
+        <div class="wl-topbar-right">
+          <span class="wl-timestamp mono" id="wl-timestamp">--</span>
+          <button id="wl-refresh-btn" class="wl-refresh-btn" type="button" title="Refresh Finviz screeners, Pre-Market %, and 48h news">
+            <span class="wl-refresh-icon" id="wl-refresh-icon">⟳</span>
+            <span id="wl-refresh-label">Refresh</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Screener Pill Tabs -->
+      <div class="wl-tabs" id="wl-screener-tabs" role="tablist"></div>
+
+      <!-- Sub-Filter Bar -->
+      <div class="wl-filterbar">
+        <div class="wl-filter-left">
+          <button id="wl-news-only-btn" class="wl-dashed-pill" type="button" title="Toggle showing only tickers with news in the last 48h">News 48h</button>
+          <select id="wl-tag-filter" class="wl-tag-select" aria-label="Filter by catalyst tag">
+            <option value="">No Filters</option>
+            <option value="EARNINGS">EARNINGS</option>
+            <option value="CONTRACT">CONTRACT</option>
+            <option value="PARTNERSHIP">PARTNERSHIP</option>
+            <option value="M&amp;A">M&amp;A</option>
+            <option value="FDA">FDA</option>
+            <option value="GUIDANCE">GUIDANCE</option>
+            <option value="UPGRADE">UPGRADE</option>
+            <option value="AI / CLOUD">AI / CLOUD</option>
+            <option value="OFFERING">OFFERING</option>
+          </select>
+          <span class="wl-status-msg mono" id="wl-status-msg"></span>
+        </div>
+        <div class="wl-filter-right">
+          <span class="wl-names-count mono" id="wl-names-count">0 Names</span>
+          <input id="wl-lookup-input" class="wl-lookup-input" type="search" placeholder="Look Up" autocomplete="off" />
+        </div>
+      </div>
+
+      <!-- 2-Line-Per-Stock Catalyst Table -->
+      <div class="wl-table-header">
+        <span class="wl-col-ticker">Ticker</span>
+        <span class="wl-col-pct" title="Pre-Market % Change (or Gap / Session % outside pre-market)">Pre-Mkt %</span>
+        <span class="wl-col-price">Price</span>
+        <span class="wl-col-adr">ADR</span>
+        <span class="wl-col-theme">Theme</span>
+      </div>
+
+      <div class="wl-rows" id="wl-rows">
+        <div class="wl-empty">Loading Finviz screeners...</div>
+      </div>
+
+      <div class="wl-footer">
+        <div class="wl-footer-left">
+          <span class="wl-footer-badge">FV</span>
+          <span>Finviz Elite Screeners · Pre-Market &amp; 48h News</span>
+        </div>
+        <span class="wl-footer-right">Not Financial Advice</span>
       </div>
     </section>
 

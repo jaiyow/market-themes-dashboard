@@ -29,6 +29,11 @@
     leaderSort: { key: "return", dir: "desc" },
     drawerSort: { key: "rs_rating", dir: "desc" },
     cache: {}, // { us: {...}, india: {...} }
+    watchlistData: null,
+    activeScreenerId: null,
+    wlNewsOnly: false,
+    wlTagFilter: "",
+    wlLookup: "",
     renderedPoints: [], // Hit-test geometry from last canvas draw
   };
 
@@ -74,6 +79,21 @@
     drawerStockCount: document.getElementById("drawer-stock-count"),
     drawerColRet: document.getElementById("drawer-col-ret"),
     drawerStocksBody: document.getElementById("drawer-stocks-body"),
+    // Views & US Watchlist
+    themesDashboardView: document.getElementById("themes-dashboard-view"),
+    watchlistView: document.getElementById("watchlist-view"),
+    wlActiveTitle: document.getElementById("wl-active-title"),
+    wlActiveCount: document.getElementById("wl-active-count"),
+    wlTimestamp: document.getElementById("wl-timestamp"),
+    wlRefreshBtn: document.getElementById("wl-refresh-btn"),
+    wlRefreshLabel: document.getElementById("wl-refresh-label"),
+    wlScreenerTabs: document.getElementById("wl-screener-tabs"),
+    wlNewsOnlyBtn: document.getElementById("wl-news-only-btn"),
+    wlTagFilter: document.getElementById("wl-tag-filter"),
+    wlStatusMsg: document.getElementById("wl-status-msg"),
+    wlNamesCount: document.getElementById("wl-names-count"),
+    wlLookupInput: document.getElementById("wl-lookup-input"),
+    wlRows: document.getElementById("wl-rows"),
   };
 
   const ctx = el.canvas.getContext("2d");
@@ -123,6 +143,16 @@
     state.market = marketCode;
     localStorage.setItem("gmt_market", marketCode);
     syncToggleButtons();
+
+    if (marketCode === "watchlist") {
+      el.themesDashboardView.classList.add("hidden");
+      el.watchlistView.classList.remove("hidden");
+      await loadWatchlist(false);
+      return;
+    }
+
+    el.watchlistView.classList.add("hidden");
+    el.themesDashboardView.classList.remove("hidden");
 
     if (state.cache[marketCode]) {
       renderAll();
@@ -987,13 +1017,220 @@
     if (e.key === "Escape") closeDrawer();
   });
 
+  // =========================================================================
+  // US Watchlist Tab (Finviz Screeners · Pre-Market % · Last 48h News)
+  // =========================================================================
+
+  async function loadWatchlist(forceFetch = false) {
+    if (state.watchlistData && !forceFetch) {
+      renderWatchlist();
+      return;
+    }
+    el.wlRows.innerHTML = `<div class="wl-empty">Loading Finviz screeners...</div>`;
+    try {
+      const res = await fetch(`./data/us_watchlist.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      state.watchlistData = await res.json();
+      if (!state.activeScreenerId && state.watchlistData.screeners?.length) {
+        state.activeScreenerId = state.watchlistData.screeners[0].id;
+      }
+      renderWatchlist();
+    } catch (err) {
+      el.wlRows.innerHTML = `<div class="wl-empty">Could not load data/us_watchlist.json (${escapeHtml(err.message)}). Run pipeline/fetch_finviz_watchlist.py or start server.py and click Refresh.</div>`;
+    }
+  }
+
+  async function refreshWatchlistLive() {
+    el.wlRefreshBtn.disabled = true;
+    el.wlRefreshBtn.classList.add("spinning");
+    el.wlRefreshLabel.textContent = "Refreshing...";
+    el.wlStatusMsg.textContent = "Fetching Finviz screeners, Pre-Market % & 48h news...";
+
+    try {
+      // Try live local server endpoint first (when running `python server.py`)
+      const apiRes = await fetch("/api/refresh-watchlist", { method: "POST" });
+      if (apiRes.ok) {
+        state.watchlistData = await apiRes.json();
+        if (!state.activeScreenerId && state.watchlistData.screeners?.length) {
+          state.activeScreenerId = state.watchlistData.screeners[0].id;
+        }
+        el.wlStatusMsg.textContent = "Live Finviz refresh complete";
+        renderWatchlist();
+      } else {
+        throw new Error("static-host");
+      }
+    } catch (_err) {
+      // Fallback on static GitHub Pages host: cache-bust reload latest JSON
+      await loadWatchlist(true);
+      el.wlStatusMsg.innerHTML = `Reloaded latest snapshot · <a href="https://github.com/jaiyow/market-themes-dashboard/actions/workflows/us_watchlist_refresh.yml" target="_blank" rel="noopener noreferrer" style="color:#10d876;text-decoration:underline;">Run Finviz Action ↗</a>`;
+    } finally {
+      el.wlRefreshBtn.disabled = false;
+      el.wlRefreshBtn.classList.remove("spinning");
+      el.wlRefreshLabel.textContent = "Refresh";
+    }
+  }
+
+  function renderWatchlist() {
+    const data = state.watchlistData;
+    if (!data || !data.screeners?.length) {
+      el.wlRows.innerHTML = `<div class="wl-empty">No Finviz screeners available.</div>`;
+      return;
+    }
+
+    el.wlTimestamp.textContent = data.meta.display_time || data.meta.generated_at_utc;
+    el.asofText.textContent = `US WATCHLIST · ${data.meta.display_time || ""}`;
+    el.footerCoverage.textContent = `${data.meta.screener_count} Finviz screeners · ${data.meta.unique_ticker_count} unique US tickers · ${data.meta.news_lookback_hours}h news`;
+
+    // Render screener pill tabs
+    el.wlScreenerTabs.innerHTML = data.screeners
+      .map((sc) => {
+        const isActive = sc.id === state.activeScreenerId;
+        const c = sc.color || "#f59e0b";
+        return `
+          <button
+            type="button"
+            class="wl-tab-pill ${isActive ? "active" : ""}"
+            data-screener-id="${escapeHtml(sc.id)}"
+            style="--tab-color:${escapeHtml(c)};--tab-border:${hexToRgba(c, 0.55)};--tab-bg-active:${hexToRgba(c, 0.24)};"
+          >
+            <span class="wl-tab-icon">${escapeHtml(sc.icon || "●")}</span>
+            <span>${escapeHtml(sc.name)}</span>
+            <span class="wl-tab-count">${sc.count}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    el.wlScreenerTabs.querySelectorAll(".wl-tab-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeScreenerId = btn.dataset.screenerId;
+        renderWatchlist();
+      });
+    });
+
+    const active = data.screeners.find((s) => s.id === state.activeScreenerId) || data.screeners[0];
+    el.wlActiveTitle.textContent = active.name;
+    el.wlActiveCount.textContent = `${active.count} Tickers`;
+    el.wlNewsOnlyBtn.classList.toggle("active", state.wlNewsOnly);
+
+    const q = state.wlLookup.trim().toLowerCase();
+    const filtered = (active.items || []).filter((item) => {
+      const hasNews = item.news && item.news.length > 0;
+      if (state.wlNewsOnly && !hasNews) return false;
+      if (state.wlTagFilter) {
+        const hasTag = (item.news || []).some((n) => (n.tags || []).includes(state.wlTagFilter));
+        if (!hasTag) return false;
+      }
+      if (q) {
+        const matchTicker = item.ticker.toLowerCase().includes(q);
+        const matchTheme = (item.theme || "").toLowerCase().includes(q);
+        const matchNews = (item.news || []).some((n) => (n.title || "").toLowerCase().includes(q));
+        if (!matchTicker && !matchTheme && !matchNews) return false;
+      }
+      return true;
+    });
+
+    el.wlNamesCount.textContent = `${filtered.length} Names`;
+
+    if (filtered.length === 0) {
+      el.wlRows.innerHTML = `<div class="wl-empty">No tickers match current filters.</div>`;
+      return;
+    }
+
+    const flagColor = active.color || "#f59e0b";
+    el.wlRows.innerHTML = filtered
+      .map((item) => {
+        const pm = item.premarket_pct ?? 0;
+        const pmClass = pm > 0 ? "pos" : pm < 0 ? "neg" : "";
+        const pmSign = pm > 0 ? "+" : "";
+        const pmSourceTitle =
+          item.premarket_source === "premarket"
+            ? "Live Pre-Market %"
+            : item.premarket_source === "gap"
+            ? "Finviz Gap %"
+            : "Session Change %";
+        const tvUrl = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(item.tv_symbol || item.ticker)}`;
+        const topNews = item.news && item.news.length > 0 ? item.news[0] : null;
+
+        let newsHtml = `<div class="wl-news-line"><span class="wl-no-news">No news in last 48h</span></div>`;
+        if (topNews) {
+          const impactHtml = topNews.impact
+            ? `<span class="wl-impact-pill">Impact ${topNews.impact}</span>`
+            : "";
+          const tagsHtml = (topNews.tags || [])
+            .map((tg) => `<span class="wl-cat-pill ${tg === "OFFERING" ? "tag-warn" : ""}">${escapeHtml(tg)}</span>`)
+            .join("");
+          const copyPayload = `${item.ticker} (${pmSign}${pm.toFixed(1)}%) — ${topNews.title}`;
+          newsHtml = `
+            <div class="wl-news-line">
+              <div class="wl-news-content">
+                <span class="wl-news-time">${escapeHtml(topNews.day_time)} &nbsp;${escapeHtml(topNews.age)}</span>
+                ${impactHtml}
+                ${tagsHtml}
+                <a class="wl-headline" href="${escapeHtml(topNews.url || tvUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(topNews.title)}">${escapeHtml(topNews.title)}</a>
+              </div>
+              <button type="button" class="wl-copy-btn" data-copy="${escapeHtml(copyPayload)}">Copy</button>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="wl-stock-block">
+            <div class="wl-stock-main">
+              <div class="wl-ticker-cell">
+                <span class="wl-flag" style="--flag-color:${escapeHtml(flagColor)}">⚑</span>
+                <a class="wl-ticker-link" href="${tvUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.ticker)}</a>
+              </div>
+              <div class="wl-num ${pmClass}" title="${pmSourceTitle}">${pmSign}${pm.toFixed(1)}%</div>
+              <div class="wl-num">${item.price !== null ? item.price.toFixed(2) : "--"}</div>
+              <div class="wl-num">${item.adr_pct !== null ? item.adr_pct.toFixed(1) + "%" : "--"}</div>
+              <div class="wl-theme-cell" title="${escapeHtml(item.theme)}">${escapeHtml(item.theme)}</div>
+            </div>
+            ${newsHtml}
+          </div>
+        `;
+      })
+      .join("");
+
+    el.wlRows.querySelectorAll(".wl-copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy || "");
+          btn.textContent = "Copied";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = "Copy";
+            btn.classList.remove("copied");
+          }, 1200);
+        } catch (_e) {
+          // ignore clipboard errors on non-https
+        }
+      });
+    });
+  }
+
+  el.wlRefreshBtn.addEventListener("click", refreshWatchlistLive);
+  el.wlNewsOnlyBtn.addEventListener("click", () => {
+    state.wlNewsOnly = !state.wlNewsOnly;
+    renderWatchlist();
+  });
+  el.wlTagFilter.addEventListener("change", (e) => {
+    state.wlTagFilter = e.target.value;
+    renderWatchlist();
+  });
+  el.wlLookupInput.addEventListener("input", (e) => {
+    state.wlLookup = e.target.value;
+    renderWatchlist();
+  });
+
   // Responsive Canvas Resize
   const ro = new ResizeObserver(() => {
     const data = currentData();
-    if (data) drawScatterPlot(data);
+    if (data && state.market !== "watchlist") drawScatterPlot(data);
   });
   ro.observe(el.canvasContainer);
 
   // Initialize
-  loadMarket(state.market === "india" ? "india" : "us");
+  const initMarket = ["us", "india", "watchlist"].includes(state.market) ? state.market : "us";
+  loadMarket(initMarket);
 })();

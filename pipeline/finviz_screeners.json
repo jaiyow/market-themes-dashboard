@@ -1,0 +1,42 @@
+{
+  "description": "Configure your Finviz Elite screeners below. Paste any Finviz screener URL into 'url' (or set 'f', 's', 'o' directly).",
+  "max_tickers_per_screener": 25,
+  "news_lookback_hours": 48,
+  "screeners": [
+    {
+      "id": "pre-market",
+      "name": "Pre-Market",
+      "icon": "⚡",
+      "color": "#f59e0b",
+      "url": "https://elite.finviz.com/screener.ashx?v=111&f=sh_avgvol_o300,sh_price_o2,ta_gap_u2&o=-gap"
+    },
+    {
+      "id": "after-hours",
+      "name": "After-Hours",
+      "icon": "⚡",
+      "color": "#eab308",
+      "url": "https://elite.finviz.com/screener.ashx?v=111&f=sh_avgvol_o300,sh_price_o2,ta_change_u3&o=-change"
+    },
+    {
+      "id": "high-rvol",
+      "name": "High RVOL EP",
+      "icon": "📌",
+      "color": "#f43f5e",
+      "url": "https://elite.finviz.com/screener.ashx?v=111&f=sh_avgvol_o300,sh_price_o5,sh_relvol_o2,ta_change_u2&o=-relvolume"
+    },
+    {
+      "id": "momentum-leaders",
+      "name": "Momentum Leaders",
+      "icon": "⭐",
+      "color": "#38bdf8",
+      "url": "https://elite.finviz.com/screener.ashx?v=111&f=sh_avgvol_o300,sh_price_o5,ta_highlow52w_nh,ta_perf_13w20o&o=-perf13w"
+    },
+    {
+      "id": "high-adr-movers",
+      "name": "High ADR Movers",
+      "icon": "●",
+      "color": "#10b981",
+      "url": "https://elite.finviz.com/screener.ashx?v=111&f=sh_avgvol_o300,sh_price_o2,ta_volatility_mo5,ta_change_u2&o=-change"
+    }
+  ]
+}

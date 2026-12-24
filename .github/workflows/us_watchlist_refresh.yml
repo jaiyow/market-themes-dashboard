@@ -1,0 +1,72 @@
+name: US Watchlist Finviz Refresh
+
+on:
+  schedule:
+    # Pre-market refresh Mon-Fri at 13:00 UTC (08:00 AM EST / 09:00 AM EDT)
+    - cron: "0 13 * * 1-5"
+  workflow_dispatch: # Triggered on-demand or via Refresh button
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "us-watchlist-finviz"
+  cancel-in-progress: false
+
+jobs:
+  refresh-watchlist:
+    name: Fetch Finviz Screeners, Pre-Market % & 48h News
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install pipeline dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Run Finviz Elite Watchlist ETL
+        env:
+          FINVIZ_API_TOKEN: ${{ secrets.FINVIZ_API_TOKEN }}
+        run: python pipeline/fetch_finviz_watchlist.py
+
+      - name: Commit updated US watchlist if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
+          git add public/data/us_watchlist.json
+          if git diff --staged --quiet; then
+            echo "No US watchlist changes to commit."
+          else
+            DATE=$(date -u +"%Y-%m-%d %H:%M UTC")
+            git commit -m "chore(us-watchlist): Finviz screener & 48h news refresh (${DATE})"
+            git push
+          fi
+
+      - name: Upload static site artifact for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy-pages:
+    name: Deploy Dashboard to GitHub Pages
+    needs: refresh-watchlist
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

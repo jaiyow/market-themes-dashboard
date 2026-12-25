@@ -1536,3 +1536,301 @@ html, body {
   gap: 8px;
   margin-top: 2px;
 }
+
+/* ==========================================================================
+   India Watchlist Tab — Finviz-Style Stock Cards (TheWrap + NSE MCP 3-Pane TA)
+   ========================================================================== */
+
+.iwl-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.iwl-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #0c121e;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.iwl-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.iwl-tab-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: #080c14;
+  border: 1px solid #263144;
+  color: #cbd5e1;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.iwl-tab-btn:hover {
+  border-color: #475569;
+  color: #ffffff;
+}
+
+.iwl-tab-btn.active {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: var(--iwl-color, #10b981);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--iwl-color, #10b981);
+}
+
+.iwl-tab-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+}
+
+.iwl-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.iwl-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 2px 4px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.iwl-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Finviz-Style Card */
+.fv-card {
+  background: #141923;
+  border: 1px solid #283142;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.fv-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  border-bottom: 1px solid #242d3d;
+}
+
+.fv-chart-wrap {
+  position: relative;
+  background: #10151e;
+  border-right: 1px solid #242d3d;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+}
+
+.fv-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px 4px;
+  font-size: 11.5px;
+}
+
+.fv-chart-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fv-ticker-big {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 800;
+  color: #f8fafc;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.fv-ticker-big:hover {
+  color: #38bdf8;
+}
+
+.fv-ohlc-bar {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.fv-canvas-box {
+  position: relative;
+  width: 100%;
+  height: 335px;
+}
+
+.fv-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Right Fundamentals & TA Stats Panel (Finviz Style) */
+.fv-stats-panel {
+  background: #151b26;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fv-company-hdr {
+  border-bottom: 1px solid #242d3d;
+  padding-bottom: 7px;
+}
+
+.fv-company-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.fv-company-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #60a5fa;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fv-company-name:hover {
+  text-decoration: underline;
+}
+
+.fv-industry {
+  font-size: 11.5px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.fv-scan-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.fv-scan-pill {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #7dd3fc;
+}
+
+.fv-kv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+  font-size: 11.5px;
+}
+
+.fv-kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.fv-k {
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.fv-v {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #f1f5f9;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Bottom Filings Feed (Matches Finviz Bottom News Strip) */
+.fv-filings {
+  background: #10151f;
+  padding: 8px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fv-filing-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.fv-filing-date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #8a9bb5;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.fv-filing-headline {
+  color: #60a5fa;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.fv-filing-headline:hover {
+  text-decoration: underline;
+}
+
+.fv-filing-summary {
+  color: #cbd5e1;
+  font-size: 11.5px;
+}
+
+@media (max-width: 1020px) {
+  .fv-top-grid {
+    grid-template-columns: 1fr;
+  }
+  .fv-chart-wrap {
+    border-right: none;
+    border-bottom: 1px solid #242d3d;
+  }
+}

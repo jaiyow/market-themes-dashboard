@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261224b" />
+  <link rel="stylesheet" href="./styles.css?v=20261225a" />
 </head>
 <body>
   <div class="app-shell">
@@ -42,6 +42,10 @@
           <button id="btn-market-india" class="seg-btn" data-market="india" type="button">
             <span class="market-code">INDIA</span>
             <span class="market-bench">NIFTY 50</span>
+          </button>
+          <button id="btn-market-india-watchlist" class="seg-btn" data-market="india-watchlist" type="button">
+            <span class="market-code">INDIA WATCHLIST</span>
+            <span class="market-bench">THEWRAP</span>
           </button>
           <button id="btn-market-watchlist" class="seg-btn" data-market="watchlist" type="button">
             <span class="market-code">US WATCHLIST</span>
@@ -268,6 +272,31 @@
       </div>
     </section>
 
+    <!-- India Watchlist Tab (TheWrap Scanners + Filings + NSE MCP 3-Pane TA Cards) -->
+    <section id="india-watchlist-view" class="iwl-shell hidden" aria-label="India Watchlist Terminal">
+      <div class="iwl-topbar">
+        <div class="iwl-tabs" id="iwl-tabs" role="tablist"></div>
+        <div class="iwl-controls">
+          <select id="iwl-sort" class="wl-tag-select" aria-label="Sort India Watchlist">
+            <option value="rs">Sort: RS Rating</option>
+            <option value="impact">Sort: Filing Impact</option>
+            <option value="chg_1d">Sort: 1D Change %</option>
+            <option value="adr">Sort: 20D ADR %</option>
+            <option value="deliv">Sort: Delivery %</option>
+            <option value="mcap">Sort: Market Cap</option>
+          </select>
+          <input id="iwl-search" class="wl-lookup-input" type="search" placeholder="Filter ticker / filing..." autocomplete="off" />
+        </div>
+      </div>
+      <div class="iwl-subbar">
+        <span id="iwl-subtitle" class="iwl-subtitle-text">Loading TheWrap scanners &amp; NSE MCP charts...</span>
+        <span id="iwl-count" class="mono muted">0 stocks</span>
+      </div>
+      <div class="iwl-cards" id="iwl-cards">
+        <div class="wl-empty">Loading India Watchlist...</div>
+      </div>
+    </section>
+
     <footer class="footer">
       <span>Zero-cost static quantitative terminal · Data via Yahoo Finance (adjusted daily OHLCV) · Updated weekly after Friday close.</span>
       <span class="mono" id="footer-coverage">--</span>
@@ -358,6 +387,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261224b" defer></script>
+  <script src="./app.js?v=20261225a" defer></script>
 </body>
 </html>

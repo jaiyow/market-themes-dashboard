@@ -34,6 +34,10 @@
     wlNewsOnly: false,
     wlTagFilter: "",
     wlLookup: "",
+    indiaWatchlistData: null,
+    activeIndiaWlId: "fundamental",
+    iwlSort: "rs",
+    iwlSearch: "",
     renderedPoints: [], // Hit-test geometry from last canvas draw
   };
 
@@ -102,6 +106,14 @@
     wlNamesCount: document.getElementById("wl-names-count"),
     wlLookupInput: document.getElementById("wl-lookup-input"),
     wlRows: document.getElementById("wl-rows"),
+    // India Watchlist
+    indiaWatchlistView: document.getElementById("india-watchlist-view"),
+    iwlTabs: document.getElementById("iwl-tabs"),
+    iwlSort: document.getElementById("iwl-sort"),
+    iwlSearch: document.getElementById("iwl-search"),
+    iwlSubtitle: document.getElementById("iwl-subtitle"),
+    iwlCount: document.getElementById("iwl-count"),
+    iwlCards: document.getElementById("iwl-cards"),
   };
 
   const ctx = el.canvas.getContext("2d");
@@ -154,12 +166,22 @@
 
     if (marketCode === "watchlist") {
       el.themesDashboardView.classList.add("hidden");
+      el.indiaWatchlistView.classList.add("hidden");
       el.watchlistView.classList.remove("hidden");
       await loadWatchlist(false);
       return;
     }
 
+    if (marketCode === "india-watchlist") {
+      el.themesDashboardView.classList.add("hidden");
+      el.watchlistView.classList.add("hidden");
+      el.indiaWatchlistView.classList.remove("hidden");
+      await loadIndiaWatchlist(false);
+      return;
+    }
+
     el.watchlistView.classList.add("hidden");
+    el.indiaWatchlistView.classList.add("hidden");
     el.themesDashboardView.classList.remove("hidden");
 
     if (state.cache[marketCode]) {
@@ -1353,14 +1375,382 @@
     renderWatchlist();
   });
 
+  // =========================================================================
+  // India Watchlist Tab (TheWrap Scanners + Filings + NSE MCP 3-Pane TA Cards)
+  // =========================================================================
+
+  async function loadIndiaWatchlist(forceFetch = false) {
+    if (state.indiaWatchlistData && !forceFetch) {
+      renderIndiaWatchlist();
+      return;
+    }
+    el.iwlCards.innerHTML = `<div class="wl-empty">Loading India Watchlist (TheWrap + NSE MCP)...</div>`;
+    try {
+      const res = await fetch(`./data/india_watchlist.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      state.indiaWatchlistData = await res.json();
+      renderIndiaWatchlist();
+    } catch (err) {
+      el.iwlCards.innerHTML = `<div class="wl-empty">Could not load data/india_watchlist.json (${escapeHtml(err.message)}).</div>`;
+    }
+  }
+
+  function drawIndiaStockCardCanvas(canvas, item) {
+    const ch = item.chart;
+    if (!ch || !ch.dates || ch.dates.length < 2) return;
+
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const W = Math.max(320, Math.floor(rect.width));
+    const H = Math.max(300, Math.floor(rect.height));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = Math.floor(W * dpr);
+    canvas.height = Math.floor(H * dpr);
+    const c = canvas.getContext("2d");
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, W, H);
+
+    const n = ch.dates.length;
+    const padL = 8;
+    const padR = 54;
+    const plotW = W - padL - padR;
+
+    // 3 Pane vertical bands: Price (0..62%), Traded Vol (65..81%), Delivered Vol (84..96%)
+    const p1Top = 10, p1Bot = Math.floor(H * 0.60);
+    const p2Top = p1Bot + 14, p2Bot = Math.floor(H * 0.78);
+    const p3Top = p2Bot + 14, p3Bot = H - 20;
+
+    // Pane 1 Y domain (include OHLC + Fib levels)
+    let pMin = Infinity, pMax = -Infinity;
+    for (let i = 0; i < n; i++) {
+      if (ch.l[i] !== null && ch.l[i] < pMin) pMin = ch.l[i];
+      if (ch.h[i] !== null && ch.h[i] > pMax) pMax = ch.h[i];
+    }
+    const pSpan = Math.max(1, pMax - pMin);
+    pMin -= pSpan * 0.05;
+    pMax += pSpan * 0.05;
+
+    const xAt = (i) => padL + ((i + 0.5) / n) * plotW;
+    const y1At = (v) => p1Top + (p1Bot - p1Top) * (1 - (v - pMin) / (pMax - pMin));
+
+    // Subtle Grid
+    c.strokeStyle = "rgba(148,163,184,0.08)";
+    c.lineWidth = 1;
+    const yTicks = niceTicks(pMin, pMax, 5);
+    c.font = "500 10px 'JetBrains Mono', monospace";
+    yTicks.forEach((t) => {
+      const y = y1At(t);
+      if (y < p1Top || y > p1Bot) return;
+      c.beginPath();
+      c.moveTo(padL, y);
+      c.lineTo(padL + plotW, y);
+      c.stroke();
+      c.fillStyle = "#8a9bb5";
+      c.textAlign = "left";
+      c.textBaseline = "middle";
+      c.fillText(t.toFixed(0), padL + plotW + 5, y);
+    });
+
+    // Fibonacci Retracement Dashed Lines
+    (item.ta.fib_levels || []).forEach((fib) => {
+      if (fib.ratio === 0 || fib.ratio === 1) return; // keep middle retracements crisp
+      const y = y1At(fib.price);
+      if (y < p1Top || y > p1Bot) return;
+      c.save();
+      c.setLineDash([4, 4]);
+      c.strokeStyle = hexToRgba(fib.color, 0.55);
+      c.lineWidth = 1;
+      c.beginPath();
+      c.moveTo(padL, y);
+      c.lineTo(padL + plotW, y);
+      c.stroke();
+      c.restore();
+
+      c.fillStyle = hexToRgba(fib.color, 0.85);
+      c.font = "600 9px 'JetBrains Mono', monospace";
+      c.textAlign = "right";
+      c.textBaseline = "bottom";
+      c.fillText(`${(fib.ratio * 100).toFixed(1)}%`, padL + plotW - 3, y - 1);
+    });
+
+    // Moving Averages (EMA 8, EMA 21, SMA 50, SMA 200)
+    const maSeries = [
+      { arr: ch.ema8, color: "#38bdf8", lw: 1.1 },
+      { arr: ch.ema21, color: "#f59e0b", lw: 1.3 },
+      { arr: ch.sma50, color: "#ec4899", lw: 1.5 },
+      { arr: ch.sma200, color: "#e2e8f0", lw: 1.6 },
+    ];
+    maSeries.forEach(({ arr, color, lw }) => {
+      if (!arr) return;
+      c.strokeStyle = color;
+      c.lineWidth = lw;
+      c.beginPath();
+      let started = false;
+      for (let i = 0; i < n; i++) {
+        const val = arr[i];
+        if (val === null || val === undefined || val < pMin * 0.9 || val > pMax * 1.1) continue;
+        const x = xAt(i), y = y1At(val);
+        if (!started) { c.moveTo(x, y); started = true; } else { c.lineTo(x, y); }
+      }
+      c.stroke();
+    });
+
+    // Candlesticks
+    const cw = Math.max(1.8, (plotW / n) * 0.64);
+    for (let i = 0; i < n; i++) {
+      const o = ch.o[i], h = ch.h[i], l = ch.l[i], cl = ch.c[i];
+      if (o === null || cl === null) continue;
+      const x = xAt(i);
+      const up = cl >= o;
+      const col = up ? "#10b981" : "#f43f5e";
+      c.strokeStyle = col;
+      c.fillStyle = col;
+      c.lineWidth = 1;
+      c.beginPath();
+      c.moveTo(x, y1At(h));
+      c.lineTo(x, y1At(l));
+      c.stroke();
+      const yTop = y1At(Math.max(o, cl));
+      const yBot = y1At(Math.min(o, cl));
+      c.fillRect(x - cw / 2, yTop, cw, Math.max(1.2, yBot - yTop));
+    }
+
+    // LTP Right-Axis Highlight Pill
+    const ltpY = y1At(item.ta.ltp);
+    c.fillStyle = item.ta.chg_1d_pct >= 0 ? "#10b981" : "#f43f5e";
+    roundRect(c, padL + plotW + 2, ltpY - 8, 48, 16, 3);
+    c.fill();
+    c.fillStyle = "#04120a";
+    c.font = "700 9.5px 'JetBrains Mono', monospace";
+    c.textAlign = "left";
+    c.textBaseline = "middle";
+    c.fillText(item.ta.ltp.toFixed(0), padL + plotW + 5, ltpY);
+
+    // Pane 2: Traded Volume
+    const maxV = Math.max(1, ...ch.v);
+    c.strokeStyle = "rgba(148,163,184,0.14)";
+    c.beginPath();
+    c.moveTo(padL, p2Top - 2);
+    c.lineTo(padL + plotW, p2Top - 2);
+    c.stroke();
+
+    c.fillStyle = "#64748b";
+    c.font = "600 9px Inter, sans-serif";
+    c.textAlign = "left";
+    c.textBaseline = "top";
+    c.fillText("TRADED VOL", padL + 2, p2Top);
+
+    for (let i = 0; i < n; i++) {
+      const v = ch.v[i] || 0;
+      const bh = ((v / maxV) * (p2Bot - p2Top - 8));
+      const up = ch.c[i] >= ch.o[i];
+      c.fillStyle = up ? "rgba(16,185,129,0.65)" : "rgba(244,63,94,0.65)";
+      c.fillRect(xAt(i) - cw / 2, p2Bot - bh, cw, bh);
+    }
+
+    // Pane 3: Delivered Volume (Separate Pane)
+    const maxDV = Math.max(1, ...ch.dv);
+    c.strokeStyle = "rgba(148,163,184,0.14)";
+    c.beginPath();
+    c.moveTo(padL, p3Top - 2);
+    c.lineTo(padL + plotW, p3Top - 2);
+    c.stroke();
+
+    c.fillStyle = "#38bdf8";
+    c.font = "600 9px Inter, sans-serif";
+    c.textAlign = "left";
+    c.textBaseline = "top";
+    c.fillText("DELIVERED VOL", padL + 2, p3Top);
+
+    for (let i = 0; i < n; i++) {
+      const dv = ch.dv[i] || 0;
+      const dp = ch.dp[i] || 0;
+      const bh = ((dv / maxDV) * (p3Bot - p3Top - 8));
+      c.fillStyle = dp >= 50 ? "rgba(56,189,248,0.85)" : dp >= 35 ? "rgba(129,140,248,0.75)" : "rgba(148,163,184,0.55)";
+      c.fillRect(xAt(i) - cw / 2, p3Bot - bh, cw, bh);
+    }
+
+    // Bottom Date Labels
+    c.fillStyle = "#64748b";
+    c.font = "500 9.5px 'JetBrains Mono', monospace";
+    c.textAlign = "center";
+    c.textBaseline = "top";
+    const step = Math.max(1, Math.floor(n / 6));
+    for (let i = 0; i < n; i += step) {
+      c.fillText(ch.dates[i].slice(5), xAt(i), p3Bot + 4);
+    }
+  }
+
+  function renderIndiaWatchlist() {
+    const data = state.indiaWatchlistData;
+    if (!data || !data.watchlists?.length) {
+      el.iwlCards.innerHTML = `<div class="wl-empty">No India Watchlist data available.</div>`;
+      return;
+    }
+
+    el.asofText.textContent = `INDIA WATCHLIST · ${data.meta.display_time}`;
+    el.footerCoverage.textContent = `TheWrap Top 20 Fundamental & Top 20 Technical · NSE MCP + Delivered Volume`;
+
+    // Render Fundamental / Technical tabs
+    el.iwlTabs.innerHTML = data.watchlists
+      .map((wl) => {
+        const isActive = wl.id === state.activeIndiaWlId;
+        return `
+          <button
+            type="button"
+            class="iwl-tab-btn ${isActive ? "active" : ""}"
+            data-iwl-id="${escapeHtml(wl.id)}"
+            style="--iwl-color:${escapeHtml(wl.color)}"
+          >
+            <span>${escapeHtml(wl.name)}</span>
+            <span class="iwl-tab-badge">${wl.count}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    el.iwlTabs.querySelectorAll(".iwl-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeIndiaWlId = btn.dataset.iwlId;
+        renderIndiaWatchlist();
+      });
+    });
+
+    const active = data.watchlists.find((w) => w.id === state.activeIndiaWlId) || data.watchlists[0];
+    el.iwlSubtitle.textContent = active.subtitle;
+
+    const q = state.iwlSearch.trim().toLowerCase();
+    let items = [...(active.items || [])].filter((it) => {
+      if (!q) return true;
+      const inTicker = it.ticker.toLowerCase().includes(q) || (it.company || "").toLowerCase().includes(q);
+      const inInd = (it.industry || "").toLowerCase().includes(q);
+      const inFil = (it.filings || []).some((f) => (f.headline || "").toLowerCase().includes(q) || (f.category || "").toLowerCase().includes(q));
+      return inTicker || inInd || inFil;
+    });
+
+    items.sort((a, b) => {
+      if (state.iwlSort === "impact") return ((b.latest_filing?.impact ?? 0) - (a.latest_filing?.impact ?? 0));
+      if (state.iwlSort === "chg_1d") return ((b.ta?.chg_1d_pct ?? -999) - (a.ta?.chg_1d_pct ?? -999));
+      if (state.iwlSort === "adr") return ((b.ta?.adr_20_pct ?? 0) - (a.ta?.adr_20_pct ?? 0));
+      if (state.iwlSort === "deliv") return ((b.ta?.latest_deliv_pct ?? 0) - (a.ta?.latest_deliv_pct ?? 0));
+      if (state.iwlSort === "mcap") return ((b.mcap_cr ?? 0) - (a.mcap_cr ?? 0));
+      return (b.rs - a.rs) || (b.mcap_cr - a.mcap_cr);
+    });
+
+    el.iwlCount.textContent = `${items.length} stocks`;
+
+    if (items.length === 0) {
+      el.iwlCards.innerHTML = `<div class="wl-empty">No stocks match your filter.</div>`;
+      return;
+    }
+
+    el.iwlCards.innerHTML = items
+      .map((it, idx) => {
+        const ta = it.ta;
+        const chgSign = ta.chg_1d_pct >= 0 ? "+" : "";
+        const chgCls = ta.chg_1d_pct >= 0 ? "pos" : "neg";
+        const tvUrl = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(it.tv_symbol)}`;
+        const fib618 = (ta.fib_levels || []).find((f) => Math.abs(f.ratio - 0.618) < 0.01);
+        const fib382 = (ta.fib_levels || []).find((f) => Math.abs(f.ratio - 0.382) < 0.01);
+
+        const scansHtml = (it.scans || [])
+          .map((s) => `<span class="fv-scan-pill">${escapeHtml(s)}</span>`)
+          .join("");
+
+        const filingsHtml = (it.filings && it.filings.length > 0)
+          ? it.filings.slice(0, 3).map((f) => `
+              <div class="fv-filing-row">
+                <span class="fv-filing-date">${escapeHtml(f.date)}</span>
+                <span class="wl-impact-pill">Impact ${f.impact}</span>
+                <span class="wl-cat-pill">${escapeHtml(f.category)}</span>
+                <a class="fv-filing-headline" href="${escapeHtml(it.thewrap_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(f.headline)}${f.value_cr ? ` (₹${escapeHtml(f.value_cr)} Cr)` : ""}</a>
+                ${f.summary ? `<span class="fv-filing-summary">— ${escapeHtml(f.summary.slice(0, 140))}${f.summary.length > 140 ? "..." : ""}</span>` : ""}
+              </div>
+            `).join("")
+          : `<div class="fv-filing-row"><span class="wl-no-news">No recent exchange filings in last 85 days on TheWrap.</span></div>`;
+
+        return `
+          <article class="fv-card">
+            <div class="fv-top-grid">
+              <div class="fv-chart-wrap">
+                <div class="fv-chart-header">
+                  <div class="fv-chart-title">
+                    <a class="fv-ticker-big" href="${tvUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(it.ticker)}</a>
+                    <span class="fv-ohlc-bar">${escapeHtml(ta.as_of)} · LTP ₹${ta.ltp.toLocaleString()}</span>
+                    <span class="mono ${chgCls}" style="font-weight:700;">${chgSign}${ta.chg_1d_pct.toFixed(2)}%</span>
+                  </div>
+                  <div class="fv-ohlc-bar">
+                    <span style="color:#38bdf8">8E:${ta.ema_8}</span> ·
+                    <span style="color:#f59e0b">21E:${ta.ema_21}</span> ·
+                    <span style="color:#ec4899">50S:${ta.sma_50 ?? "--"}</span> ·
+                    <span style="color:#e2e8f0">200S:${ta.sma_200 ?? "--"}</span>
+                  </div>
+                </div>
+                <div class="fv-canvas-box">
+                  <canvas class="fv-canvas" data-iwl-idx="${idx}"></canvas>
+                </div>
+              </div>
+
+              <div class="fv-stats-panel">
+                <div class="fv-company-hdr">
+                  <div class="fv-company-row">
+                    <a class="fv-company-name" href="${escapeHtml(it.thewrap_url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(it.company)}">${escapeHtml(it.company)}</a>
+                    <a class="tv-link" href="${tvUrl}" target="_blank" rel="noopener noreferrer">TV ↗</a>
+                  </div>
+                  <div class="fv-industry">${escapeHtml(it.industry)} · Stage ${escapeHtml(it.stage)}</div>
+                  <div class="fv-scan-pills">${scansHtml}</div>
+                </div>
+
+                <div class="fv-kv-grid">
+                  <div class="fv-kv-row"><span class="fv-k">Market Cap</span><span class="fv-v">₹${Number(it.mcap_cr).toLocaleString()} Cr</span></div>
+                  <div class="fv-kv-row"><span class="fv-k">RS Rating</span><span class="fv-v pos">${it.rs}</span></div>
+                  <div class="fv-kv-row"><span class="fv-k">20D ADR%</span><span class="fv-v">${ta.adr_20_pct !== null ? ta.adr_20_pct.toFixed(2) + "%" : "--"}</span></div>
+                  <div class="fv-kv-row"><span class="fv-k">14D ATR%</span><span class="fv-v">${ta.atr_14_pct !== null ? ta.atr_14_pct.toFixed(2) + "%" : "--"}</span></div>
+                  <div class="fv-kv-row"><span class="fv-k">1Y Return</span><span class="fv-v">${escapeHtml(it.ret_1y)}</span></div>
+                  <div class="fv-kv-row"><span class="fv-k">Sales Gr (4Q)</span><span class="fv-v">${escapeHtml(it.sales_growth)}</span></div>
+                  <div class="fv-kv-row"><span class="fv-k">Profit Gr (4Q)</span><span class="fv-v">${escapeHtml(it.profit_growth)}</span></div>
+                  <div class="fv-kv-row"><span class="fv-k">Delivery %</span><span class="fv-v" style="color:#38bdf8">${ta.latest_deliv_pct !== null ? ta.latest_deliv_pct.toFixed(1) + "%" : "--"}</span></div>
+                  <div class="fv-kv-row"><span class="fv-k">20D Avg Deliv</span><span class="fv-v">${ta.avg_deliv_pct_20 !== null ? ta.avg_deliv_pct_20.toFixed(1) + "%" : "--"}</span></div>
+                  <div class="fv-kv-row"><span class="fv-k">Traded Vol</span><span class="fv-v">${(ta.latest_volume / 1000).toFixed(0)}K</span></div>
+                  <div class="fv-kv-row"><span class="fv-k">Fib 38.2%</span><span class="fv-v">₹${fib382 ? fib382.price : "--"}</span></div>
+                  <div class="fv-kv-row"><span class="fv-k">Fib 61.8%</span><span class="fv-v">₹${fib618 ? fib618.price : "--"}</span></div>
+                  <div class="fv-kv-row"><span class="fv-k">52W Low</span><span class="fv-v">₹${ta.low_52w}</span></div>
+                  <div class="fv-kv-row"><span class="fv-k">52W High</span><span class="fv-v">₹${ta.high_52w}</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="fv-filings">${filingsHtml}</div>
+          </article>
+        `;
+      })
+      .join("");
+
+    // Render all High-DPI 3-Pane TA canvases
+    requestAnimationFrame(() => {
+      el.iwlCards.querySelectorAll("canvas[data-iwl-idx]").forEach((cv) => {
+        const idx = Number(cv.dataset.iwlIdx);
+        if (items[idx]) drawIndiaStockCardCanvas(cv, items[idx]);
+      });
+    });
+  }
+
+  el.iwlSort.addEventListener("change", (e) => {
+    state.iwlSort = e.target.value;
+    renderIndiaWatchlist();
+  });
+  el.iwlSearch.addEventListener("input", (e) => {
+    state.iwlSearch = e.target.value;
+    renderIndiaWatchlist();
+  });
+
   // Responsive Canvas Resize
   const ro = new ResizeObserver(() => {
     const data = currentData();
-    if (data && state.market !== "watchlist") drawScatterPlot(data);
+    if (data && state.market !== "watchlist" && state.market !== "india-watchlist") drawScatterPlot(data);
   });
   ro.observe(el.canvasContainer);
 
   // Initialize
-  const initMarket = ["us", "india", "watchlist"].includes(state.market) ? state.market : "us";
+  const initMarket = ["us", "india", "india-watchlist", "watchlist"].includes(state.market) ? state.market : "us";
   loadMarket(initMarket);
 })();

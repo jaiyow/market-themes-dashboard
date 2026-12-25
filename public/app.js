@@ -18,6 +18,7 @@
 
   const state = {
     market: localStorage.getItem("gmt_market") || "us",
+    theme: localStorage.getItem("gmt_theme") || "dark", // "dark" | "light"
     level: "subthemes", // "themes" | "subthemes"
     horizon: "3m", // "1w" | "1m" | "3m" | "6m" | "ytd" | "1y"
     xaxis: "vol", // "vol" | "adr"
@@ -114,7 +115,37 @@
     iwlSubtitle: document.getElementById("iwl-subtitle"),
     iwlCount: document.getElementById("iwl-count"),
     iwlCards: document.getElementById("iwl-cards"),
+    // Theme & Mobile Scatter Toggle
+    btnThemeToggle: document.getElementById("btn-theme-toggle"),
+    themeToggleIcon: document.getElementById("theme-toggle-icon"),
+    themeToggleLabel: document.getElementById("theme-toggle-label"),
+    btnMobileScatter: document.getElementById("btn-mobile-scatter"),
   };
+
+  function isLightMode() {
+    return state.theme === "light";
+  }
+
+  function isMobileViewport() {
+    return window.matchMedia("(max-width: 768px)").matches;
+  }
+
+  function applyTheme(mode) {
+    state.theme = mode === "light" ? "light" : "dark";
+    localStorage.setItem("gmt_theme", state.theme);
+    document.documentElement.setAttribute("data-theme", state.theme);
+    if (el.themeToggleIcon && el.themeToggleLabel) {
+      el.themeToggleIcon.textContent = state.theme === "light" ? "🌙" : "☀";
+      el.themeToggleLabel.textContent = state.theme === "light" ? "Night" : "Day";
+    }
+    const data = currentData();
+    if (data && state.market !== "watchlist" && state.market !== "india-watchlist") {
+      drawScatterPlot(data);
+    }
+    if (state.market === "india-watchlist" && state.indiaWatchlistData) {
+      renderIndiaWatchlist();
+    }
+  }
 
   const ctx = el.canvas.getContext("2d");
 
@@ -468,6 +499,7 @@
     ctx.fillRect(bxPx, byPx, Math.max(0, pad.left + plotW - bxPx), Math.max(0, pad.top + plotH - byPx));
 
     // Gridlines & Axis Ticks
+    const light = isLightMode();
     const xTicks = niceTicks(xMin, xMax, 6);
     const yTicks = niceTicks(yMin, yMax, 6);
 
@@ -476,13 +508,13 @@
 
     xTicks.forEach((t) => {
       const px = toPxX(t);
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.08)";
+      ctx.strokeStyle = light ? "rgba(15, 23, 42, 0.08)" : "rgba(148, 163, 184, 0.08)";
       ctx.beginPath();
       ctx.moveTo(px, pad.top);
       ctx.lineTo(px, pad.top + plotH);
       ctx.stroke();
 
-      ctx.fillStyle = "#64748b";
+      ctx.fillStyle = light ? "#475569" : "#64748b";
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
       ctx.fillText(`${t.toFixed(state.xaxis === "adr" ? 1 : 0)}%`, px, pad.top + plotH + 8);
@@ -490,13 +522,15 @@
 
     yTicks.forEach((t) => {
       const py = toPxY(t);
-      ctx.strokeStyle = t === 0 ? "rgba(148, 163, 184, 0.22)" : "rgba(148, 163, 184, 0.08)";
+      ctx.strokeStyle = t === 0
+        ? (light ? "rgba(15, 23, 42, 0.28)" : "rgba(148, 163, 184, 0.22)")
+        : (light ? "rgba(15, 23, 42, 0.08)" : "rgba(148, 163, 184, 0.08)");
       ctx.beginPath();
       ctx.moveTo(pad.left, py);
       ctx.lineTo(pad.left + plotW, py);
       ctx.stroke();
 
-      ctx.fillStyle = "#64748b";
+      ctx.fillStyle = light ? "#475569" : "#64748b";
       ctx.textAlign = "right";
       ctx.textBaseline = "middle";
       const sign = t > 0 ? "+" : "";
@@ -504,12 +538,12 @@
     });
 
     // Plot Border
-    ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
+    ctx.strokeStyle = light ? "rgba(15, 23, 42, 0.18)" : "rgba(148, 163, 184, 0.16)";
     ctx.strokeRect(pad.left, pad.top, plotW, plotH);
 
     // Quadrant Watermarks
     ctx.font = "600 10px Inter, sans-serif";
-    ctx.fillStyle = "rgba(148, 163, 184, 0.35)";
+    ctx.fillStyle = light ? "rgba(15, 23, 42, 0.42)" : "rgba(148, 163, 184, 0.35)";
     ctx.textBaseline = "top";
     ctx.textAlign = "left";
     ctx.fillText("ALPHA LEADERS · LOWER VOL", pad.left + 10, pad.top + 8);
@@ -524,7 +558,7 @@
     // Benchmark Crosshairs (SPX / NIFTY 50)
     ctx.save();
     ctx.setLineDash([5, 5]);
-    ctx.strokeStyle = "rgba(248, 250, 252, 0.45)";
+    ctx.strokeStyle = light ? "rgba(15, 23, 42, 0.55)" : "rgba(248, 250, 252, 0.45)";
     ctx.lineWidth = 1.25;
 
     // Vertical benchmark line
@@ -544,9 +578,9 @@
     ctx.save();
     ctx.translate(bxPx, byPx);
     ctx.rotate(Math.PI / 4);
-    ctx.fillStyle = "#f8fafc";
+    ctx.fillStyle = light ? "#0f172a" : "#f8fafc";
     ctx.fillRect(-4.5, -4.5, 9, 9);
-    ctx.strokeStyle = "#070b12";
+    ctx.strokeStyle = light ? "#ffffff" : "#070b12";
     ctx.lineWidth = 1.5;
     ctx.strokeRect(-4.5, -4.5, 9, 9);
     ctx.restore();
@@ -557,8 +591,8 @@
     const bTextW = ctx.measureText(benchLabel).width + 12;
     const pillX = Math.min(pad.left + plotW - bTextW - 4, Math.max(pad.left + 4, pad.left + plotW - bTextW - 6));
     const pillY = Math.max(pad.top + 22, Math.min(pad.top + plotH - 22, byPx - 10));
-    ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
-    ctx.strokeStyle = "rgba(248, 250, 252, 0.35)";
+    ctx.fillStyle = light ? "rgba(15, 23, 42, 0.9)" : "rgba(15, 23, 42, 0.92)";
+    ctx.strokeStyle = light ? "rgba(15, 23, 42, 0.4)" : "rgba(248, 250, 252, 0.35)";
     ctx.lineWidth = 1;
     roundRect(ctx, pillX, pillY, bTextW, 19, 4);
     ctx.fill();
@@ -569,7 +603,7 @@
     ctx.fillText(benchLabel, pillX + 6, pillY + 9.5);
 
     // Axis Titles
-    ctx.fillStyle = "#94a3b8";
+    ctx.fillStyle = light ? "#334155" : "#94a3b8";
     ctx.font = "600 11px Inter, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "bottom";
@@ -683,7 +717,9 @@
       labels.forEach((lbl) => {
         const clampedY = Math.max(pad.top + 18, Math.min(pad.top + plotH - lbl.h - 14, lbl.y));
         const isHovered = state.hoveredItem && state.hoveredItem.id === lbl.p.item.id;
-        ctx.fillStyle = isHovered ? "#ffffff" : "rgba(226, 232, 240, 0.86)";
+        ctx.fillStyle = isHovered
+          ? (light ? "#0f172a" : "#ffffff")
+          : (light ? "rgba(15, 23, 42, 0.85)" : "rgba(226, 232, 240, 0.86)");
         ctx.font = isHovered ? "600 11px Inter, sans-serif" : "500 10.5px Inter, sans-serif";
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
@@ -1434,7 +1470,8 @@
     const y1At = (v) => p1Top + (p1Bot - p1Top) * (1 - (v - pMin) / (pMax - pMin));
 
     // Subtle Grid
-    c.strokeStyle = "rgba(148,163,184,0.08)";
+    const light = isLightMode();
+    c.strokeStyle = light ? "rgba(15,23,42,0.08)" : "rgba(148,163,184,0.08)";
     c.lineWidth = 1;
     const yTicks = niceTicks(pMin, pMax, 5);
     c.font = "500 10px 'JetBrains Mono', monospace";
@@ -1445,7 +1482,7 @@
       c.moveTo(padL, y);
       c.lineTo(padL + plotW, y);
       c.stroke();
-      c.fillStyle = "#8a9bb5";
+      c.fillStyle = light ? "#475569" : "#8a9bb5";
       c.textAlign = "left";
       c.textBaseline = "middle";
       c.fillText(t.toFixed(0), padL + plotW + 5, y);
@@ -1475,10 +1512,10 @@
 
     // Moving Averages (EMA 8, EMA 21, SMA 50, SMA 200)
     const maSeries = [
-      { arr: ch.ema8, color: "#38bdf8", lw: 1.1 },
+      { arr: ch.ema8, color: light ? "#0284c7" : "#38bdf8", lw: 1.1 },
       { arr: ch.ema21, color: "#f59e0b", lw: 1.3 },
       { arr: ch.sma50, color: "#ec4899", lw: 1.5 },
-      { arr: ch.sma200, color: "#e2e8f0", lw: 1.6 },
+      { arr: ch.sma200, color: light ? "#334155" : "#e2e8f0", lw: 1.6 },
     ];
     maSeries.forEach(({ arr, color, lw }) => {
       if (!arr) return;
@@ -1686,7 +1723,8 @@
                     <span style="color:#e2e8f0">200S:${ta.sma_200 ?? "--"}</span>
                   </div>
                 </div>
-                <div class="fv-canvas-box">
+                <button type="button" class="fv-mobile-toggle" data-toggle-idx="${idx}" aria-expanded="false">📈 Show 3-Pane TA Chart</button>
+                <div class="fv-canvas-box mobile-collapsed" id="fv-box-${idx}">
                   <canvas class="fv-canvas" data-iwl-idx="${idx}"></canvas>
                 </div>
               </div>
@@ -1725,11 +1763,31 @@
       })
       .join("");
 
-    // Render all High-DPI 3-Pane TA canvases
-    requestAnimationFrame(() => {
-      el.iwlCards.querySelectorAll("canvas[data-iwl-idx]").forEach((cv) => {
-        const idx = Number(cv.dataset.iwlIdx);
-        if (items[idx]) drawIndiaStockCardCanvas(cv, items[idx]);
+    // On desktop render all canvases immediately; on mobile render lazily when user clicks "Show 3-Pane TA Chart"
+    if (!isMobileViewport()) {
+      requestAnimationFrame(() => {
+        el.iwlCards.querySelectorAll("canvas[data-iwl-idx]").forEach((cv) => {
+          const idx = Number(cv.dataset.iwlIdx);
+          if (items[idx]) drawIndiaStockCardCanvas(cv, items[idx]);
+        });
+      });
+    }
+
+    el.iwlCards.querySelectorAll(".fv-mobile-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.toggleIdx);
+        const box = document.getElementById(`fv-box-${idx}`);
+        if (!box) return;
+        const willOpen = box.classList.contains("mobile-collapsed");
+        box.classList.toggle("mobile-collapsed", !willOpen);
+        btn.setAttribute("aria-expanded", String(willOpen));
+        btn.textContent = willOpen ? "▲ Hide 3-Pane TA Chart" : "📈 Show 3-Pane TA Chart";
+        if (willOpen) {
+          const cv = box.querySelector("canvas");
+          if (cv && items[idx]) {
+            requestAnimationFrame(() => drawIndiaStockCardCanvas(cv, items[idx]));
+          }
+        }
       });
     });
   }
@@ -1743,14 +1801,39 @@
     renderIndiaWatchlist();
   });
 
+  // Theme Toggle & Mobile Scatter Collapse Toggle
+  el.btnThemeToggle.addEventListener("click", () => {
+    applyTheme(isLightMode() ? "dark" : "light");
+  });
+
+  if (el.btnMobileScatter) {
+    el.btnMobileScatter.addEventListener("click", () => {
+      const willOpen = el.canvasContainer.classList.contains("mobile-collapsed");
+      el.canvasContainer.classList.toggle("mobile-collapsed", !willOpen);
+      el.btnMobileScatter.setAttribute("aria-expanded", String(willOpen));
+      el.btnMobileScatter.innerHTML = willOpen
+        ? "<span>▲ Hide Scatter Chart</span>"
+        : "<span>📊 Show Scatter Chart</span>";
+      if (willOpen) {
+        const data = currentData();
+        if (data) requestAnimationFrame(() => drawScatterPlot(data));
+      }
+    });
+  }
+
   // Responsive Canvas Resize
   const ro = new ResizeObserver(() => {
     const data = currentData();
-    if (data && state.market !== "watchlist" && state.market !== "india-watchlist") drawScatterPlot(data);
+    if (data && state.market !== "watchlist" && state.market !== "india-watchlist") {
+      if (!isMobileViewport() || !el.canvasContainer.classList.contains("mobile-collapsed")) {
+        drawScatterPlot(data);
+      }
+    }
   });
   ro.observe(el.canvasContainer);
 
-  // Initialize
+  // Initialize Theme & Market
+  applyTheme(state.theme);
   const initMarket = ["us", "india", "india-watchlist", "watchlist"].includes(state.market) ? state.market : "us";
   loadMarket(initMarket);
 })();

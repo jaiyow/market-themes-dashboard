@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261225a" />
+  <link rel="stylesheet" href="./styles.css?v=20261225b" />
 </head>
 <body>
   <div class="app-shell">
@@ -52,6 +52,11 @@
             <span class="market-bench">FINVIZ</span>
           </button>
         </div>
+
+        <button id="btn-theme-toggle" class="theme-toggle-btn" type="button" title="Switch between Night and Day theme" aria-label="Toggle Day/Night theme">
+          <span id="theme-toggle-icon" aria-hidden="true">☀</span>
+          <span id="theme-toggle-label">Day</span>
+        </button>
 
         <div class="meta-pill" id="meta-asof" title="Latest market close included in dataset">
           <span class="status-dot"></span>
@@ -149,13 +154,18 @@
             <h2 class="chart-title" id="chart-title">Sub-Themes Return vs. Realized Volatility (3M)</h2>
             <span class="chart-hint">Click any bubble to drill down into component stocks, RS Ratings &amp; ADR%</span>
           </div>
-          <div class="quadrant-pills">
-            <span class="q-pill q-leader">Top-Left: Alpha Leaders</span>
-            <span class="q-pill q-momo">Top-Right: High-Beta Momentum</span>
+          <div class="chart-header-actions">
+            <div class="quadrant-pills">
+              <span class="q-pill q-leader">Top-Left: Alpha Leaders</span>
+              <span class="q-pill q-momo">Top-Right: High-Beta Momentum</span>
+            </div>
+            <button id="btn-mobile-scatter" class="mobile-chart-toggle" type="button" aria-expanded="false">
+              <span>📊 Show Scatter Chart</span>
+            </button>
           </div>
         </div>
 
-        <div class="canvas-container" id="canvas-container">
+        <div class="canvas-container mobile-collapsed" id="canvas-container">
           <canvas id="scatter-canvas" aria-label="Market Themes Scatter Plot"></canvas>
           <div class="canvas-loading" id="canvas-loading">Loading market data...</div>
           <div class="tooltip hidden" id="scatter-tooltip" role="tooltip"></div>
@@ -387,6 +397,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261225a" defer></script>
+  <script src="./app.js?v=20261225b" defer></script>
 </body>
 </html>

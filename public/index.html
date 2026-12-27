@@ -3,314 +3,505 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Global Market Themes &amp; Sub-Themes Dashboard — US &amp; India</title>
-  <meta name="description" content="Interactive dark-mode quantitative scatter plot and component stocks RS Rating / ADR% dashboard for US and India equity market themes." />
+  <title>Global Market Themes &amp; Knowledge Base — US &amp; India</title>
+  <meta name="description" content="Interactive dark-mode quantitative scatter plot, US & India watchlists, and Knowledge Base with Industry Primers and Weekly Filings." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261227a" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=20261227b" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Institutional Header -->
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.8" opacity="0.35"/>
-            <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.5"/>
-            <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.5"/>
-            <circle cx="8" cy="7.5" r="2.6" fill="#38bdf8"/>
-            <circle cx="16.5" cy="8.5" r="2.2" fill="#10b981"/>
-            <circle cx="15.5" cy="16" r="1.9" fill="#f59e0b"/>
-            <circle cx="7.5" cy="15.5" r="1.6" fill="#818cf8"/>
+  <div class="sidebar-backdrop hidden" id="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <!-- Persistent Left Navigation Sidebar (TheWrap-style Dark Slate) -->
+    <aside class="sidebar" id="app-sidebar" aria-label="Primary Navigation">
+      <div class="sb-top">
+        <button type="button" class="sb-home-btn" id="sb-home-btn">
+          <svg class="sb-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
           </svg>
-        </div>
-        <div>
-          <h1 class="brand-title">Global Market Themes</h1>
-          <p class="brand-subtitle">Quantitative Theme &amp; Sub-Theme Rotation Terminal</p>
-        </div>
-      </div>
-
-      <div class="topbar-right">
-        <!-- Country / Watchlist Toggle -->
-        <div class="segmented-control country-toggle" role="group" aria-label="Select View">
-          <button id="btn-market-us" class="seg-btn active" data-market="us" type="button">
-            <span class="market-code">US</span>
-            <span class="market-bench">SPX</span>
-          </button>
-          <button id="btn-market-india" class="seg-btn" data-market="india" type="button">
-            <span class="market-code">INDIA</span>
-            <span class="market-bench">NIFTY 50</span>
-          </button>
-          <button id="btn-market-india-watchlist" class="seg-btn" data-market="india-watchlist" type="button">
-            <span class="market-code">INDIA WATCHLIST</span>
-            <span class="market-bench">NSE</span>
-          </button>
-          <button id="btn-market-watchlist" class="seg-btn" data-market="watchlist" type="button">
-            <span class="market-code">US WATCHLIST</span>
-            <span class="market-bench">FINVIZ</span>
-          </button>
-        </div>
-
-        <button id="btn-theme-toggle" class="theme-toggle-btn" type="button" title="Switch between Night and Day theme" aria-label="Toggle Day/Night theme">
-          <span id="theme-toggle-icon" aria-hidden="true">☀</span>
-          <span id="theme-toggle-label">Day</span>
+          <span class="sb-home-label">Home</span>
         </button>
 
-        <div class="meta-pill" id="meta-asof" title="Latest market close included in dataset">
-          <span class="status-dot"></span>
-          <span id="asof-text">Loading...</span>
-        </div>
-      </div>
-    </header>
-
-    <!-- Themes Dashboard Container -->
-    <div id="themes-dashboard-view" class="themes-view">
-    <!-- KPI Summary Strip -->
-    <section class="kpi-grid" aria-label="Market Summary">
-      <div class="kpi-card">
-        <div class="kpi-label" id="kpi-bench-label">Benchmark (SPX)</div>
-        <div class="kpi-value-row">
-          <span class="kpi-value mono" id="kpi-bench-ret">--</span>
-          <span class="kpi-sub mono" id="kpi-bench-vol">Vol --</span>
-        </div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Leading Group</div>
-        <div class="kpi-value-row">
-          <span class="kpi-value kpi-truncate" id="kpi-leader-name">--</span>
-          <span class="kpi-sub mono pos" id="kpi-leader-ret">--</span>
-        </div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Outperforming Benchmark</div>
-        <div class="kpi-value-row">
-          <span class="kpi-value mono" id="kpi-outperf">--</span>
-          <span class="kpi-sub mono" id="kpi-outperf-pct">--</span>
-        </div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Universe Breadth (&gt;50 / &gt;200 SMA)</div>
-        <div class="kpi-value-row">
-          <span class="kpi-value mono" id="kpi-breadth-50">--</span>
-          <span class="kpi-sub mono" id="kpi-breadth-200">--</span>
-        </div>
-        <div class="breadth-bar"><div class="breadth-fill" id="kpi-breadth-fill"></div></div>
-      </div>
-    </section>
-
-    <!-- Control Toolbar -->
-    <section class="controls-bar" aria-label="Chart Controls">
-      <div class="controls-left">
-        <div class="control-group">
-          <span class="control-label">View</span>
-          <div class="segmented-control" role="group" aria-label="Granularity">
-            <button class="seg-btn" data-level="themes" type="button">Themes</button>
-            <button class="seg-btn active" data-level="subthemes" type="button">Sub-Themes</button>
-          </div>
-        </div>
-
-        <div class="control-group">
-          <span class="control-label">Horizon</span>
-          <div class="segmented-control" role="group" aria-label="Timeframe">
-            <button class="seg-btn" data-horizon="1d" type="button">1D</button>
-            <button class="seg-btn" data-horizon="1w" type="button">1W</button>
-            <button class="seg-btn" data-horizon="1m" type="button">1M</button>
-            <button class="seg-btn active" data-horizon="3m" type="button">3M</button>
-            <button class="seg-btn" data-horizon="6m" type="button">6M</button>
-            <button class="seg-btn" data-horizon="ytd" type="button">YTD</button>
-            <button class="seg-btn" data-horizon="1y" type="button">1Y</button>
-          </div>
-        </div>
-
-        <div class="control-group">
-          <span class="control-label">X-Axis</span>
-          <div class="segmented-control" role="group" aria-label="X-Axis Metric">
-            <button class="seg-btn active" data-xaxis="vol" type="button">Ann. Vol %</button>
-            <button class="seg-btn" data-xaxis="adr" type="button">20D ADR %</button>
-          </div>
+        <!-- ₹ India / $ US Segmented Switcher -->
+        <div class="sb-market-switch" role="group" aria-label="Select Market">
+          <button type="button" class="sb-market-pill" id="sb-pill-india" data-market="india">
+            <span class="sb-curr">₹</span>
+            <span>India</span>
+          </button>
+          <button type="button" class="sb-market-pill active" id="sb-pill-us" data-market="us">
+            <span class="sb-curr">$</span>
+            <span>US</span>
+          </button>
         </div>
       </div>
 
-      <div class="controls-right">
-        <div class="search-box">
-          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.35-4.35"></path>
-          </svg>
-          <input id="search-input" type="search" placeholder="Search theme, sub-theme, or ticker..." autocomplete="off" />
+      <nav class="sb-scroll" aria-label="Sidebar Menu">
+        <!-- MARKET TOOLS Section -->
+        <div class="sb-section-hdr">
+          <span id="sb-tools-heading">MARKET TOOLS</span>
+          <span class="sb-section-total">4</span>
         </div>
-        <button id="btn-toggle-labels" class="icon-btn active" type="button" title="Toggle bubble labels">Labels</button>
-        <button id="btn-clear-filter" class="icon-btn hidden" type="button" title="Clear active theme filter">Reset Filter</button>
-      </div>
-    </section>
 
-    <!-- Main Scatter Plot & Theme Legend -->
-    <main class="workspace-grid">
-      <section class="chart-panel">
-        <div class="chart-header">
-          <div class="chart-title-wrap">
-            <h2 class="chart-title" id="chart-title">Sub-Themes Return vs. Realized Volatility (3M)</h2>
-            <span class="chart-hint">Click any bubble to drill down into component stocks, RS Ratings &amp; ADR%</span>
-          </div>
-          <div class="chart-header-actions">
-            <div class="quadrant-pills">
-              <span class="q-pill q-leader">Top-Left: Alpha Leaders</span>
-              <span class="q-pill q-momo">Top-Right: High-Beta Momentum</span>
-            </div>
-            <button id="btn-mobile-scatter" class="mobile-chart-toggle" type="button" aria-expanded="false">
-              <span>📊 Show Scatter Chart</span>
+        <button type="button" class="sb-nav-item" id="sb-nav-scatter" data-nav-action="themes-current">
+          <span class="sb-nav-left">
+            <svg class="sb-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 5v14"></path><rect x="7" y="8" width="4" height="7" rx="1"></rect>
+              <path d="M17 3v16"></path><rect x="15" y="10" width="4" height="6" rx="1"></rect>
+            </svg>
+            <span>Theme Scatter</span>
+          </span>
+        </button>
+
+        <!-- Collapsible: Markets -->
+        <div class="sb-group open" data-sb-group="markets">
+          <button type="button" class="sb-nav-item sb-group-toggle" aria-expanded="true">
+            <span class="sb-nav-left">
+              <svg class="sb-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+              <span>Markets</span>
+            </span>
+            <span class="sb-nav-right">
+              <span class="sb-badge">2</span>
+              <svg class="sb-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </span>
+          </button>
+          <div class="sb-sublist">
+            <button type="button" class="sb-subitem" id="btn-market-india" data-market="india">
+              <span>India Themes</span>
+              <span class="sb-subtag">NIFTY 50</span>
+            </button>
+            <button type="button" class="sb-subitem active" id="btn-market-us" data-market="us">
+              <span>US Themes</span>
+              <span class="sb-subtag">SPX</span>
             </button>
           </div>
         </div>
 
-        <div class="canvas-container mobile-collapsed" id="canvas-container">
-          <canvas id="scatter-canvas" aria-label="Market Themes Scatter Plot"></canvas>
-          <div class="canvas-loading" id="canvas-loading">Loading market data...</div>
-          <div class="tooltip hidden" id="scatter-tooltip" role="tooltip"></div>
-        </div>
-      </section>
-
-      <aside class="legend-panel" aria-label="Theme Filter Legend">
-        <div class="legend-header">
-          <h3>Themes</h3>
-          <span class="legend-sub">Click to isolate</span>
-        </div>
-        <div class="legend-list" id="theme-legend"></div>
-      </aside>
-    </main>
-
-    <!-- Compact Sortable Leaderboard Table -->
-    <section class="leaderboard-panel">
-      <div class="leaderboard-header">
-        <div>
-          <h3 id="leaderboard-title">Sub-Themes Ranking</h3>
-          <span class="leaderboard-sub">Click any row to inspect component stocks</span>
-        </div>
-        <span class="mono muted" id="leaderboard-count">-- items</span>
-      </div>
-      <div class="table-wrap">
-        <table class="data-table" id="leaderboard-table">
-          <thead>
-            <tr>
-              <th data-sort="name">Group</th>
-              <th data-sort="return" class="num active-sort desc">Return</th>
-              <th data-sort="alpha" class="num">vs Bench</th>
-              <th data-sort="vol" class="num">Ann. Vol</th>
-              <th data-sort="avg_rs" class="num">Avg RS</th>
-              <th data-sort="avg_adr20" class="num">20D ADR%</th>
-              <th data-sort="breadth_50sma" class="num">&gt;50 SMA</th>
-              <th data-sort="stock_count" class="num">Stocks</th>
-            </tr>
-          </thead>
-          <tbody id="leaderboard-body"></tbody>
-        </table>
-      </div>
-    </section>
-    </div>
-
-    <!-- US Watchlist Tab (Finviz Screeners · Pre-Market % · Last 48h News) -->
-    <section id="watchlist-view" class="watchlist-shell hidden" aria-label="US Watchlist Finviz Terminal">
-      <div class="wl-topbar">
-        <div class="wl-brand">
-          <div class="wl-logo" aria-hidden="true">FV</div>
-          <div>
-            <h2 class="wl-title" id="wl-active-title">Pre-Market</h2>
-            <div class="wl-subtitle" id="wl-active-count">0 Tickers</div>
+        <!-- Collapsible: Watchlists -->
+        <div class="sb-group open" data-sb-group="watchlists">
+          <button type="button" class="sb-nav-item sb-group-toggle" aria-expanded="true">
+            <span class="sb-nav-left">
+              <svg class="sb-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+              </svg>
+              <span>Scanner &amp; Watchlists</span>
+            </span>
+            <span class="sb-nav-right">
+              <span class="sb-badge">2</span>
+              <svg class="sb-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </span>
+          </button>
+          <div class="sb-sublist">
+            <button type="button" class="sb-subitem" id="btn-market-india-watchlist" data-market="india-watchlist">
+              <span>India Watchlist</span>
+              <span class="sb-subtag">NSE</span>
+            </button>
+            <button type="button" class="sb-subitem" id="btn-market-watchlist" data-market="watchlist">
+              <span>US Watchlist</span>
+              <span class="sb-subtag">FINVIZ</span>
+            </button>
           </div>
         </div>
-        <div class="wl-topbar-right">
-          <span class="wl-timestamp mono" id="wl-timestamp">--</span>
-          <button id="wl-gh-config-btn" class="wl-gear-btn" type="button" title="Configure GitHub token for 1-click live refresh">
-            <span class="wl-gear-dot" id="wl-gear-dot"></span>
-            <span>⚙ GitHub</span>
+
+        <!-- READ & LEARN Section -->
+        <div class="sb-section-hdr sb-section-hdr-spaced">
+          <span>READ &amp; LEARN</span>
+        </div>
+
+        <!-- Collapsible: Knowledge Base (with Industry Primers & Weekly Filings) -->
+        <div class="sb-group open" data-sb-group="knowledge-base">
+          <button type="button" class="sb-nav-item sb-group-toggle sb-group-kb-btn" id="sb-kb-group-btn" aria-expanded="true">
+            <span class="sb-nav-left">
+              <svg class="sb-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path>
+                <path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path>
+              </svg>
+              <span>Knowledge Base</span>
+            </span>
+            <span class="sb-nav-right">
+              <span class="sb-badge" id="sb-kb-count">2</span>
+              <svg class="sb-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </span>
           </button>
-          <button id="wl-refresh-btn" class="wl-refresh-btn" type="button" title="Trigger Finviz GitHub Action and reload live Pre-Market % & 48h news">
-            <span class="wl-refresh-icon" id="wl-refresh-icon">⟳</span>
-            <span id="wl-refresh-label">Refresh</span>
-          </button>
+          <div class="sb-sublist" id="sb-kb-sublist">
+            <button type="button" class="sb-subitem" data-market="knowledge-base" data-kb-tab="industry-primers">
+              <span>Industry Primers</span>
+            </button>
+            <button type="button" class="sb-subitem" data-market="knowledge-base" data-kb-tab="weekly-filings">
+              <span>Weekly Filings</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer Utilities -->
+      <div class="sb-footer">
+        <button id="btn-theme-toggle" class="sb-theme-btn" type="button" title="Switch between Night and Day theme" aria-label="Toggle Day/Night theme">
+          <span id="theme-toggle-icon" aria-hidden="true">☀</span>
+          <span id="theme-toggle-label">Day Mode</span>
+        </button>
+        <div class="sb-status-row" id="meta-asof" title="Latest market close included in dataset">
+          <span class="status-dot"></span>
+          <span id="asof-text">Loading...</span>
         </div>
       </div>
+    </aside>
 
-      <!-- Screener Pill Tabs -->
-      <div class="wl-tabs" id="wl-screener-tabs" role="tablist"></div>
+    <!-- Main Right Content Area -->
+    <div class="main-stage">
+      <div class="app-shell">
+        <!-- Compact Top Context Bar -->
+        <header class="topbar">
+          <div class="brand">
+            <button type="button" class="mobile-menu-btn" id="btn-mobile-menu" aria-label="Open navigation menu" aria-expanded="false">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.8" opacity="0.35"/>
+                <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.5"/>
+                <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.5"/>
+                <circle cx="8" cy="7.5" r="2.6" fill="#38bdf8"/>
+                <circle cx="16.5" cy="8.5" r="2.2" fill="#10b981"/>
+                <circle cx="15.5" cy="16" r="1.9" fill="#f59e0b"/>
+                <circle cx="7.5" cy="15.5" r="1.6" fill="#818cf8"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="brand-title" id="stage-title">Global Market Themes</h1>
+              <p class="brand-subtitle" id="stage-subtitle">Quantitative Theme &amp; Sub-Theme Rotation Terminal</p>
+            </div>
+          </div>
 
-      <!-- Sub-Filter Bar -->
-      <div class="wl-filterbar">
-        <div class="wl-filter-left">
-          <button id="wl-news-only-btn" class="wl-dashed-pill" type="button" title="Toggle showing only tickers with news in the last 48h">News 48h</button>
-          <select id="wl-tag-filter" class="wl-tag-select" aria-label="Filter by catalyst tag">
-            <option value="">No Filters</option>
-            <option value="EARNINGS">EARNINGS</option>
-            <option value="CONTRACT">CONTRACT</option>
-            <option value="PARTNERSHIP">PARTNERSHIP</option>
-            <option value="M&amp;A">M&amp;A</option>
-            <option value="FDA">FDA</option>
-            <option value="GUIDANCE">GUIDANCE</option>
-            <option value="UPGRADE">UPGRADE</option>
-            <option value="AI / CLOUD">AI / CLOUD</option>
-            <option value="OFFERING">OFFERING</option>
-          </select>
-          <span class="wl-status-msg mono" id="wl-status-msg"></span>
+          <div class="topbar-right">
+            <!-- Quick View Pills (always accessible on desktop & mobile) -->
+            <div class="segmented-control country-toggle" role="group" aria-label="Quick Switch View">
+              <button class="seg-btn active" data-market="us" type="button">
+                <span class="market-code">US</span>
+                <span class="market-bench">SPX</span>
+              </button>
+              <button class="seg-btn" data-market="india" type="button">
+                <span class="market-code">INDIA</span>
+                <span class="market-bench">NIFTY 50</span>
+              </button>
+              <button class="seg-btn" data-market="india-watchlist" type="button">
+                <span class="market-code">IN WATCHLIST</span>
+              </button>
+              <button class="seg-btn" data-market="watchlist" type="button">
+                <span class="market-code">US WATCHLIST</span>
+              </button>
+              <button class="seg-btn seg-btn-kb" data-market="knowledge-base" type="button">
+                <span class="market-code">KNOWLEDGE BASE</span>
+                <span class="market-bench">2</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Themes Dashboard Container -->
+        <div id="themes-dashboard-view" class="themes-view">
+          <!-- KPI Summary Strip -->
+          <section class="kpi-grid" aria-label="Market Summary">
+            <div class="kpi-card">
+              <div class="kpi-label" id="kpi-bench-label">Benchmark (SPX)</div>
+              <div class="kpi-value-row">
+                <span class="kpi-value mono" id="kpi-bench-ret">--</span>
+                <span class="kpi-sub mono" id="kpi-bench-vol">Vol --</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Leading Group</div>
+              <div class="kpi-value-row">
+                <span class="kpi-value kpi-truncate" id="kpi-leader-name">--</span>
+                <span class="kpi-sub mono pos" id="kpi-leader-ret">--</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Outperforming Benchmark</div>
+              <div class="kpi-value-row">
+                <span class="kpi-value mono" id="kpi-outperf">--</span>
+                <span class="kpi-sub mono" id="kpi-outperf-pct">--</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Universe Breadth (&gt;50 / &gt;200 SMA)</div>
+              <div class="kpi-value-row">
+                <span class="kpi-value mono" id="kpi-breadth-50">--</span>
+                <span class="kpi-sub mono" id="kpi-breadth-200">--</span>
+              </div>
+              <div class="breadth-bar"><div class="breadth-fill" id="kpi-breadth-fill"></div></div>
+            </div>
+          </section>
+
+          <!-- Control Toolbar -->
+          <section class="controls-bar" aria-label="Chart Controls">
+            <div class="controls-left">
+              <div class="control-group">
+                <span class="control-label">View</span>
+                <div class="segmented-control" role="group" aria-label="Granularity">
+                  <button class="seg-btn" data-level="themes" type="button">Themes</button>
+                  <button class="seg-btn active" data-level="subthemes" type="button">Sub-Themes</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Horizon</span>
+                <div class="segmented-control" role="group" aria-label="Timeframe">
+                  <button class="seg-btn" data-horizon="1d" type="button">1D</button>
+                  <button class="seg-btn" data-horizon="1w" type="button">1W</button>
+                  <button class="seg-btn" data-horizon="1m" type="button">1M</button>
+                  <button class="seg-btn active" data-horizon="3m" type="button">3M</button>
+                  <button class="seg-btn" data-horizon="6m" type="button">6M</button>
+                  <button class="seg-btn" data-horizon="ytd" type="button">YTD</button>
+                  <button class="seg-btn" data-horizon="1y" type="button">1Y</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">X-Axis</span>
+                <div class="segmented-control" role="group" aria-label="X-Axis Metric">
+                  <button class="seg-btn active" data-xaxis="vol" type="button">Ann. Vol %</button>
+                  <button class="seg-btn" data-xaxis="adr" type="button">20D ADR %</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-right">
+              <div class="search-box">
+                <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input id="search-input" type="search" placeholder="Search theme, sub-theme, or ticker..." autocomplete="off" />
+              </div>
+              <button id="btn-toggle-labels" class="icon-btn active" type="button" title="Toggle bubble labels">Labels</button>
+              <button id="btn-clear-filter" class="icon-btn hidden" type="button" title="Clear active theme filter">Reset Filter</button>
+            </div>
+          </section>
+
+          <!-- Main Scatter Plot & Theme Legend -->
+          <main class="workspace-grid">
+            <section class="chart-panel">
+              <div class="chart-header">
+                <div class="chart-title-wrap">
+                  <h2 class="chart-title" id="chart-title">Sub-Themes Return vs. Realized Volatility (3M)</h2>
+                  <span class="chart-hint">Click any bubble to drill down into component stocks, RS Ratings &amp; ADR%</span>
+                </div>
+                <div class="chart-header-actions">
+                  <div class="quadrant-pills">
+                    <span class="q-pill q-leader">Top-Left: Alpha Leaders</span>
+                    <span class="q-pill q-momo">Top-Right: High-Beta Momentum</span>
+                  </div>
+                  <button id="btn-mobile-scatter" class="mobile-chart-toggle" type="button" aria-expanded="false">
+                    <span>📊 Show Scatter Chart</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="canvas-container mobile-collapsed" id="canvas-container">
+                <canvas id="scatter-canvas" aria-label="Market Themes Scatter Plot"></canvas>
+                <div class="canvas-loading" id="canvas-loading">Loading market data...</div>
+                <div class="tooltip hidden" id="scatter-tooltip" role="tooltip"></div>
+              </div>
+            </section>
+
+            <aside class="legend-panel" aria-label="Theme Filter Legend">
+              <div class="legend-header">
+                <h3>Themes</h3>
+                <span class="legend-sub">Click to isolate</span>
+              </div>
+              <div class="legend-list" id="theme-legend"></div>
+            </aside>
+          </main>
+
+          <!-- Compact Sortable Leaderboard Table -->
+          <section class="leaderboard-panel">
+            <div class="leaderboard-header">
+              <div>
+                <h3 id="leaderboard-title">Sub-Themes Ranking</h3>
+                <span class="leaderboard-sub">Click any row to inspect component stocks</span>
+              </div>
+              <span class="mono muted" id="leaderboard-count">-- items</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="leaderboard-table">
+                <thead>
+                  <tr>
+                    <th data-sort="name">Group</th>
+                    <th data-sort="return" class="num active-sort desc">Return</th>
+                    <th data-sort="alpha" class="num">vs Bench</th>
+                    <th data-sort="vol" class="num">Ann. Vol</th>
+                    <th data-sort="avg_rs" class="num">Avg RS</th>
+                    <th data-sort="avg_adr20" class="num">20D ADR%</th>
+                    <th data-sort="breadth_50sma" class="num">&gt;50 SMA</th>
+                    <th data-sort="stock_count" class="num">Stocks</th>
+                  </tr>
+                </thead>
+                <tbody id="leaderboard-body"></tbody>
+              </table>
+            </div>
+          </section>
         </div>
-        <div class="wl-filter-right">
-          <span class="wl-names-count mono" id="wl-names-count">0 Names</span>
-          <input id="wl-lookup-input" class="wl-lookup-input" type="search" placeholder="Look Up" autocomplete="off" />
-        </div>
-      </div>
 
-      <!-- 2-Line-Per-Stock Catalyst Table -->
-      <div class="wl-table-header">
-        <span class="wl-col-ticker">Ticker</span>
-        <span class="wl-col-pct" title="Pre-Market % Change (or Gap / Session % outside pre-market)">Pre-Mkt %</span>
-        <span class="wl-col-price">Price</span>
-        <span class="wl-col-adr">ADR</span>
-        <span class="wl-col-theme">Theme</span>
-      </div>
+        <!-- US Watchlist Tab (Finviz Screeners · Pre-Market % · Last 48h News) -->
+        <section id="watchlist-view" class="watchlist-shell hidden" aria-label="US Watchlist Finviz Terminal">
+          <div class="wl-topbar">
+            <div class="wl-brand">
+              <div class="wl-logo" aria-hidden="true">FV</div>
+              <div>
+                <h2 class="wl-title" id="wl-active-title">Pre-Market</h2>
+                <div class="wl-subtitle" id="wl-active-count">0 Tickers</div>
+              </div>
+            </div>
+            <div class="wl-topbar-right">
+              <span class="wl-timestamp mono" id="wl-timestamp">--</span>
+              <button id="wl-gh-config-btn" class="wl-gear-btn" type="button" title="Configure GitHub token for 1-click live refresh">
+                <span class="wl-gear-dot" id="wl-gear-dot"></span>
+                <span>⚙ GitHub</span>
+              </button>
+              <button id="wl-refresh-btn" class="wl-refresh-btn" type="button" title="Trigger Finviz GitHub Action and reload live Pre-Market % & 48h news">
+                <span class="wl-refresh-icon" id="wl-refresh-icon">⟳</span>
+                <span id="wl-refresh-label">Refresh</span>
+              </button>
+            </div>
+          </div>
 
-      <div class="wl-rows" id="wl-rows">
-        <div class="wl-empty">Loading Finviz screeners...</div>
-      </div>
+          <div class="wl-tabs" id="wl-screener-tabs" role="tablist"></div>
 
-      <div class="wl-footer">
-        <div class="wl-footer-left">
-          <span class="wl-footer-badge">FV</span>
-          <span>Finviz Elite Screeners · Pre-Market &amp; 48h News</span>
-        </div>
-        <span class="wl-footer-right">Not Financial Advice</span>
-      </div>
-    </section>
+          <div class="wl-filterbar">
+            <div class="wl-filter-left">
+              <button id="wl-news-only-btn" class="wl-dashed-pill" type="button" title="Toggle showing only tickers with news in the last 48h">News 48h</button>
+              <select id="wl-tag-filter" class="wl-tag-select" aria-label="Filter by catalyst tag">
+                <option value="">No Filters</option>
+                <option value="EARNINGS">EARNINGS</option>
+                <option value="CONTRACT">CONTRACT</option>
+                <option value="PARTNERSHIP">PARTNERSHIP</option>
+                <option value="M&amp;A">M&amp;A</option>
+                <option value="FDA">FDA</option>
+                <option value="GUIDANCE">GUIDANCE</option>
+                <option value="UPGRADE">UPGRADE</option>
+                <option value="AI / CLOUD">AI / CLOUD</option>
+                <option value="OFFERING">OFFERING</option>
+              </select>
+              <span class="wl-status-msg mono" id="wl-status-msg"></span>
+            </div>
+            <div class="wl-filter-right">
+              <span class="wl-names-count mono" id="wl-names-count">0 Names</span>
+              <input id="wl-lookup-input" class="wl-lookup-input" type="search" placeholder="Look Up" autocomplete="off" />
+            </div>
+          </div>
 
-    <!-- India Watchlist Tab (TheWrap Scanners + Filings + NSE MCP 3-Pane TA Cards) -->
-    <section id="india-watchlist-view" class="iwl-shell hidden" aria-label="India Watchlist Terminal">
-      <div class="iwl-topbar">
-        <div class="iwl-tabs" id="iwl-tabs" role="tablist"></div>
-        <div class="iwl-controls">
-          <select id="iwl-sort" class="wl-tag-select" aria-label="Sort India Watchlist">
-            <option value="rs">Sort: RS Rating</option>
-            <option value="impact">Sort: Filing Impact</option>
-            <option value="chg_1d">Sort: 1D Change %</option>
-            <option value="adr">Sort: 20D ADR %</option>
-            <option value="deliv">Sort: Delivery %</option>
-            <option value="mcap">Sort: Market Cap</option>
-          </select>
-          <input id="iwl-search" class="wl-lookup-input" type="search" placeholder="Filter ticker / filing..." autocomplete="off" />
-        </div>
-      </div>
-      <div class="iwl-subbar">
-        <span id="iwl-subtitle" class="iwl-subtitle-text">Loading TheWrap scanners &amp; NSE MCP charts...</span>
-        <span id="iwl-count" class="mono muted">0 stocks</span>
-      </div>
-      <div class="iwl-cards" id="iwl-cards">
-        <div class="wl-empty">Loading India Watchlist...</div>
-      </div>
-    </section>
+          <div class="wl-table-header">
+            <span class="wl-col-ticker">Ticker</span>
+            <span class="wl-col-pct" title="Pre-Market % Change (or Gap / Session % outside pre-market)">Pre-Mkt %</span>
+            <span class="wl-col-price">Price</span>
+            <span class="wl-col-adr">ADR</span>
+            <span class="wl-col-theme">Theme</span>
+          </div>
 
-    <footer class="footer">
-      <span>Zero-cost static quantitative terminal · Data via Yahoo Finance (adjusted daily OHLCV) · Updated weekly after Friday close.</span>
-      <span class="mono" id="footer-coverage">--</span>
-    </footer>
+          <div class="wl-rows" id="wl-rows">
+            <div class="wl-empty">Loading Finviz screeners...</div>
+          </div>
+
+          <div class="wl-footer">
+            <div class="wl-footer-left">
+              <span class="wl-footer-badge">FV</span>
+              <span>Finviz Elite Screeners · Pre-Market &amp; 48h News</span>
+            </div>
+            <span class="wl-footer-right">Not Financial Advice</span>
+          </div>
+        </section>
+
+        <!-- India Watchlist Tab (TheWrap Scanners + Filings + NSE MCP 3-Pane TA Cards) -->
+        <section id="india-watchlist-view" class="iwl-shell hidden" aria-label="India Watchlist Terminal">
+          <div class="iwl-topbar">
+            <div class="iwl-tabs" id="iwl-tabs" role="tablist"></div>
+            <div class="iwl-controls">
+              <select id="iwl-sort" class="wl-tag-select" aria-label="Sort India Watchlist">
+                <option value="rs">Sort: RS Rating</option>
+                <option value="impact">Sort: Filing Impact</option>
+                <option value="chg_1d">Sort: 1D Change %</option>
+                <option value="adr">Sort: 20D ADR %</option>
+                <option value="deliv">Sort: Delivery %</option>
+                <option value="mcap">Sort: Market Cap</option>
+              </select>
+              <input id="iwl-search" class="wl-lookup-input" type="search" placeholder="Filter ticker / filing..." autocomplete="off" />
+            </div>
+          </div>
+          <div class="iwl-subbar">
+            <span id="iwl-subtitle" class="iwl-subtitle-text">Loading TheWrap scanners &amp; NSE MCP charts...</span>
+            <span id="iwl-count" class="mono muted">0 stocks</span>
+          </div>
+          <div class="iwl-cards" id="iwl-cards">
+            <div class="wl-empty">Loading India Watchlist...</div>
+          </div>
+        </section>
+
+        <!-- NEW: Knowledge Base Hub (Multiple Category Tabs & Knowledge Articles) -->
+        <section id="knowledge-base-view" class="kb-shell hidden" aria-label="Knowledge Base">
+          <!-- Primary Category Pill Bar (Industry Primers / Weekly Filings / future tabs) -->
+          <div class="kb-header-card">
+            <div class="kb-header-top">
+              <div>
+                <div class="kb-kicker">READ &amp; LEARN · BUILT WITH THEWRAP MCP</div>
+                <h2 class="kb-title" id="kb-active-tab-title">Industry Primers</h2>
+                <p class="kb-desc" id="kb-active-tab-desc">Deep-dive sector maps, supply-chain trackers, and weekly corporate filing digests.</p>
+              </div>
+              <div class="kb-primary-tabs" id="kb-primary-tabs" role="tablist" aria-label="Knowledge Base Categories"></div>
+            </div>
+
+            <!-- Article Sub-Tabs (supports multiple knowledge articles per tab) -->
+            <div class="kb-article-bar">
+              <div class="kb-article-tabs" id="kb-article-tabs" role="tablist" aria-label="Knowledge Articles"></div>
+              <div class="kb-article-actions">
+                <div class="segmented-control kb-view-switch" role="group" aria-label="Display Mode">
+                  <button type="button" class="seg-btn active" id="kb-mode-grid" data-kb-mode="grid">Deck Grid</button>
+                  <button type="button" class="seg-btn" id="kb-mode-slide" data-kb-mode="slide">Slide Reader</button>
+                </div>
+                <a id="kb-source-link" class="kb-source-pill hidden" href="#" target="_blank" rel="noopener noreferrer">View on X ↗</a>
+              </div>
+            </div>
+
+            <!-- Search + Dynamic Facet Filters -->
+            <div class="kb-filter-bar" id="kb-filter-bar">
+              <div class="search-box kb-search-box">
+                <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input id="kb-search-input" type="search" placeholder="Search molecules, companies, innovators, or filings..." autocomplete="off" />
+              </div>
+              <div class="kb-facet-pills" id="kb-facet-pills"></div>
+              <span class="kb-result-count mono muted" id="kb-result-count"></span>
+            </div>
+          </div>
+
+          <!-- Disclaimer Banner (matches TheWrap aesthetic from screenshot) -->
+          <div class="kb-disclaimer-box">
+            <span class="kb-disclaimer-tag">DISCLAIMER</span>
+            <span id="kb-disclaimer-text">For education only, not a recommendation. All figures, drug sales, and corporate filing summaries are descriptive and built with TheWrap MCP (thewrap.in).</span>
+          </div>
+
+          <!-- Dynamic Article Content (Deck Grid or Slide Reader) -->
+          <div id="kb-content" class="kb-content">
+            <div class="wl-empty">Loading Knowledge Base articles...</div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <span>Zero-cost static quantitative terminal · Market Themes, Watchlists &amp; Knowledge Base · Built with TheWrap MCP &amp; NSE/Yahoo data.</span>
+          <span class="mono" id="footer-coverage">--</span>
+        </footer>
+      </div>
+    </div>
   </div>
 
   <!-- Component Stocks Drill-Down Drawer -->
@@ -397,6 +588,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261227a" defer></script>
+  <script src="./app.js?v=20261227b" defer></script>
 </body>
 </html>

@@ -39,6 +39,15 @@
     activeIndiaWlId: "fundamental",
     iwlSort: "rs",
     iwlSearch: "",
+    // Sidebar & Knowledge Base
+    lastThemesMarket: localStorage.getItem("gmt_last_themes_market") || "us",
+    kbData: null,
+    activeKbTabId: localStorage.getItem("gmt_kb_tab") || "industry-primers",
+    activeKbArticleId: null,
+    kbViewMode: "grid", // "grid" | "slide"
+    kbSearch: "",
+    kbFacet: "",
+    kbSlideIndex: 0,
     renderedPoints: [], // Hit-test geometry from last canvas draw
   };
 
@@ -120,6 +129,31 @@
     themeToggleIcon: document.getElementById("theme-toggle-icon"),
     themeToggleLabel: document.getElementById("theme-toggle-label"),
     btnMobileScatter: document.getElementById("btn-mobile-scatter"),
+    // Sidebar & Stage Header
+    sidebar: document.getElementById("app-sidebar"),
+    sidebarBackdrop: document.getElementById("sidebar-backdrop"),
+    btnMobileMenu: document.getElementById("btn-mobile-menu"),
+    sbHomeBtn: document.getElementById("sb-home-btn"),
+    sbNavScatter: document.getElementById("sb-nav-scatter"),
+    sbToolsHeading: document.getElementById("sb-tools-heading"),
+    sbKbSublist: document.getElementById("sb-kb-sublist"),
+    sbKbCount: document.getElementById("sb-kb-count"),
+    stageTitle: document.getElementById("stage-title"),
+    stageSubtitle: document.getElementById("stage-subtitle"),
+    // Knowledge Base
+    knowledgeBaseView: document.getElementById("knowledge-base-view"),
+    kbActiveTabTitle: document.getElementById("kb-active-tab-title"),
+    kbActiveTabDesc: document.getElementById("kb-active-tab-desc"),
+    kbPrimaryTabs: document.getElementById("kb-primary-tabs"),
+    kbArticleTabs: document.getElementById("kb-article-tabs"),
+    kbSourceLink: document.getElementById("kb-source-link"),
+    kbSearchInput: document.getElementById("kb-search-input"),
+    kbFacetPills: document.getElementById("kb-facet-pills"),
+    kbResultCount: document.getElementById("kb-result-count"),
+    kbDisclaimerText: document.getElementById("kb-disclaimer-text"),
+    kbContent: document.getElementById("kb-content"),
+    kbModeGrid: document.getElementById("kb-mode-grid"),
+    kbModeSlide: document.getElementById("kb-mode-slide"),
   };
 
   function isLightMode() {
@@ -136,10 +170,10 @@
     document.documentElement.setAttribute("data-theme", state.theme);
     if (el.themeToggleIcon && el.themeToggleLabel) {
       el.themeToggleIcon.textContent = state.theme === "light" ? "🌙" : "☀";
-      el.themeToggleLabel.textContent = state.theme === "light" ? "Night" : "Day";
+      el.themeToggleLabel.textContent = state.theme === "light" ? "Night Mode" : "Day Mode";
     }
     const data = currentData();
-    if (data && state.market !== "watchlist" && state.market !== "india-watchlist") {
+    if (data && (state.market === "us" || state.market === "india")) {
       drawScatterPlot(data);
     }
     if (state.market === "india-watchlist" && state.indiaWatchlistData) {
@@ -189,15 +223,57 @@
       .replace(/"/g, "&quot;");
   }
 
+  function closeMobileSidebar() {
+    if (el.sidebar) el.sidebar.classList.remove("open");
+    if (el.sidebarBackdrop) el.sidebarBackdrop.classList.add("hidden");
+    if (el.btnMobileMenu) el.btnMobileMenu.setAttribute("aria-expanded", "false");
+  }
+
+  function updateStageHeader(marketCode) {
+    if (!el.stageTitle || !el.stageSubtitle) return;
+    if (marketCode === "knowledge-base") {
+      el.stageTitle.textContent = "Knowledge Base";
+      el.stageSubtitle.textContent = "Industry Primers, Corporate Filing Digests & Research Decks · TheWrap MCP";
+    } else if (marketCode === "india-watchlist") {
+      el.stageTitle.textContent = "India Watchlist";
+      el.stageSubtitle.textContent = "TheWrap Fundamental & Technical Scanners · NSE MCP 3-Pane TA";
+    } else if (marketCode === "watchlist") {
+      el.stageTitle.textContent = "US Watchlist";
+      el.stageSubtitle.textContent = "Finviz Screeners · Pre-Market Movers & Last 48h News";
+    } else if (marketCode === "india") {
+      el.stageTitle.textContent = "India Market Themes";
+      el.stageSubtitle.textContent = "NIFTY 50 Quantitative Theme & Sub-Theme Rotation Terminal";
+    } else {
+      el.stageTitle.textContent = "US Market Themes";
+      el.stageSubtitle.textContent = "S&P 500 Quantitative Theme & Sub-Theme Rotation Terminal";
+    }
+  }
+
   // Data Loading
   async function loadMarket(marketCode) {
     state.market = marketCode;
     localStorage.setItem("gmt_market", marketCode);
+    if (marketCode === "us" || marketCode === "india") {
+      state.lastThemesMarket = marketCode;
+      localStorage.setItem("gmt_last_themes_market", marketCode);
+    }
+    closeMobileSidebar();
+    updateStageHeader(marketCode);
     syncToggleButtons();
+
+    if (marketCode === "knowledge-base") {
+      el.themesDashboardView.classList.add("hidden");
+      el.watchlistView.classList.add("hidden");
+      el.indiaWatchlistView.classList.add("hidden");
+      el.knowledgeBaseView.classList.remove("hidden");
+      await loadKnowledgeBase();
+      return;
+    }
 
     if (marketCode === "watchlist") {
       el.themesDashboardView.classList.add("hidden");
       el.indiaWatchlistView.classList.add("hidden");
+      el.knowledgeBaseView.classList.add("hidden");
       el.watchlistView.classList.remove("hidden");
       await loadWatchlist(false);
       return;
@@ -206,6 +282,7 @@
     if (marketCode === "india-watchlist") {
       el.themesDashboardView.classList.add("hidden");
       el.watchlistView.classList.add("hidden");
+      el.knowledgeBaseView.classList.add("hidden");
       el.indiaWatchlistView.classList.remove("hidden");
       await loadIndiaWatchlist(false);
       return;
@@ -213,6 +290,7 @@
 
     el.watchlistView.classList.add("hidden");
     el.indiaWatchlistView.classList.add("hidden");
+    el.knowledgeBaseView.classList.add("hidden");
     el.themesDashboardView.classList.remove("hidden");
 
     if (state.cache[marketCode]) {
@@ -282,8 +360,46 @@
   // UI Synchronization
   function syncToggleButtons() {
     document.querySelectorAll("[data-market]").forEach((btn) => {
+      if (btn.classList.contains("sb-market-pill")) {
+        const activeRegion =
+          state.market === "india" || state.market === "india-watchlist" || state.market === "knowledge-base"
+            ? (state.market === "knowledge-base" ? state.lastThemesMarket : "india")
+            : "us";
+        btn.classList.toggle("active", btn.dataset.market === activeRegion);
+        return;
+      }
+      if (btn.dataset.kbTab) {
+        btn.classList.toggle(
+          "active",
+          state.market === "knowledge-base" && btn.dataset.kbTab === state.activeKbTabId
+        );
+        return;
+      }
       btn.classList.toggle("active", btn.dataset.market === state.market);
     });
+
+    if (el.sbNavScatter) {
+      el.sbNavScatter.classList.toggle(
+        "active",
+        state.market === "us" || state.market === "india"
+      );
+    }
+
+    if (el.sbToolsHeading) {
+      const regionLabel =
+        state.market === "india" || state.market === "india-watchlist"
+          ? "INDIA TOOLS"
+          : state.market === "us" || state.market === "watchlist"
+            ? "US TOOLS"
+            : "MARKET TOOLS";
+      el.sbToolsHeading.textContent = regionLabel;
+    }
+
+    document.querySelectorAll(".sb-group").forEach((grp) => {
+      const hasAct = Boolean(grp.querySelector(".sb-subitem.active"));
+      grp.classList.toggle("has-active", hasAct);
+    });
+
     document.querySelectorAll("[data-level]").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.level === state.level);
     });
@@ -991,17 +1107,72 @@
       .join("");
   }
 
-  // Event Wiring
-  document.querySelectorAll("[data-market]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const m = btn.dataset.market;
+  // Event Wiring (Delegated for dynamic sidebar & topbar buttons)
+  document.addEventListener("click", (e) => {
+    const mBtn = e.target.closest("[data-market]");
+    if (mBtn) {
+      const m = mBtn.dataset.market;
+      const kbTab = mBtn.dataset.kbTab;
+      if (kbTab) {
+        state.activeKbTabId = kbTab;
+        localStorage.setItem("gmt_kb_tab", kbTab);
+        state.activeKbArticleId = null;
+        state.kbSearch = "";
+        state.kbFacet = "";
+        state.kbSlideIndex = 0;
+        if (el.kbSearchInput) el.kbSearchInput.value = "";
+        closeDrawer();
+        loadMarket("knowledge-base");
+        return;
+      }
       if (m !== state.market) {
         state.selectedThemeId = null;
         closeDrawer();
         loadMarket(m);
+      } else {
+        closeMobileSidebar();
       }
-    });
+      return;
+    }
+
+    const toggleBtn = e.target.closest(".sb-group-toggle");
+    if (toggleBtn) {
+      const grp = toggleBtn.closest(".sb-group");
+      if (grp) {
+        const isOpen = grp.classList.toggle("open");
+        toggleBtn.setAttribute("aria-expanded", String(isOpen));
+      }
+    }
   });
+
+  if (el.sbHomeBtn) {
+    el.sbHomeBtn.addEventListener("click", () => {
+      state.selectedThemeId = null;
+      closeDrawer();
+      loadMarket(state.lastThemesMarket || "us");
+    });
+  }
+
+  if (el.sbNavScatter) {
+    el.sbNavScatter.addEventListener("click", () => {
+      state.selectedThemeId = null;
+      closeDrawer();
+      loadMarket(state.lastThemesMarket || "us");
+    });
+  }
+
+  if (el.btnMobileMenu) {
+    el.btnMobileMenu.addEventListener("click", () => {
+      const willOpen = !el.sidebar.classList.contains("open");
+      el.sidebar.classList.toggle("open", willOpen);
+      el.sidebarBackdrop.classList.toggle("hidden", !willOpen);
+      el.btnMobileMenu.setAttribute("aria-expanded", String(willOpen));
+    });
+  }
+
+  if (el.sidebarBackdrop) {
+    el.sidebarBackdrop.addEventListener("click", closeMobileSidebar);
+  }
 
   document.querySelectorAll("[data-level]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1826,10 +1997,658 @@
     });
   }
 
+  // =========================================================================
+  // KNOWLEDGE BASE HUB (Industry Primers + Weekly Filings + Extensible Tabs)
+  // =========================================================================
+
+  async function loadKnowledgeBase() {
+    if (state.kbData) {
+      renderKnowledgeBase();
+      return;
+    }
+
+    el.kbContent.innerHTML = `<div class="wl-empty">Loading Knowledge Base articles...</div>`;
+    try {
+      const res = await fetch(`./data/knowledge_base.json?t=${Date.now()}`, { cache: "no-cache" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      state.kbData = await res.json();
+      syncSidebarKbTabs();
+      renderKnowledgeBase();
+    } catch (err) {
+      el.kbContent.innerHTML = `<div class="wl-empty">Failed to load knowledge_base.json (${escapeHtml(err.message)}).</div>`;
+      console.error(err);
+    }
+  }
+
+  function syncSidebarKbTabs() {
+    const data = state.kbData;
+    if (!data || !data.tabs?.length) return;
+    if (el.sbKbCount) el.sbKbCount.textContent = String(data.tabs.length);
+    if (el.sbKbSublist) {
+      el.sbKbSublist.innerHTML = data.tabs
+        .map((t) => {
+          const isAct = state.market === "knowledge-base" && t.id === state.activeKbTabId;
+          return `
+            <button type="button" class="sb-subitem ${isAct ? "active" : ""}" data-market="knowledge-base" data-kb-tab="${escapeHtml(t.id)}">
+              <span>${escapeHtml(t.label)}</span>
+              <span class="sb-subtag">${(t.articles || []).length}</span>
+            </button>
+          `;
+        })
+        .join("");
+    }
+  }
+
+  function statusBadgeClass(status) {
+    const s = (status || "").toLowerCase();
+    if (s === "on sale" || s === "us approved" || s === "eu approved") return "st-live";
+    if (s.includes("phase 3") || s === "filed") return "st-mid";
+    return "st-early";
+  }
+
+  function renderCdmoCoverCard(article) {
+    const cov = article.cover;
+    const maxCount = Math.max(1, ...(cov.bars || []).map((b) => b.count));
+    const barsHtml = (cov.bars || [])
+      .map((b) => {
+        const w = Math.max(4, Math.round((b.count / maxCount) * 84));
+        return `
+          <button type="button" class="tw-cdmo-bar-row ${b.highlight ? "is-top" : ""}" data-jump-company="${escapeHtml(b.companyId)}" title="Jump to ${escapeHtml(b.name)}">
+            <span class="tw-cdmo-bar-name">${escapeHtml(b.name)}</span>
+            <span class="tw-cdmo-bar-track">
+              <span class="tw-cdmo-bar-fill" style="width:${w}%"></span>
+              <span class="tw-cdmo-bar-val">${b.count}</span>
+            </span>
+          </button>
+        `;
+      })
+      .join("");
+
+    return `
+      <article class="tw-cover-card" id="kb-cover-cdmo">
+        <div class="tw-cover-body">
+          <div class="tw-cover-topbar">
+            <span class="tw-brand-mark">${escapeHtml(cov.brand)} 🌯</span>
+            <span class="tw-author-mono">${escapeHtml(cov.author)}</span>
+          </div>
+          <h3 class="tw-cover-headline">${escapeHtml(cov.titleWhite)}<br/><span class="tw-blue">${escapeHtml(cov.titleBlue).replace(/\n/g, "<br/>")}</span></h3>
+          <p class="tw-cover-sub"><strong>${escapeHtml(cov.subtitleBold)}</strong> ${escapeHtml(cov.subtitleRest)}</p>
+          <div class="tw-cdmo-chart-title">${escapeHtml(cov.chartTitle)} <span style="opacity:0.65">(click any bar to jump)</span></div>
+          <div class="tw-cdmo-bars">${barsHtml}</div>
+        </div>
+        <div class="tw-cover-footer">
+          <div class="tw-cover-footer-sub" style="color:#475569">${escapeHtml(cov.footerLeft)}</div>
+          <div class="tw-cover-footer-right">${escapeHtml(cov.footerRight)}</div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderCdmoCompanyCard(comp, article) {
+    const phasesHtml = (comp.phases || [])
+      .map(
+        (p) => `
+          <span class="tw-phase-item">
+            <span class="tw-phase-val">${escapeHtml(p.value)}</span>
+            <span class="tw-phase-lbl">${escapeHtml(p.label)}</span>
+          </span>
+        `
+      )
+      .join("");
+
+    const segsHtml = (comp.phases || [])
+      .map(
+        (p) =>
+          `<span class="tw-phase-seg tone-${escapeHtml(p.tone || "primary")}" style="width:${p.pct}%"></span>`
+      )
+      .join("");
+
+    const molsHtml = (comp.molecules || [])
+      .map((m) => {
+        const isUndisc = (m.innovator || "").toLowerCase() === "undisclosed";
+        return `
+          <div class="tw-mol-row">
+            <div>
+              <div class="tw-mol-name">${escapeHtml(m.name)}${m.brand ? `<span class="tw-mol-brand">${escapeHtml(m.brand)}</span>` : ""}</div>
+              <div class="tw-mol-ind">${escapeHtml(m.indication)}</div>
+            </div>
+            <div>
+              <div class="tw-mol-role">${escapeHtml(m.role)}</div>
+              <div class="tw-mol-detail">${escapeHtml(m.detail)}</div>
+            </div>
+            <div class="tw-mol-innov ${isUndisc ? "is-undisclosed" : ""}">
+              <span class="tw-innov-name">${escapeHtml(m.innovator || "Undisclosed")}</span>
+              ${m.ticker ? `<span class="tw-innov-ticker">${escapeHtml(m.ticker)}</span>` : ""}
+              ${m.status ? `<span class="tw-status-badge ${statusBadgeClass(m.status)}">${escapeHtml(m.status)}</span>` : ""}
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    const notesHtml =
+      comp.notes && comp.notes.length
+        ? `<div class="tw-card-notes">${comp.notes
+            .map((n) => `<div><strong>${escapeHtml(n.label)}</strong> ${escapeHtml(n.text)}</div>`)
+            .join("")}</div>`
+        : "";
+
+    return `
+      <article class="tw-card tw-cdmo-card" id="cdmo-${escapeHtml(comp.id)}">
+        <div class="tw-card-topbar">
+          <span class="tw-brand-mark">TheWrap 🌯</span>
+          <span class="tw-author-mono">${escapeHtml(article.author || "@itsTarH")}</span>
+        </div>
+        <h3 class="tw-headline">${escapeHtml(comp.headlinePrefix)} <span class="tw-blue">${escapeHtml(comp.name)}</span></h3>
+        <p class="tw-subtitle"><strong>${escapeHtml(comp.mcap)}</strong> ${escapeHtml(comp.subtitle)}</p>
+        <div class="tw-phase-banner">
+          <div class="tw-phase-cap">${escapeHtml(comp.phaseCaption)}</div>
+          <div class="tw-phase-metrics">${phasesHtml}</div>
+          <div class="tw-phase-bar">${segsHtml}</div>
+        </div>
+        <div class="tw-mol-list">${molsHtml}</div>
+        ${notesHtml}
+        <div class="tw-card-footer">
+          <span>${escapeHtml(comp.footer)}</span>
+          <span class="tw-card-footer-brand">Built with TheWrap MCP<br/>thewrap.in</span>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderWeeklyFilingsCoverCard(article) {
+    const cov = article.cover;
+    const linesHtml = (cov.lines || [])
+      .map((l) => {
+        const html = escapeHtml(l.text).replace(/\n/g, "<br/>");
+        return l.accent ? `<span class="tw-blue">${html}</span>` : `<span>${html}</span>`;
+      })
+      .join("<br/>");
+
+    return `
+      <article class="tw-cover-card" id="kb-cover-filings">
+        <div class="tw-cover-body" style="min-height:420px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="tw-cover-topbar">
+              <span class="tw-brand-mark">${escapeHtml(cov.brand)} 🌯</span>
+              <span class="tw-author-mono">${escapeHtml(cov.author)}</span>
+            </div>
+            <div class="tw-date-badge">${escapeHtml(cov.dateBadge)}</div>
+            <h3 class="tw-cover-headline" style="font-size:48px;margin-top:8px;">${linesHtml}</h3>
+          </div>
+          <svg class="tw-jet-art" viewBox="0 0 220 300" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="jetTrail" x1="170" y1="70" x2="25" y2="290" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <polygon points="156,74 172,88 30,295 8,280" fill="url(#jetTrail)"/>
+            <g transform="translate(115,15) rotate(32)">
+              <path d="M44 0 L53 38 L92 64 L88 74 L54 64 L54 92 L72 104 L69 112 L44 103 L19 112 L16 104 L34 92 L34 64 L0 74 L-4 64 L35 38 Z" fill="#639bff"/>
+              <path d="M44 12 L47 36 L44 42 L41 36 Z" fill="#0b1535"/>
+            </g>
+          </svg>
+        </div>
+        <div class="tw-cover-footer">
+          <div>
+            <h4 class="tw-cover-footer-title">${escapeHtml(cov.footerTitle)}</h4>
+            <div class="tw-cover-footer-sub">${escapeHtml(cov.footerSubtitle)}</div>
+          </div>
+          <div class="tw-cover-footer-right">${escapeHtml(cov.footerRight)}</div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderWeeklyFilingStoryCard(story, article) {
+    const kpisHtml = (story.kpis || [])
+      .map(
+        (k) => `
+          <div>
+            <div class="tw-kpi-val">${escapeHtml(k.value)}</div>
+            <div class="tw-kpi-lbl">${escapeHtml(k.label)}</div>
+          </div>
+        `
+      )
+      .join("");
+
+    const barsHtml =
+      story.bars && story.bars.length
+        ? `
+          <div class="tw-bars-section">
+            ${story.barsTitle ? `<div class="tw-bars-title">${escapeHtml(story.barsTitle)}</div>` : ""}
+            ${story.bars
+              .map(
+                (b) => `
+                  <div class="tw-bar-row ${b.highlight ? "is-hl" : ""}">
+                    <span class="tw-bar-label">${escapeHtml(b.label)}</span>
+                    <span class="tw-bar-track">
+                      <span class="tw-bar-fill" style="width:${Math.max(2, Math.min(82, Math.round(b.pct * 0.82)))}%"></span>
+                      <span class="tw-bar-val">${escapeHtml(b.valueText)}</span>
+                    </span>
+                  </div>
+                `
+              )
+              .join("")}
+          </div>
+        `
+        : "";
+
+    const rowsHtml = (story.rows || [])
+      .map(
+        (r) => `
+          <div class="tw-row ${r.highlight ? "is-hl" : ""}">
+            <span class="tw-row-label">${escapeHtml(r.label)}</span>
+            <span class="tw-row-text">${escapeHtml(r.text)}</span>
+          </div>
+        `
+      )
+      .join("");
+
+    return `
+      <article class="tw-card tw-filing-card" id="filing-${escapeHtml(story.id)}">
+        <div class="tw-card-topbar">
+          <span class="tw-brand-mark">TheWrap 🌯</span>
+          <span class="tw-author-mono">${escapeHtml(story.cardNumber)} &nbsp;${escapeHtml(article.author || "@itsTarH")}</span>
+        </div>
+        <button type="button" class="tw-cat-tag" data-filter-cat="${escapeHtml(story.category)}">${escapeHtml(story.tag)}</button>
+        <h3 class="tw-headline"><span class="tw-blue">${escapeHtml(story.titleBlue)}</span> ${escapeHtml(story.titleDark)}</h3>
+        <p class="tw-subtitle">${story.mcap ? `<strong>${escapeHtml(story.mcap)}</strong> ` : ""}${escapeHtml(story.subtitle)}</p>
+        <div class="tw-kpi-banner">${kpisHtml}</div>
+        ${barsHtml}
+        <div class="tw-rows">${rowsHtml}</div>
+        <div class="tw-card-footer">
+          <span>${escapeHtml(story.footer)}</span>
+          <span class="tw-card-footer-brand">Built with TheWrap MCP<br/>thewrap.in</span>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderPrimerDirectory(article, q, facet) {
+    let items = [...(article.items || [])];
+    if (facet) {
+      items = items.filter((it) => it.sector === facet);
+    }
+    if (q) {
+      items = items.filter(
+        (it) =>
+          it.title.toLowerCase().includes(q) ||
+          it.sector.toLowerCase().includes(q) ||
+          it.summary.toLowerCase().includes(q)
+      );
+    }
+    el.kbResultCount.textContent = `${items.length} primers`;
+    if (!items.length) {
+      el.kbContent.innerHTML = `<div class="wl-empty">No industry primers match your filter.</div>`;
+      return;
+    }
+    el.kbContent.innerHTML = `
+      <div class="kb-dir-grid">
+        ${items
+          .map(
+            (it) => `
+              <a class="kb-dir-card" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">
+                <span class="kb-dir-sector">${escapeHtml(it.sector)}</span>
+                <h3 class="kb-dir-title">${escapeHtml(it.title)}</h3>
+                <p class="kb-dir-summary">${escapeHtml(it.summary)}</p>
+                <span class="kb-dir-cta">Read full primer on TheWrap ↗</span>
+              </a>
+            `
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  function renderSlideDeck(slides) {
+    if (!slides.length) {
+      el.kbContent.innerHTML = `<div class="wl-empty">No cards match your filter.</div>`;
+      return;
+    }
+    if (state.kbSlideIndex >= slides.length) state.kbSlideIndex = 0;
+    if (state.kbSlideIndex < 0) state.kbSlideIndex = slides.length - 1;
+    const current = slides[state.kbSlideIndex];
+
+    const jumpHtml = slides
+      .map(
+        (s, idx) =>
+          `<button type="button" class="kb-jump-dot ${idx === state.kbSlideIndex ? "active" : ""}" data-slide-idx="${idx}" title="${escapeHtml(s.label)}">${idx === 0 ? "Cover" : idx}</button>`
+      )
+      .join("");
+
+    el.kbContent.innerHTML = `
+      <div class="kb-slide-wrap">
+        <div class="kb-slide-controls">
+          <button type="button" class="kb-slide-btn" id="kb-slide-prev" ${state.kbSlideIndex === 0 ? "disabled" : ""}>← Previous</button>
+          <span class="mono muted">Slide ${state.kbSlideIndex + 1} / ${slides.length} · ${escapeHtml(current.label)}</span>
+          <button type="button" class="kb-slide-btn" id="kb-slide-next" ${state.kbSlideIndex === slides.length - 1 ? "disabled" : ""}>Next →</button>
+        </div>
+        <div class="kb-slide-stage">${current.html}</div>
+        <div class="kb-slide-jump">${jumpHtml}</div>
+      </div>
+    `;
+
+    const prevBtn = document.getElementById("kb-slide-prev");
+    const nextBtn = document.getElementById("kb-slide-next");
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        if (state.kbSlideIndex > 0) {
+          state.kbSlideIndex -= 1;
+          renderKnowledgeBase();
+        }
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        if (state.kbSlideIndex < slides.length - 1) {
+          state.kbSlideIndex += 1;
+          renderKnowledgeBase();
+        }
+      });
+    }
+    el.kbContent.querySelectorAll("[data-slide-idx]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.kbSlideIndex = Number(b.dataset.slideIdx);
+        renderKnowledgeBase();
+      });
+    });
+  }
+
+  function renderKnowledgeBase() {
+    const data = state.kbData;
+    if (!data || !data.tabs?.length) return;
+
+    const activeTab = data.tabs.find((t) => t.id === state.activeKbTabId) || data.tabs[0];
+    state.activeKbTabId = activeTab.id;
+    syncToggleButtons();
+
+    const articles = activeTab.articles || [];
+    const activeArticle =
+      articles.find((a) => a.id === state.activeKbArticleId) || articles[0];
+    state.activeKbArticleId = activeArticle ? activeArticle.id : null;
+
+    el.asofText.textContent = `KNOWLEDGE BASE · ${data.meta.updated_at}`;
+    el.footerCoverage.textContent = `Knowledge Base · ${data.tabs.length} tabs · ${activeArticle ? activeArticle.title : ""}`;
+    el.kbActiveTabTitle.textContent = activeTab.label;
+    el.kbActiveTabDesc.textContent = activeArticle?.summary || activeTab.description;
+    if (el.kbDisclaimerText && data.meta?.disclaimer) {
+      el.kbDisclaimerText.textContent = `${data.meta.disclaimer} Source: ${data.meta.source}.`;
+    }
+
+    // Primary Category Pill Tabs (Industry Primers, Weekly Filings, ...)
+    el.kbPrimaryTabs.innerHTML = data.tabs
+      .map((t) => {
+        const isAct = t.id === activeTab.id;
+        return `
+          <button type="button" class="kb-cat-pill ${isAct ? "active" : ""}" data-kb-primary="${escapeHtml(t.id)}">
+            <span>${escapeHtml(t.label)}</span>
+            <span class="kb-cat-pill-count">${(t.articles || []).length}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    el.kbPrimaryTabs.querySelectorAll("[data-kb-primary]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeKbTabId = btn.dataset.kbPrimary;
+        localStorage.setItem("gmt_kb_tab", state.activeKbTabId);
+        state.activeKbArticleId = null;
+        state.kbSearch = "";
+        state.kbFacet = "";
+        state.kbSlideIndex = 0;
+        if (el.kbSearchInput) el.kbSearchInput.value = "";
+        renderKnowledgeBase();
+      });
+    });
+
+    // Article Sub-Tabs inside the active Category Tab
+    el.kbArticleTabs.innerHTML = articles
+      .map((a) => {
+        const isAct = activeArticle && a.id === activeArticle.id;
+        return `
+          <button type="button" class="kb-article-pill ${isAct ? "active" : ""}" data-kb-article="${escapeHtml(a.id)}">
+            <span>${escapeHtml(a.tabLabel || a.title)}</span>
+            ${a.badge ? `<span class="kb-article-badge">${escapeHtml(a.badge)}</span>` : ""}
+          </button>
+        `;
+      })
+      .join("");
+
+    el.kbArticleTabs.querySelectorAll("[data-kb-article]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeKbArticleId = btn.dataset.kbArticle;
+        state.kbSearch = "";
+        state.kbFacet = "";
+        state.kbSlideIndex = 0;
+        if (el.kbSearchInput) el.kbSearchInput.value = "";
+        renderKnowledgeBase();
+      });
+    });
+
+    // Source link & View mode buttons
+    if (activeArticle?.sourceUrl) {
+      el.kbSourceLink.href = activeArticle.sourceUrl;
+      el.kbSourceLink.textContent = activeArticle.sourceUrl.includes("x.com")
+        ? "Original X Post ↗"
+        : "TheWrap Primers ↗";
+      el.kbSourceLink.classList.remove("hidden");
+    } else {
+      el.kbSourceLink.classList.add("hidden");
+    }
+
+    if (el.kbModeGrid && el.kbModeSlide) {
+      const isDir = activeArticle?.type === "primer_directory";
+      el.kbModeGrid.parentElement.classList.toggle("hidden", isDir);
+      el.kbModeGrid.classList.toggle("active", state.kbViewMode === "grid");
+      el.kbModeSlide.classList.toggle("active", state.kbViewMode === "slide");
+    }
+
+    if (!activeArticle) {
+      el.kbContent.innerHTML = `<div class="wl-empty">No articles in this category yet.</div>`;
+      return;
+    }
+
+    const q = state.kbSearch.trim().toLowerCase();
+    const facet = state.kbFacet;
+
+    // Render Facets + Content by Article Type
+    if (activeArticle.type === "primer_directory") {
+      const sectors = Array.from(new Set((activeArticle.items || []).map((i) => i.sector)));
+      renderKbFacetPills(sectors);
+      renderPrimerDirectory(activeArticle, q, facet);
+      return;
+    }
+
+    if (activeArticle.type === "cdmo_deck") {
+      const statuses = ["On sale", "US approved", "EU approved", "Phase 3", "Filed", "Phase 2", "In trials", "Early stage"];
+      renderKbFacetPills(statuses);
+
+      let companies = activeArticle.companies || [];
+      if (q || facet) {
+        companies = companies
+          .map((comp) => {
+            const compMatches =
+              !q ||
+              comp.name.toLowerCase().includes(q) ||
+              comp.subtitle.toLowerCase().includes(q) ||
+              (comp.notes || []).some((n) => n.text.toLowerCase().includes(q));
+            const matchingMols = (comp.molecules || []).filter((m) => {
+              const fOk = !facet || (m.status || "").toLowerCase().includes(facet.toLowerCase());
+              const qOk =
+                !q ||
+                compMatches ||
+                m.name.toLowerCase().includes(q) ||
+                (m.brand || "").toLowerCase().includes(q) ||
+                (m.indication || "").toLowerCase().includes(q) ||
+                (m.role || "").toLowerCase().includes(q) ||
+                (m.detail || "").toLowerCase().includes(q) ||
+                (m.innovator || "").toLowerCase().includes(q) ||
+                (m.ticker || "").toLowerCase().includes(q);
+              return fOk && qOk;
+            });
+            if (!matchingMols.length) return null;
+            return { ...comp, molecules: matchingMols };
+          })
+          .filter(Boolean);
+      }
+
+      const totalMols = companies.reduce((acc, c) => acc + (c.molecules || []).length, 0);
+      el.kbResultCount.textContent = `${companies.length} CDMOs · ${totalMols} rows`;
+
+      const slides = [];
+      if (!q && !facet) {
+        slides.push({ id: "cover", label: "Cover · 19 CDMOs", html: renderCdmoCoverCard(activeArticle) });
+      }
+      companies.forEach((c) => {
+        slides.push({ id: c.id, label: c.name, html: renderCdmoCompanyCard(c, activeArticle) });
+      });
+
+      if (state.kbViewMode === "slide") {
+        renderSlideDeck(slides);
+      } else {
+        el.kbContent.innerHTML = slides.length
+          ? `<div class="kb-deck-grid">${slides.map((s) => s.html).join("")}</div>`
+          : `<div class="wl-empty">No CDMO cards match "${escapeHtml(state.kbSearch || facet)}".</div>`;
+      }
+
+      // Wire clickable bars on CDMO Cover Card to jump straight to that CDMO
+      el.kbContent.querySelectorAll("[data-jump-company]").forEach((barBtn) => {
+        barBtn.addEventListener("click", () => {
+          const cid = barBtn.dataset.jumpCompany;
+          if (state.kbViewMode === "slide") {
+            const idx = slides.findIndex((s) => s.id === cid);
+            if (idx >= 0) {
+              state.kbSlideIndex = idx;
+              renderKnowledgeBase();
+            }
+          } else {
+            const target = document.getElementById(`cdmo-${cid}`);
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+              target.style.boxShadow = "0 0 0 3px #3b82f6, 0 18px 40px rgba(37,99,235,0.35)";
+              setTimeout(() => {
+                target.style.boxShadow = "";
+              }, 1600);
+            }
+          }
+        });
+      });
+      return;
+    }
+
+    if (activeArticle.type === "weekly_filings_deck") {
+      const cats = Array.from(new Set((activeArticle.stories || []).map((s) => s.category)));
+      renderKbFacetPills(cats);
+
+      let stories = activeArticle.stories || [];
+      if (facet) {
+        stories = stories.filter((s) => s.category === facet);
+      }
+      if (q) {
+        stories = stories.filter((s) => {
+          const hay = [
+            s.titleBlue,
+            s.titleDark,
+            s.category,
+            s.tag,
+            s.subtitle,
+            ...(s.kpis || []).map((k) => `${k.value} ${k.label}`),
+            ...(s.bars || []).map((b) => `${b.label} ${b.valueText}`),
+            ...(s.rows || []).map((r) => `${r.label} ${r.text}`),
+          ]
+            .join(" ")
+            .toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      el.kbResultCount.textContent = `${stories.length} stories`;
+
+      const slides = [];
+      if (!q && !facet) {
+        slides.push({ id: "cover", label: "Cover · 21–27 Dec 2026", html: renderWeeklyFilingsCoverCard(activeArticle) });
+      }
+      stories.forEach((st) => {
+        slides.push({
+          id: st.id,
+          label: `${st.cardNumber} ${st.titleBlue} ${st.titleDark}`,
+          html: renderWeeklyFilingStoryCard(st, activeArticle),
+        });
+      });
+
+      if (state.kbViewMode === "slide") {
+        renderSlideDeck(slides);
+      } else {
+        el.kbContent.innerHTML = slides.length
+          ? `<div class="kb-deck-grid">${slides.map((s) => s.html).join("")}</div>`
+          : `<div class="wl-empty">No filing stories match "${escapeHtml(state.kbSearch || facet)}".</div>`;
+      }
+
+      // Clicking a card's blue category badge filters by that category
+      el.kbContent.querySelectorAll("[data-filter-cat]").forEach((tagBtn) => {
+        tagBtn.addEventListener("click", () => {
+          const cat = tagBtn.dataset.filterCat;
+          state.kbFacet = state.kbFacet === cat ? "" : cat;
+          state.kbSlideIndex = 0;
+          renderKnowledgeBase();
+        });
+      });
+    }
+  }
+
+  function renderKbFacetPills(options) {
+    const html = [
+      `<button type="button" class="kb-facet-btn ${state.kbFacet === "" ? "active" : ""}" data-kb-facet="">All</button>`,
+      ...options.map(
+        (opt) =>
+          `<button type="button" class="kb-facet-btn ${state.kbFacet === opt ? "active" : ""}" data-kb-facet="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`
+      ),
+    ].join("");
+    el.kbFacetPills.innerHTML = html;
+    el.kbFacetPills.querySelectorAll("[data-kb-facet]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.kbFacet = btn.dataset.kbFacet;
+        state.kbSlideIndex = 0;
+        renderKnowledgeBase();
+      });
+    });
+  }
+
+  if (el.kbSearchInput) {
+    el.kbSearchInput.addEventListener("input", (e) => {
+      state.kbSearch = e.target.value;
+      state.kbSlideIndex = 0;
+      renderKnowledgeBase();
+    });
+  }
+
+  [el.kbModeGrid, el.kbModeSlide].forEach((btn) => {
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      state.kbViewMode = btn.dataset.kbMode;
+      state.kbSlideIndex = 0;
+      renderKnowledgeBase();
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (state.market !== "knowledge-base" || state.kbViewMode !== "slide") return;
+    if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+    if (e.key === "ArrowRight") {
+      const nextBtn = document.getElementById("kb-slide-next");
+      if (nextBtn && !nextBtn.disabled) nextBtn.click();
+    } else if (e.key === "ArrowLeft") {
+      const prevBtn = document.getElementById("kb-slide-prev");
+      if (prevBtn && !prevBtn.disabled) prevBtn.click();
+    }
+  });
+
   // Responsive Canvas Resize
   const ro = new ResizeObserver(() => {
     const data = currentData();
-    if (data && state.market !== "watchlist" && state.market !== "india-watchlist") {
+    if (data && (state.market === "us" || state.market === "india")) {
       if (!isMobileViewport() || !el.canvasContainer.classList.contains("mobile-collapsed")) {
         drawScatterPlot(data);
       }
@@ -1837,8 +2656,17 @@
   });
   ro.observe(el.canvasContainer);
 
-  // Initialize Theme & Market
+  // Initialize Theme & Market (supports optional ?tab=knowledge-base&kb=weekly-filings)
   applyTheme(state.theme);
-  const initMarket = ["us", "india", "india-watchlist", "watchlist"].includes(state.market) ? state.market : "us";
+  const urlParams = new URLSearchParams(window.location.search);
+  const paramTab = urlParams.get("tab");
+  const paramKb = urlParams.get("kb");
+  if (paramKb === "industry-primers" || paramKb === "weekly-filings") {
+    state.activeKbTabId = paramKb;
+    localStorage.setItem("gmt_kb_tab", paramKb);
+  }
+  const validViews = ["us", "india", "india-watchlist", "watchlist", "knowledge-base"];
+  const requestedView = validViews.includes(paramTab) ? paramTab : state.market;
+  const initMarket = validViews.includes(requestedView) ? requestedView : "us";
   loadMarket(initMarket);
 })();

@@ -1,0 +1,2394 @@
+{
+  "meta": {
+    "updated_at": "2026-12-27",
+    "source": "Built with TheWrap MCP · thewrap.in",
+    "disclaimer": "For education only, not a recommendation. All data is descriptive."
+  },
+  "tabs": [
+    {
+      "id": "industry-primers",
+      "label": "Industry Primers",
+      "shortLabel": "Industry Primers",
+      "description": "Deep-dive sector maps, supply-chain trackers, and company-to-product matrices built with TheWrap MCP.",
+      "articles": [
+        {
+          "id": "cdmo-molecules-india",
+          "type": "cdmo_deck",
+          "title": "Indian CDMOs: 19 Makers, 109 Molecules",
+          "tabLabel": "Indian CDMOs (109 Molecules)",
+          "badge": "Pharma · CDMO",
+          "date": "25 Dec 2026",
+          "author": "@itsTarH",
+          "sourceUrl": "https://x.com/itsTarH/status/2136291191239094397",
+          "summary": "All CDMOs linked to the molecules they work on — phase of the molecules, their pipeline, innovator the molecules belong to, and therapy area.",
+          "cover": {
+            "brand": "TheWrap",
+            "author": "@itsTarH",
+            "titleWhite": "Indian names",
+            "titleBlue": "behind global\ndrugs",
+            "subtitleBold": "19 listed Indian contract drug makers, 109 named molecules",
+            "subtitleRest": "and the companies that own them, from Mounjaro to a drug for dogs.",
+            "chartTitle": "Named molecules linked to each company",
+            "footerLeft": "As of 25 Dec 2026. For education only, not a recommendation.",
+            "footerRight": "thewrap.in",
+            "bars": [
+              { "companyId": "sai-life-sciences", "name": "Sai Life Sciences", "count": 16, "highlight": true },
+              { "companyId": "piramal-pharma", "name": "Piramal Pharma", "count": 13 },
+              { "companyId": "acutaas-chemicals", "name": "Acutaas Chemicals", "count": 11 },
+              { "companyId": "blue-jet-healthcare", "name": "Blue Jet Healthcare", "count": 9 },
+              { "companyId": "laurus-labs", "name": "Laurus Labs", "count": 8 },
+              { "companyId": "anthem-biosciences", "name": "Anthem Biosciences", "count": 8 },
+              { "companyId": "shilpa-medicare", "name": "Shilpa Medicare", "count": 8 },
+              { "companyId": "divis-labs", "name": "Divi's Labs", "count": 7 },
+              { "companyId": "jubilant-pharmova", "name": "Jubilant Pharmova", "count": 7 },
+              { "companyId": "aarti-pharmalabs", "name": "Aarti Pharmalabs", "count": 7 },
+              { "companyId": "neuland-labs", "name": "Neuland Labs", "count": 6 },
+              { "companyId": "hikal", "name": "Hikal", "count": 6 },
+              { "companyId": "syngene", "name": "Syngene", "count": 4 },
+              { "companyId": "symbiotec", "name": "Symbiotec", "count": 4 },
+              { "companyId": "gland-pharma", "name": "Gland Pharma", "count": 3 },
+              { "companyId": "onesource-specialty", "name": "OneSource Specialty", "count": 3 },
+              { "companyId": "cohance", "name": "Cohance", "count": 2 },
+              { "companyId": "alivus-life-sciences", "name": "Alivus Life Sciences", "count": 1 },
+              { "companyId": "dishman-carbogen", "name": "Dishman Carbogen", "count": 1 }
+            ]
+          },
+          "companies": [
+            {
+              "id": "sai-life-sciences",
+              "name": "Sai Life Sciences",
+              "headlinePrefix": "16 molecules behind",
+              "mcap": "₹47,801 Cr market cap.",
+              "subtitle": "Serves 19 of the top 25 pharma companies. Five of its drugs went from discovery to market in its labs.",
+              "phaseCaption": "Molecules by phase",
+              "phases": [
+                { "value": "~155", "label": "earlier stage", "pct": 76, "tone": "muted" },
+                { "value": "14", "label": "Phase 3 or filed", "pct": 7, "tone": "soft" },
+                { "value": "34", "label": "on sale", "pct": 17, "tone": "primary" }
+              ],
+              "molecules": [
+                {
+                  "name": "Atogepant, ubrogepant",
+                  "brand": "Qulipta, Ubrelvy",
+                  "indication": "Pills that prevent and treat migraine",
+                  "role": "Makes a key building block shared by both",
+                  "detail": "Jan–Sep 2026 sales: Qulipta $1.04B, up 39%. Ubrelvy $1.18B, up 27%",
+                  "innovator": "AbbVie",
+                  "ticker": "ABBV",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Treprostinil",
+                  "brand": "Tyvaso DPI",
+                  "indication": "Inhaled powder for high pressure in lung arteries",
+                  "role": "Makes a key building block, benzindene triol",
+                  "detail": "$378.5M sales in the September quarter, up 13%",
+                  "innovator": "United Therapeutics",
+                  "ticker": "UTHR",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Gepotidacin",
+                  "brand": "Blujepa",
+                  "indication": "New type of antibiotic pill for urinary infections",
+                  "role": "Makes two building blocks",
+                  "detail": "US approved in March 2025 and early in its launch",
+                  "innovator": "GSK",
+                  "ticker": "GSK",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Lorundrostat",
+                  "brand": "Lohypto",
+                  "indication": "Pill for blood pressure that other drugs can't control",
+                  "role": "About 20 tonnes a year of capacity set aside for it",
+                  "detail": "FDA approved it on 21 Dec 2026. US launch is due in early January",
+                  "innovator": "Mineralys",
+                  "ticker": "MLYS",
+                  "status": "US approved"
+                },
+                {
+                  "name": "Camizestrant",
+                  "brand": "Etcamah",
+                  "indication": "Pill for breast cancer that has developed a resistance mutation",
+                  "role": "Linked as a contract supplier",
+                  "detail": "FDA approved it in September 2026. A separate first-line trial missed its goal",
+                  "innovator": "AstraZeneca",
+                  "ticker": "AZN",
+                  "status": "US approved"
+                },
+                {
+                  "name": "Imlunestrant",
+                  "brand": "Inluriyo",
+                  "indication": "Pill for the same kind of breast cancer",
+                  "role": "Makes a building block",
+                  "detail": "FDA cleared a combination with Verzenio in 2026",
+                  "innovator": "Eli Lilly",
+                  "ticker": "LLY",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Velzatinib",
+                  "brand": "IDRX-42",
+                  "indication": "Pill for a rare stomach and gut tumour (GIST)",
+                  "role": "Makes two building blocks",
+                  "detail": "Two Phase 3 trials are under way",
+                  "innovator": "GSK",
+                  "ticker": "GSK",
+                  "status": "Phase 3"
+                },
+                {
+                  "name": "Tradipitant",
+                  "brand": "Nereus",
+                  "indication": "Pill that prevents vomiting from motion sickness",
+                  "role": "Took it from discovery to manufacturing",
+                  "detail": "Launched in the US in May 2026. $2.6M sales so far",
+                  "innovator": "Vanda",
+                  "ticker": "VNDA",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Nirogacestat",
+                  "brand": "Ogsiveo",
+                  "indication": "Pill for desmoid tumours, which grow in soft tissue",
+                  "role": "Linked as a contract supplier",
+                  "detail": "€78M sales in the September quarter, up 24%",
+                  "innovator": "Merck KGaA",
+                  "ticker": "MKKGY",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Berotralstat",
+                  "brand": "Orladeyo",
+                  "indication": "Daily pill that prevents swelling attacks in hereditary angioedema",
+                  "role": "Makes two building blocks",
+                  "detail": "$174.8M sales in the September quarter",
+                  "innovator": "BioCryst",
+                  "ticker": "BCRX",
+                  "status": "On sale"
+                }
+              ],
+              "notes": [
+                {
+                  "label": "Also linked:",
+                  "text": "Olomorasib (Eli Lilly, Phase 3); Naperiglipron (Eli Lilly, Phase 2); Acoltremon (Tryptyr, Alcon, on sale); Bilastine (Bilaxten, Faes Farma, on sale); Sarolaner (Simparica, Zoetis, supplied earlier, on sale)."
+                }
+              ],
+              "footer": "Drug sales belong to the drug's owner. As of 25 Dec 2026. For education only, not a recommendation."
+            },
+            {
+              "id": "divis-labs",
+              "name": "Divi's Labs",
+              "headlinePrefix": "7 molecules behind",
+              "mcap": "₹3,43,224 Cr market cap.",
+              "subtitle": "Custom work for drug owners was 62% of H1 FY27 sales. It serves 12 of the top 20 pharma companies.",
+              "phaseCaption": "Full pipeline not disclosed. Named drugs only",
+              "phases": [
+                { "value": "7", "label": "approved or on sale", "pct": 100, "tone": "primary" }
+              ],
+              "molecules": [
+                {
+                  "name": "Tirzepatide",
+                  "brand": "Mounjaro, Zepbound",
+                  "indication": "Weekly injection for diabetes and obesity",
+                  "role": "Shipping records show peptide fragments going to Lilly",
+                  "detail": "$43.8B sales in Jan–Sep 2026, up 76%",
+                  "innovator": "Eli Lilly",
+                  "ticker": "LLY",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Orforglipron",
+                  "brand": "Foundayo",
+                  "indication": "Daily weight-loss pill, no injection needed",
+                  "role": "Environmental clearance covers two building blocks for it",
+                  "detail": "US launch in Q2 2026. FDA cleared it for diabetes on 11 Dec; EU approval came on 16 Dec",
+                  "innovator": "Eli Lilly",
+                  "ticker": "LLY",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Sacubitril + valsartan",
+                  "brand": "Entresto",
+                  "indication": "Pill for heart failure",
+                  "role": "Supplier to Novartis. About $131M of shipments in FY25",
+                  "detail": "$3.65B sales in Jan–Sep 2026, down 44% as US generics arrived",
+                  "innovator": "Novartis",
+                  "ticker": "NVS",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Molnupiravir",
+                  "brand": "Lagevrio",
+                  "indication": "Antiviral pill for COVID-19",
+                  "role": "Authorised manufacturer, named publicly by Merck",
+                  "detail": "$49M sales in Jan–Sep 2026, from $323M a year earlier",
+                  "innovator": "Merck",
+                  "ticker": "MRK",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Iopromide",
+                  "brand": "Ultravist",
+                  "indication": "Dye that makes blood vessels and organs show up on CT scans",
+                  "role": "Makes the ingredient. About $63M of shipments in FY25, up 65%",
+                  "detail": "Bayer's radiology business kept growing in Q3 2026",
+                  "innovator": "Bayer",
+                  "ticker": "BAYRY",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Iopamidol",
+                  "brand": "Isovue",
+                  "indication": "Contrast dye for CT scans and X-rays",
+                  "role": "Makes the ingredient. About $12M of shipments in FY25",
+                  "detail": "Two customers have multi-year contracts for iodine-based dyes. One has started",
+                  "innovator": "Bracco",
+                  "ticker": "Private",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Iohexol",
+                  "brand": "Omnipaque",
+                  "indication": "Contrast dye for CT scans and X-rays",
+                  "role": "Makes the ingredient. Small shipments so far",
+                  "detail": "Part of the same iodine-based dye business",
+                  "innovator": "GE HealthCare",
+                  "ticker": "GEHC",
+                  "status": "On sale"
+                }
+              ],
+              "notes": [
+                {
+                  "label": "Still unnamed:",
+                  "text": "gadolinium MRI dyes in Phase 2 and 3, and three large dedicated projects now being validated."
+                }
+              ],
+              "footer": "Drug sales belong to the drug's owner. As of 25 Dec 2026. For education only, not a recommendation."
+            },
+            {
+              "id": "laurus-labs",
+              "name": "Laurus Labs",
+              "headlinePrefix": "8 molecules behind",
+              "mcap": "₹1,57,555 Cr market cap.",
+              "subtitle": "125+ active projects: 102 in human health, 23 in animal health and crops. H1 FY27 contract revenue rose 71%.",
+              "phaseCaption": "Phase split not disclosed. Named drugs only",
+              "phases": [
+                { "value": "2", "label": "earlier stage", "pct": 25, "tone": "muted" },
+                { "value": "1", "label": "Phase 3 or filed", "pct": 12.5, "tone": "soft" },
+                { "value": "5", "label": "approved or on sale", "pct": 62.5, "tone": "primary" }
+              ],
+              "molecules": [
+                {
+                  "name": "Suzetrigine",
+                  "brand": "Journavx",
+                  "indication": "Pain pill that isn't an opioid",
+                  "role": "Supplier of the ingredient",
+                  "detail": "$136.9M sales in Jan–Sep 2026, from $32.9M a year earlier",
+                  "innovator": "Vertex",
+                  "ticker": "VRTX",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Abrocitinib",
+                  "brand": "Cibinqo",
+                  "indication": "Pill for eczema",
+                  "role": "Linked as a contract supplier to Pfizer",
+                  "detail": "$272M sales in Jan–Sep 2026, up 32%",
+                  "innovator": "Pfizer",
+                  "ticker": "PFE",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Sepiapterin",
+                  "brand": "Sephience",
+                  "indication": "Powder for PKU, a rare disease where the body can't break down a protein part",
+                  "role": "Supplier of the ingredient",
+                  "detail": "$181.9M sales in the September quarter, up 20% on the June quarter",
+                  "innovator": "PTC",
+                  "ticker": "PTCT",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Mevrometostat",
+                  "brand": "",
+                  "indication": "Pill for prostate cancer that switches off a growth protein, EZH2",
+                  "role": "Linked as a contract supplier for trials",
+                  "detail": "First Phase 3 result due in Q1 2027",
+                  "innovator": "Pfizer",
+                  "ticker": "PFE",
+                  "status": "Phase 3"
+                },
+                {
+                  "name": "Nirmatrelvir",
+                  "brand": "Paxlovid",
+                  "indication": "Antiviral pill for COVID-19",
+                  "role": "Made large volumes of building blocks earlier. Also licensed to sell a generic",
+                  "detail": "Pfizer's COVID sales are still falling",
+                  "innovator": "Pfizer",
+                  "ticker": "PFE",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Talicabtagene",
+                  "brand": "NexCAR19",
+                  "indication": "Patient's own immune cells, re-engineered to attack blood cancer",
+                  "role": "Made through its associate ImmunoACT",
+                  "detail": "600+ infusions so far. A second plant can handle 2,500+ a year",
+                  "innovator": "ImmunoACT",
+                  "ticker": "Private",
+                  "status": "On sale"
+                },
+                {
+                  "name": "BCMA CAR-T",
+                  "brand": "",
+                  "indication": "Same approach, aimed at multiple myeloma",
+                  "role": "Developed and made by ImmunoACT",
+                  "detail": "Phase 1 is done and Phase 2 has started",
+                  "innovator": "ImmunoACT",
+                  "ticker": "Private",
+                  "status": "Phase 2"
+                },
+                {
+                  "name": "Lumee Glucose dye",
+                  "brand": "",
+                  "indication": "Under-skin sensor gel that tracks blood sugar",
+                  "role": "Only source of the light-emitting dye",
+                  "detail": "Not yet approved for sale",
+                  "innovator": "Profusa",
+                  "ticker": "PFSA",
+                  "status": "In trials"
+                }
+              ],
+              "notes": [
+                {
+                  "label": "Still unnamed:",
+                  "text": "a contract for 20+ animal health ingredients with Merck Animal Health, and three gene therapy programmes."
+                }
+              ],
+              "footer": "Drug sales belong to the drug's owner. As of 25 Dec 2026. For education only, not a recommendation."
+            },
+            {
+              "id": "piramal-pharma",
+              "name": "Piramal Pharma",
+              "headlinePrefix": "13 molecules behind",
+              "mcap": "₹36,107 Cr market cap.",
+              "subtitle": "500+ customers. Making drugs still under patent brought in $56M in H1 FY27, up 39%.",
+              "phaseCaption": "Molecules in trials, by phase",
+              "phases": [
+                { "value": "~132", "label": "earlier stage", "pct": 82, "tone": "muted" },
+                { "value": "28", "label": "Phase 3", "pct": 18, "tone": "soft" }
+              ],
+              "molecules": [
+                {
+                  "name": "Rimegepant",
+                  "brand": "Nurtec",
+                  "indication": "Tablet that treats and prevents migraine",
+                  "role": "Makes the ingredient. About $121M of shipments in FY25, from $37M",
+                  "detail": "$1.32B sales in Jan–Sep 2026, up 30%",
+                  "innovator": "Pfizer",
+                  "ticker": "PFE",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Vibegron",
+                  "brand": "Gemtesa",
+                  "indication": "Daily pill for overactive bladder",
+                  "role": "Makes the ingredient. About $36M of shipments in FY25, from $12M",
+                  "detail": "$407M US sales in Apr–Sep 2026",
+                  "innovator": "Sumitomo",
+                  "ticker": "4506 Tokyo",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Bempedoic acid",
+                  "brand": "Nexletol",
+                  "indication": "Daily pill that lowers cholesterol, for people who can't take statins",
+                  "role": "Makes the ingredient. About $27M of shipments in FY25, from $5M",
+                  "detail": "ARCHIMED agreed in May 2026 to buy Esperion",
+                  "innovator": "Esperion",
+                  "ticker": "Private",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Obicetrapib",
+                  "brand": "Ubeslo, Evlarco",
+                  "indication": "Daily pill that lowers LDL cholesterol by blocking a protein called CETP",
+                  "role": "Tablets, from a dedicated suite in Pennsylvania",
+                  "detail": "Interim look at heart attack and stroke data is due in Q1 2027",
+                  "innovator": "NewAmsterdam",
+                  "ticker": "NAMS",
+                  "status": "EU approved"
+                },
+                {
+                  "name": "Amotosalen",
+                  "brand": "Intercept",
+                  "indication": "Kills germs in donated platelets and plasma",
+                  "role": "Sole source of the active compound",
+                  "detail": "Cerus sales rose 14% to $168.8M in Jan–Sep 2026",
+                  "innovator": "Cerus",
+                  "ticker": "CERS",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Sofpironium",
+                  "brand": "Sofdra",
+                  "indication": "Gel for excessive underarm sweating",
+                  "role": "Development work and commercial supply",
+                  "detail": "New supply agreement announced in 2026",
+                  "innovator": "Botanix",
+                  "ticker": "Australia",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Tafenoquine",
+                  "brand": "Arakoda",
+                  "indication": "Pill that prevents malaria",
+                  "role": "Contract manufacturer",
+                  "detail": "Being tested against babesiosis, spread by ticks",
+                  "innovator": "60 Degrees",
+                  "ticker": "SXTP",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Ibezapolstat",
+                  "brand": "",
+                  "indication": "New antibiotic for C. difficile, a serious gut infection",
+                  "role": "Only supplier: ingredient from Ennore, finished drug from Ahmedabad",
+                  "detail": "Phase 3 is designed but still needs funding",
+                  "innovator": "Acurx",
+                  "ticker": "ACXP",
+                  "status": "Phase 3 ready"
+                },
+                {
+                  "name": "LP-300",
+                  "brand": "",
+                  "indication": "Added to chemotherapy for lung cancer in people who never smoked",
+                  "role": "Finished drug, one of two makers",
+                  "detail": "Phase 2 Harmonic trial is running",
+                  "innovator": "Lantern",
+                  "ticker": "LTRN",
+                  "status": "Phase 2"
+                },
+                {
+                  "name": "NDV-01",
+                  "brand": "",
+                  "indication": "Two slow-release chemotherapy drugs, put into the bladder",
+                  "role": "Makes the US version",
+                  "detail": "US trial application planned by end-2026",
+                  "innovator": "Relmada",
+                  "ticker": "RLMD",
+                  "status": "Phase 2"
+                }
+              ],
+              "notes": [
+                {
+                  "label": "Also linked:",
+                  "text": "Apitox (bee venom for knee arthritis, Apimeds, Phase 3); Rhenium-186 (Reyobiq for brain tumours, Cerenome, in trials); Eluxadoline (Viberzi, AbbVie, on sale)."
+                }
+              ],
+              "footer": "Drug sales belong to the drug's owner. As of 25 Dec 2026. For education only, not a recommendation."
+            },
+            {
+              "id": "aarti-pharmalabs",
+              "name": "Aarti Pharmalabs",
+              "headlinePrefix": "7 molecules behind",
+              "mcap": "₹11,023 Cr market cap.",
+              "subtitle": "59 active projects for 23 customers. Contract revenue is guided to grow 40–50% in FY27.",
+              "phaseCaption": "Contract projects by stage",
+              "phases": [
+                { "value": "20", "label": "in development", "pct": 34, "tone": "muted" },
+                { "value": "39", "label": "on sale", "pct": 66, "tone": "primary" }
+              ],
+              "molecules": [
+                {
+                  "name": "Elinzanetant",
+                  "brand": "Lynkuet",
+                  "indication": "Hormone-free pill for hot flushes in menopause",
+                  "role": "Exported two building blocks to Bayer",
+                  "detail": "FDA is fast-tracking a review for women on breast cancer treatment",
+                  "innovator": "Bayer",
+                  "ticker": "BAYRY",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Obicetrapib",
+                  "brand": "Ubeslo, Evlarco",
+                  "indication": "Daily pill that lowers LDL cholesterol",
+                  "role": "Makes a building block",
+                  "detail": "First approval came from the EU in September 2026",
+                  "innovator": "NewAmsterdam",
+                  "ticker": "NAMS",
+                  "status": "EU approved"
+                },
+                {
+                  "name": "Apalutamide",
+                  "brand": "Erleada",
+                  "indication": "Pill for prostate cancer",
+                  "role": "Makes a building block used in generic versions",
+                  "detail": "On Aarti's product list",
+                  "innovator": "J&J",
+                  "ticker": "JNJ",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Enzalutamide",
+                  "brand": "Xtandi",
+                  "indication": "Pill for prostate cancer",
+                  "role": "Makes a building block used in generic versions",
+                  "detail": "On Aarti's product list",
+                  "innovator": "Pfizer, Astellas",
+                  "ticker": "PFE",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Ibrutinib",
+                  "brand": "Imbruvica",
+                  "indication": "Pill for blood cancers",
+                  "role": "Makes a building block used in generic versions",
+                  "detail": "On Aarti's product list",
+                  "innovator": "AbbVie, J&J",
+                  "ticker": "ABBV, JNJ",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Nilotinib",
+                  "brand": "Tasigna",
+                  "indication": "Pill for chronic myeloid leukaemia",
+                  "role": "Makes a building block used in generic versions",
+                  "detail": "On Aarti's product list",
+                  "innovator": "Novartis",
+                  "ticker": "NVS",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Mirabegron",
+                  "brand": "Myrbetriq",
+                  "indication": "Pill for overactive bladder",
+                  "role": "Makes a building block used in generic versions",
+                  "detail": "On Aarti's product list",
+                  "innovator": "Astellas",
+                  "ticker": "ALPMY",
+                  "status": "On sale"
+                }
+              ],
+              "notes": [
+                {
+                  "label": "Still unnamed:",
+                  "text": "most of the 39 on sale. Nearly all contract revenue comes from Phase 3 and marketed drugs."
+                }
+              ],
+              "footer": "Drug sales belong to the drug's owner. As of 25 Dec 2026. For education only, not a recommendation."
+            },
+            {
+              "id": "acutaas-chemicals",
+              "name": "Acutaas Chemicals",
+              "headlinePrefix": "11 molecules behind",
+              "mcap": "₹37,169 Cr market cap.",
+              "subtitle": "Contract revenue should reach ₹1,000 Cr in FY27, a year early. The FY30 goal is ₹2,000 Cr.",
+              "phaseCaption": "Full pipeline not disclosed. Named drugs only",
+              "phases": [
+                { "value": "11", "label": "approved or on sale", "pct": 100, "tone": "primary" }
+              ],
+              "molecules": [
+                {
+                  "name": "Darolutamide",
+                  "brand": "Nubeqa",
+                  "indication": "Pill that blocks the hormones feeding prostate cancer",
+                  "role": "Supplies five building blocks to Orion's unit Fermion under a 10-year contract",
+                  "detail": "€998M sales in the September quarter, up 58%",
+                  "innovator": "Bayer, Orion",
+                  "ticker": "BAYRY",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Apixaban",
+                  "brand": "Eliquis",
+                  "indication": "Blood thinner that prevents clots and strokes",
+                  "role": "Makes a building block used in generic versions",
+                  "detail": "Brand sales were still rising in 2026",
+                  "innovator": "BMS, Pfizer",
+                  "ticker": "BMY, PFE",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Rivaroxaban",
+                  "brand": "Xarelto",
+                  "indication": "Blood thinner that prevents clots and strokes",
+                  "role": "Makes a building block used in generic versions",
+                  "detail": "Bayer's sales fell to €377M in the September quarter as generics spread",
+                  "innovator": "Bayer, J&J",
+                  "ticker": "BAYRY, JNJ",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Dolutegravir",
+                  "brand": "Tivicay",
+                  "indication": "Daily pill for HIV",
+                  "role": "Makes a building block used in generic versions",
+                  "detail": "Backbone of most HIV treatment in low-income countries",
+                  "innovator": "ViiV (GSK)",
+                  "ticker": "GSK",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Nintedanib",
+                  "brand": "Ofev",
+                  "indication": "Slows scarring in the lungs",
+                  "role": "Makes a building block used in generic versions",
+                  "detail": "One of two long-standing drugs for this lung disease",
+                  "innovator": "Boehringer",
+                  "ticker": "Private",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Trazodone",
+                  "brand": "Desyrel",
+                  "indication": "Pill for depression, often used for sleep",
+                  "role": "World's largest maker of its building block, with a 70–90% share",
+                  "detail": "Off patent for years",
+                  "innovator": "Many makers",
+                  "ticker": "Generic",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Entacapone",
+                  "brand": "Comtan",
+                  "indication": "Helps Parkinson's medicine last longer",
+                  "role": "Makes a building block used in generic versions",
+                  "detail": "Off patent. Came from the same Orion that co-owns Nubeqa",
+                  "innovator": "Orion",
+                  "ticker": "ORINY",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Oxcarbazepine",
+                  "brand": "Trileptal",
+                  "indication": "Pill that prevents epileptic seizures",
+                  "role": "Makes a building block used in generic versions",
+                  "detail": "Off patent",
+                  "innovator": "Novartis",
+                  "ticker": "NVS",
+                  "status": "On sale"
+                }
+              ],
+              "notes": [
+                {
+                  "label": "Also linked:",
+                  "text": "Edoxaban (Savaysa, Daiichi Sankyo, on sale); Sitagliptin (Januvia, Merck, on sale); Vildagliptin (Galvus, Novartis, on sale)."
+                },
+                {
+                  "label": "Still unnamed:",
+                  "text": "eight to ten contract products due to start earning over the next 18 months. Four are already validated."
+                }
+              ],
+              "footer": "Drug sales belong to the drug's owner. As of 25 Dec 2026. For education only, not a recommendation."
+            },
+            {
+              "id": "jubilant-pharmova",
+              "name": "Jubilant Pharmova",
+              "headlinePrefix": "7 molecules behind",
+              "mcap": "₹18,689 Cr market cap.",
+              "subtitle": "It makes four of these and delivers three through its 42 US radiopharmacies.",
+              "phaseCaption": "Full pipeline not disclosed. Named drugs only",
+              "phases": [
+                { "value": "1", "label": "earlier stage", "pct": 14, "tone": "muted" },
+                { "value": "6", "label": "approved or on sale", "pct": 86, "tone": "primary" }
+              ],
+              "molecules": [
+                {
+                  "name": "Piflufolastat",
+                  "brand": "Pylarify",
+                  "indication": "Tracer that lights up prostate cancer on a PET scan",
+                  "role": "Makes and delivers doses, one of several sites",
+                  "detail": "$720.2M sales in Jan–Sep 2026, down 3.8%. A new version was approved in early 2026",
+                  "innovator": "Lantheus",
+                  "ticker": "LNTH",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Perflutren",
+                  "brand": "Definity",
+                  "indication": "Tiny gas bubbles that sharpen heart ultrasound images",
+                  "role": "Significant supplier under a contract to December 2027",
+                  "detail": "$258.6M sales in Jan–Sep 2026, up 5.6%",
+                  "innovator": "Lantheus",
+                  "ticker": "LNTH",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Florbetaben",
+                  "brand": "Neuraceq",
+                  "indication": "PET tracer that shows amyloid plaque, a sign of Alzheimer's",
+                  "role": "Contract maker of doses",
+                  "detail": "$45.6M sales in the September quarter",
+                  "innovator": "Lantheus",
+                  "ticker": "LNTH",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Rintatolimod",
+                  "brand": "Ampligen",
+                  "indication": "Immune-boosting drug being tested in pancreatic cancer",
+                  "role": "Authorised manufacturer. Lots were made from 2018 to 2023",
+                  "detail": "The owner has enough stock for its current trials",
+                  "innovator": "AIM ImmunoTech",
+                  "ticker": "AIM",
+                  "status": "In trials"
+                },
+                {
+                  "name": "Lu-177 vipivotide",
+                  "brand": "Pluvicto",
+                  "indication": "Carries radiation to prostate cancer cells",
+                  "role": "Delivers patient doses. One of two US pharmacy networks doing so",
+                  "detail": "$1.97B sales in Jan–Sep 2026, up 42%",
+                  "innovator": "Novartis",
+                  "ticker": "NVS",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Lu-177 dotatate",
+                  "brand": "Lutathera",
+                  "indication": "Carries radiation to tumours of the gut and pancreas",
+                  "role": "Delivers patient doses",
+                  "detail": "$655M sales in Jan–Sep 2026, up 7%",
+                  "innovator": "Novartis",
+                  "ticker": "NVS",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Ga-68 gozetotide",
+                  "brand": "Illuccix",
+                  "indication": "PET tracer for prostate cancer, prepared from a kit",
+                  "role": "Delivers patient doses",
+                  "detail": "Telix imaging sales rose 30% to $201M in the September quarter",
+                  "innovator": "Telix",
+                  "ticker": "TLX",
+                  "status": "On sale"
+                }
+              ],
+              "notes": [
+                {
+                  "label": "Still unnamed:",
+                  "text": "one of the world's largest cancer drugs, signed for Spokane, plus 13+ products moving onto its new Line 3."
+                }
+              ],
+              "footer": "Drug sales belong to the drug's owner. As of 25 Dec 2026. For education only, not a recommendation."
+            },
+            {
+              "id": "onesource-specialty",
+              "name": "OneSource Specialty",
+              "headlinePrefix": "3 molecules behind",
+              "mcap": "₹15,198 Cr market cap.",
+              "subtitle": "Fills injection pens and vials. 80+ customers, and 50+ of them use it for two or more products.",
+              "phaseCaption": "Full pipeline not disclosed. Named drugs only",
+              "phases": [
+                { "value": "3", "label": "approved or on sale", "pct": 100, "tone": "primary" }
+              ],
+              "molecules": [
+                {
+                  "name": "Semaglutide",
+                  "brand": "Ozempic, Wegovy",
+                  "indication": "Weekly injection for diabetes and obesity",
+                  "role": "Behind all four generic approvals in G7 countries. Makes 10 of India's 21 pen brands",
+                  "detail": "Dr. Reddy's has Canadian approval. Hikma launched in Saudi Arabia",
+                  "innovator": "Novo Nordisk",
+                  "ticker": "NVO",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Tirzepatide",
+                  "brand": "Mounjaro, Zepbound",
+                  "indication": "Weekly injection for diabetes and obesity",
+                  "role": "Works with two generic makers that were first to file in the US",
+                  "detail": "Launch depends on Lilly's patents",
+                  "innovator": "Eli Lilly",
+                  "ticker": "LLY",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Liraglutide",
+                  "brand": "Victoza, Saxenda",
+                  "indication": "Daily injection for diabetes and obesity",
+                  "role": "Makes a generic version for a partner",
+                  "detail": "Launched",
+                  "innovator": "Novo Nordisk",
+                  "ticker": "NVO",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Formycon biologic",
+                  "brand": "",
+                  "indication": "Lower-cost copy of a biologic drug, not named",
+                  "role": "Will make both the ingredient and the finished drug",
+                  "detail": "Supply starts in FY29",
+                  "innovator": "Formycon",
+                  "ticker": "Germany",
+                  "status": ""
+                },
+                {
+                  "name": "Two US biologics",
+                  "brand": "",
+                  "indication": "New biologic drugs from a US biotech",
+                  "role": "Handles development through to commercial supply",
+                  "detail": "Signed in the September quarter",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                },
+                {
+                  "name": "Cancer softgel",
+                  "brand": "",
+                  "indication": "Cancer medicine in a soft capsule",
+                  "role": "Makes it for a top-10 US generics company",
+                  "detail": "New programme",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                },
+                {
+                  "name": "Animal biologic",
+                  "brand": "",
+                  "indication": "Biologic for animals",
+                  "role": "Contract with a global animal health company",
+                  "detail": "New programme",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                }
+              ],
+              "notes": [],
+              "footer": "Drug sales belong to the drug's owner. As of 25 Dec 2026. For education only, not a recommendation."
+            },
+            {
+              "id": "blue-jet-healthcare",
+              "name": "Blue Jet Healthcare",
+              "headlinePrefix": "9 molecules behind",
+              "mcap": "₹9,143 Cr market cap.",
+              "subtitle": "Specialist in contrast dyes for medical scans. Two customers brought in 71% of FY26 revenue.",
+              "phaseCaption": "Products by stage",
+              "phases": [
+                { "value": "6", "label": "Phase 3 programmes", "pct": 23, "tone": "soft" },
+                { "value": "20", "label": "contrast products on sale", "pct": 77, "tone": "primary" }
+              ],
+              "molecules": [
+                {
+                  "name": "Gadopiclenol",
+                  "brand": "Elucirem, Vueway",
+                  "indication": "MRI dye that needs half the usual dose of gadolinium",
+                  "role": "Sole supplier of a key building block",
+                  "detail": "FDA extended it to young children in February 2026",
+                  "innovator": "Guerbet, Bracco",
+                  "ticker": "GBT Paris",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Iohexol",
+                  "brand": "Omnipaque",
+                  "indication": "Contrast dye for CT scans and X-rays",
+                  "role": "Makes the building block GE turns into the dye",
+                  "detail": "Supply of a more advanced version has begun",
+                  "innovator": "GE HealthCare",
+                  "ticker": "GEHC",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Iodixanol",
+                  "brand": "Visipaque",
+                  "indication": "Contrast dye often used for heart scans",
+                  "role": "Makes building blocks",
+                  "detail": "Same supply relationship with GE HealthCare",
+                  "innovator": "GE HealthCare",
+                  "ticker": "GEHC",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Iopamidol, iomeprol",
+                  "brand": "Isovue, Iomeron",
+                  "indication": "Contrast dyes for CT scans",
+                  "role": "Makes building blocks",
+                  "detail": "Bracco is a long-standing customer",
+                  "innovator": "Bracco",
+                  "ticker": "Private",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Ioversol",
+                  "brand": "Optiray",
+                  "indication": "Contrast dye for CT scans",
+                  "role": "Makes building blocks",
+                  "detail": "Guerbet sales were €573.8M in Jan–Sep 2026",
+                  "innovator": "Guerbet",
+                  "ticker": "GBT Paris",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Iopromide",
+                  "brand": "Ultravist",
+                  "indication": "Contrast dye for CT scans",
+                  "role": "Makes building blocks",
+                  "detail": "Bayer's radiology business kept growing in Q3 2026",
+                  "innovator": "Bayer",
+                  "ticker": "BAYRY",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Bempedoic acid",
+                  "brand": "Nexletol",
+                  "indication": "Daily pill that lowers cholesterol, for people who can't take statins",
+                  "role": "Makes an advanced building block",
+                  "detail": "Orders recovered in FY27 after customers ran down stock",
+                  "innovator": "Esperion",
+                  "ticker": "Private",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Obicetrapib",
+                  "brand": "Ubeslo, Evlarco",
+                  "indication": "Daily pill that lowers LDL cholesterol",
+                  "role": "Linked as a supplier, along with three Indian peers",
+                  "detail": "First approval came from the EU in September 2026",
+                  "innovator": "NewAmsterdam",
+                  "ticker": "NAMS",
+                  "status": "EU approved"
+                }
+              ],
+              "notes": [
+                {
+                  "label": "Still unnamed:",
+                  "text": "the six Phase 3 programmes, which include two GLP-1 drugs and one new contrast dye."
+                }
+              ],
+              "footer": "Drug sales belong to the drug's owner. As of 25 Dec 2026. For education only, not a recommendation."
+            },
+            {
+              "id": "hikal",
+              "name": "Hikal",
+              "headlinePrefix": "6 molecules behind",
+              "mcap": "₹2,905 Cr market cap.",
+              "subtitle": "Makes ingredients for human drugs, animal health and crops. Five sites and 25 years of FDA inspections.",
+              "phaseCaption": "Pharma and animal health projects",
+              "phases": [
+                { "value": "8–9", "label": "in advanced development", "pct": 74, "tone": "muted" },
+                { "value": "3", "label": "being validated", "pct": 26, "tone": "soft" }
+              ],
+              "molecules": [
+                {
+                  "name": "Milvexian",
+                  "brand": "",
+                  "indication": "New type of blood thinner designed to cause less bleeding",
+                  "role": "Will supply a starting material once it's approved",
+                  "detail": "Missed its goal in stroke on 14 Dec 2026. Heart rhythm trial reads out in Q1 2027",
+                  "innovator": "BMS, J&J",
+                  "ticker": "BMY, JNJ",
+                  "status": "Phase 3"
+                },
+                {
+                  "name": "Gabapentin",
+                  "brand": "Neurontin",
+                  "indication": "Pill for nerve pain and epilepsy",
+                  "role": "Supplies the ingredient to about 70 customers, including the brand owner",
+                  "detail": "Off patent for years",
+                  "innovator": "Viatris",
+                  "ticker": "VTRS",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Apixaban",
+                  "brand": "Eliquis",
+                  "indication": "Blood thinner that prevents clots and strokes",
+                  "role": "Makes the generic ingredient",
+                  "detail": "Commercial orders have started from Latin America",
+                  "innovator": "BMS, Pfizer",
+                  "ticker": "BMY, PFE",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Thiabendazole",
+                  "brand": "",
+                  "indication": "Kills worms in animals and mould on crops",
+                  "role": "One of its oldest products",
+                  "detail": "Already on sale",
+                  "innovator": "Many makers",
+                  "ticker": "Generic",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Butorphanol, tolfenamic acid",
+                  "brand": "",
+                  "indication": "Pain relief for animals",
+                  "role": "Makes both ingredients",
+                  "detail": "Already on sale",
+                  "innovator": "Many makers",
+                  "ticker": "Generic",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Animal health contract",
+                  "brand": "",
+                  "indication": "Portfolio of animal medicines",
+                  "role": "10-year supply contract signed in 2021",
+                  "detail": "All products are validated and in early commercial supply",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                }
+              ],
+              "notes": [
+                {
+                  "label": "Still unnamed:",
+                  "text": "starting materials for Phase 3 drugs with launches due in FY27 and FY28, and crop chemicals."
+                }
+              ],
+              "footer": "Drug sales belong to the drug's owner. As of 25 Dec 2026. For education only, not a recommendation."
+            },
+            {
+              "id": "dishman-carbogen",
+              "name": "Dishman Carbogen",
+              "headlinePrefix": "Drugs behind",
+              "mcap": "₹1,639 Cr market cap.",
+              "subtitle": "Swiss, French and Indian plants serving 250+ customers, mainly in cancer drugs.",
+              "phaseCaption": "Molecules by phase",
+              "phases": [
+                { "value": "13", "label": "late Phase 3", "pct": 31, "tone": "soft" },
+                { "value": "29", "label": "on sale", "pct": 69, "tone": "primary" }
+              ],
+              "molecules": [
+                {
+                  "name": "Niraparib",
+                  "brand": "Zejula",
+                  "indication": "Daily pill that keeps ovarian cancer from returning",
+                  "role": "Has supplied the ingredient to GSK since 2017",
+                  "detail": "One of the first drugs in its class",
+                  "innovator": "GSK",
+                  "ticker": "GSK",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Japanese antibody drug",
+                  "brand": "",
+                  "indication": "Antibody that carries chemotherapy into cancer cells",
+                  "role": "Main supplier of the chemotherapy part and its linker, from Switzerland",
+                  "detail": "The customer is co-funding CHF 25M of new capacity",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                },
+                {
+                  "name": "German antibody drug",
+                  "brand": "",
+                  "indication": "Another antibody carrying chemotherapy",
+                  "role": "Development work for a large German company",
+                  "detail": "Not named",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                },
+                {
+                  "name": "Leukaemia drug",
+                  "brand": "",
+                  "indication": "Treats blood cancer",
+                  "role": "Developed and supplied from Switzerland",
+                  "detail": "Customer can't be named, management said",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                },
+                {
+                  "name": "Two cancer drugs",
+                  "brand": "",
+                  "indication": "Both moved into late Phase 3 in 2026",
+                  "role": "Makes the ingredients",
+                  "detail": "Takes the late Phase 3 list to 13",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                }
+              ],
+              "notes": [],
+              "footer": "Drug sales belong to the drug's owner. As of 25 Dec 2026. For education only, not a recommendation."
+            },
+            {
+              "id": "symbiotec",
+              "name": "Symbiotec",
+              "headlinePrefix": "4 molecules behind",
+              "mcap": "₹11,681 Cr market cap.",
+              "subtitle": "The world's largest maker of steroid ingredients. Contract work is new and still under 1% of sales.",
+              "phaseCaption": "Full pipeline not disclosed. Named drugs only",
+              "phases": [
+                { "value": "1", "label": "Phase 3 or filed", "pct": 20, "tone": "soft" },
+                { "value": "4", "label": "approved or on sale", "pct": 80, "tone": "primary" }
+              ],
+              "molecules": [
+                {
+                  "name": "Hydrocortisone device",
+                  "brand": "",
+                  "indication": "Emergency steroid shot in a ready-to-use device",
+                  "role": "Makes the drug for a US company",
+                  "detail": "In Phase 3 trials",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": "Phase 3"
+                },
+                {
+                  "name": "Hydrocortisone injection",
+                  "brand": "Solu-Cortef",
+                  "indication": "Steroid for shock and severe allergy",
+                  "role": "Supplies 80% of the world's hydrocortisone. Developing a two-chamber vial",
+                  "detail": "The original brand belongs to Pfizer",
+                  "innovator": "Pfizer",
+                  "ticker": "PFE",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Methylprednisolone",
+                  "brand": "Solu-Medrol",
+                  "indication": "Steroid injection for severe inflammation",
+                  "role": "Supplies 76% of the world's ingredient. Developing a two-chamber vial",
+                  "detail": "Symbiotec's first two-chamber vial was filed in the US in September 2026",
+                  "innovator": "Pfizer",
+                  "ticker": "PFE",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Conjugated estrogens",
+                  "brand": "Premarin",
+                  "indication": "Hormone treatment for menopause",
+                  "role": "Makes the ingredient",
+                  "detail": "Brand belongs to Pfizer",
+                  "innovator": "Pfizer",
+                  "ticker": "PFE",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Insulin",
+                  "brand": "",
+                  "indication": "Lowers blood sugar in diabetes",
+                  "role": "Five-year contract where the buyer pays even if it doesn't take supply",
+                  "detail": "New biologics plant is being built",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": "On sale"
+                },
+                {
+                  "name": "GLP-1 ingredients",
+                  "brand": "",
+                  "indication": "Drug class behind Ozempic and Mounjaro",
+                  "role": "Contract work planned at the same plant",
+                  "detail": "Plant not yet running",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                }
+              ],
+              "notes": [
+                {
+                  "label": "Still unnamed:",
+                  "text": "two of its five largest customers, which are steroid innovators."
+                }
+              ],
+              "footer": "Drug sales belong to the drug's owner. As of 25 Dec 2026. For education only, not a recommendation."
+            },
+            {
+              "id": "syngene",
+              "name": "Syngene",
+              "headlinePrefix": "4 molecules behind",
+              "mcap": "₹18,068 Cr market cap.",
+              "subtitle": "A research house moving into manufacturing. It works with 16 of the top 20 pharma companies.",
+              "phaseCaption": "Full pipeline not disclosed. Named drugs only",
+              "phases": [
+                { "value": "2", "label": "earlier stage", "pct": 50, "tone": "muted" },
+                { "value": "1", "label": "Phase 3 or filed", "pct": 25, "tone": "soft" },
+                { "value": "1", "label": "approved or on sale", "pct": 25, "tone": "primary" }
+              ],
+              "molecules": [
+                {
+                  "name": "Bedinvetmab",
+                  "brand": "Librela",
+                  "indication": "Monthly injection for arthritis pain in dogs",
+                  "role": "Makes the antibody under a 10-year contract",
+                  "detail": "No supplies in the September quarter. Batches are lined up for Q4 FY27",
+                  "innovator": "Zoetis",
+                  "ticker": "ZTS",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Ficerafusp alfa",
+                  "brand": "",
+                  "indication": "Antibody for head and neck cancer",
+                  "role": "Trial supply. WuXi has the commercial contract to 2030",
+                  "detail": "Key trial data due in mid-2027",
+                  "innovator": "Bicara",
+                  "ticker": "BCAX",
+                  "status": "Phase 3"
+                },
+                {
+                  "name": "OST-tADC",
+                  "brand": "",
+                  "indication": "Antibody that releases chemotherapy inside tumours",
+                  "role": "Discovery and early development",
+                  "detail": "Not in human trials yet",
+                  "innovator": "OS Therapies",
+                  "ticker": "OSTX",
+                  "status": "Early stage"
+                },
+                {
+                  "name": "Itolizumab",
+                  "brand": "",
+                  "indication": "Antibody that calms overactive immune cells",
+                  "role": "Development and manufacturing work",
+                  "detail": "The US programme ended in September 2025",
+                  "innovator": "Equillium",
+                  "ticker": "EQ",
+                  "status": "Ended"
+                },
+                {
+                  "name": "Large pharma biologic",
+                  "brand": "",
+                  "indication": "First contract for its new US plant",
+                  "role": "Making it at Bayview, Baltimore",
+                  "detail": "Signed in October 2026",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                },
+                {
+                  "name": "BMS research centre",
+                  "brand": "",
+                  "indication": "Hundreds of early drugs, not named",
+                  "role": "700+ scientists, working for BMS since 1998",
+                  "detail": "Contract runs to 2035",
+                  "innovator": "Bristol Myers",
+                  "ticker": "BMY",
+                  "status": ""
+                },
+                {
+                  "name": "Baxter, Amgen centres",
+                  "brand": "",
+                  "indication": "Early drugs and hospital products, not named",
+                  "role": "Dedicated research teams in Bengaluru",
+                  "detail": "The Baxter contract runs to March 2028",
+                  "innovator": "Baxter, Amgen",
+                  "ticker": "BAX, AMGN",
+                  "status": ""
+                }
+              ],
+              "notes": [
+                {
+                  "label": "Still unnamed:",
+                  "text": "drugs from research partners GSK and Merck KGaA, and small-molecule wins at its Mangaluru plant."
+                }
+              ],
+              "footer": "Drug sales belong to the drug's owner. As of 25 Dec 2026. For education only, not a recommendation."
+            },
+            {
+              "id": "shilpa-medicare",
+              "name": "Shilpa Medicare",
+              "headlinePrefix": "8 molecules behind",
+              "mcap": "₹18,683 Cr market cap.",
+              "subtitle": "25+ contract programmes, from cancer pills to antibodies and living bacteria.",
+              "phaseCaption": "Programmes by phase",
+              "phases": [
+                { "value": "25+", "label": "all programmes", "pct": 72, "tone": "muted" },
+                { "value": "2", "label": "of them in Phase 3", "pct": 8, "tone": "soft" },
+                { "value": "4", "label": "filed for approval", "pct": 14, "tone": "soft2" },
+                { "value": "1", "label": "new US drug on sale", "pct": 6, "tone": "primary" }
+              ],
+              "molecules": [
+                {
+                  "name": "Oxylanthanum carbonate",
+                  "brand": "",
+                  "indication": "Pill that keeps phosphate down in dialysis patients",
+                  "role": "Makes the ingredient and tablets under a long-term contract",
+                  "detail": "FDA decision is due by 25 March 2027",
+                  "innovator": "Unicycive",
+                  "ticker": "UNCY",
+                  "status": "Filed"
+                },
+                {
+                  "name": "LP-184",
+                  "brand": "",
+                  "indication": "Damages the DNA of solid tumours that can't repair it",
+                  "role": "Makes the drug for trials",
+                  "detail": "In early human trials",
+                  "innovator": "Lantern",
+                  "ticker": "LTRN",
+                  "status": "In trials"
+                },
+                {
+                  "name": "LP-284",
+                  "brand": "",
+                  "indication": "Related drug, for blood cancers",
+                  "role": "Makes the drug for trials",
+                  "detail": "In early human trials",
+                  "innovator": "Lantern",
+                  "ticker": "LTRN",
+                  "status": "In trials"
+                },
+                {
+                  "name": "Nivolumab copy",
+                  "brand": "Similar to Opdivo",
+                  "indication": "Helps the immune system attack cancer",
+                  "role": "Develops and makes it. Orion will sell it in Europe",
+                  "detail": "In human trials",
+                  "innovator": "Orion",
+                  "ticker": "ORINY",
+                  "status": "In trials"
+                },
+                {
+                  "name": "Human albumin",
+                  "brand": "",
+                  "indication": "Blood protein for shock and liver disease, made without donors",
+                  "role": "Develops and makes it. Orion has European rights",
+                  "detail": "Phase 3 is due to start in H2 FY27",
+                  "innovator": "Orion",
+                  "ticker": "ORINY",
+                  "status": "Phase 3 ready"
+                },
+                {
+                  "name": "mAbTree antibody",
+                  "brand": "",
+                  "indication": "For two rare blood disorders where the body makes too many cells",
+                  "role": "Develops and makes the antibody",
+                  "detail": "Phase 1 is due in H2 FY27. It has US orphan status",
+                  "innovator": "mAbTree",
+                  "ticker": "Private",
+                  "status": "Early stage"
+                },
+                {
+                  "name": "Alveolus bacteria",
+                  "brand": "",
+                  "indication": "Live bacteria for lung disease",
+                  "role": "Makes supplies for trials",
+                  "detail": "Phase 1 is due in H2 FY27",
+                  "innovator": "Alveolus Bio",
+                  "ticker": "Private",
+                  "status": "Early stage"
+                },
+                {
+                  "name": "G2B-002",
+                  "brand": "",
+                  "indication": "Brain cancer drug built to get past the blood-brain barrier",
+                  "role": "Development partner. Owns 30.4% of the company",
+                  "detail": "Human trials are due in FY28",
+                  "innovator": "Gate2Brain",
+                  "ticker": "Private",
+                  "status": "Early stage"
+                },
+                {
+                  "name": "New US drug",
+                  "brand": "",
+                  "indication": "Already on sale in the US",
+                  "role": "Commercial supply to a large pharma partner",
+                  "detail": "A second new US drug is in Phase 3",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                }
+              ],
+              "notes": [
+                {
+                  "label": "Still unnamed:",
+                  "text": "an NXI Therapeutics programme, and a copy of a biologic for Latin America with SteinCares."
+                }
+              ],
+              "footer": "Drug sales belong to the drug's owner. As of 25 Dec 2026. For education only, not a recommendation."
+            },
+            {
+              "id": "gland-pharma",
+              "name": "Gland Pharma",
+              "headlinePrefix": "3 molecules behind",
+              "mcap": "₹55,478 Cr market cap.",
+              "subtitle": "Fills and finishes injectables. Much of its innovator work comes through its French unit, Cenexi.",
+              "phaseCaption": "Full pipeline not disclosed. Named drugs only",
+              "phases": [
+                { "value": "4", "label": "approved or on sale", "pct": 100, "tone": "primary" }
+              ],
+              "molecules": [
+                {
+                  "name": "Mitomycin gel",
+                  "brand": "Zusduri",
+                  "indication": "Gel placed in the bladder to treat recurring bladder cancer without surgery",
+                  "role": "UroGen currently relies on Cenexi to make it",
+                  "detail": "$147M sales in Jan–Sep 2026, its first full year",
+                  "innovator": "UroGen",
+                  "ticker": "URGN",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Mitomycin gel",
+                  "brand": "Jelmyto",
+                  "indication": "Same gel, for cancer in the upper urinary tract",
+                  "role": "UroGen currently relies on Cenexi to make it",
+                  "detail": "UroGen is putting a dedicated sales team back on it",
+                  "innovator": "UroGen",
+                  "ticker": "URGN",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Semaglutide",
+                  "brand": "Ozempic, Wegovy",
+                  "indication": "Weekly injection for diabetes and obesity",
+                  "role": "Signed contracts to fill generic versions for the US and Europe",
+                  "detail": "Generic launches depend on patents in each country",
+                  "innovator": "Novo Nordisk",
+                  "ticker": "NVO",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Tirzepatide",
+                  "brand": "Mounjaro, Zepbound",
+                  "indication": "Weekly injection for diabetes and obesity",
+                  "role": "Signed contracts to fill generic versions for the US and Europe",
+                  "detail": "$43.8B brand sales in Jan–Sep 2026",
+                  "innovator": "Eli Lilly",
+                  "ticker": "LLY",
+                  "status": "On sale"
+                },
+                {
+                  "name": "55 injectables",
+                  "brand": "",
+                  "indication": "Cancer and other hospital medicines",
+                  "role": "Transfer to Gland's plants began in September 2026",
+                  "detail": "Expected to bring $90–100M a year at peak",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                },
+                {
+                  "name": "Orphan drug syringe",
+                  "brand": "",
+                  "indication": "Pre-filled syringe for a rare disease",
+                  "role": "Making it for the European market",
+                  "detail": "Customer and drug not named",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                },
+                {
+                  "name": "Vaccine",
+                  "brand": "",
+                  "indication": "Inactivated vaccine",
+                  "role": "New contract at Cenexi",
+                  "detail": "Customer and drug not named",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                }
+              ],
+              "notes": [
+                {
+                  "label": "Still unnamed:",
+                  "text": "a sterile eye gel, biologics for Dr. Reddy's, and slow-release injections with Neuland."
+                }
+              ],
+              "footer": "Drug sales belong to the drug's owner. As of 25 Dec 2026. For education only, not a recommendation."
+            },
+            {
+              "id": "anthem-biosciences",
+              "name": "Anthem Biosciences",
+              "headlinePrefix": "8 molecules behind",
+              "mcap": "₹60,196 Cr market cap.",
+              "subtitle": "Five of its top six drugs sit with large pharma. Pfizer, AbbVie and Novartis are customers.",
+              "phaseCaption": "Molecules by phase",
+              "phases": [
+                { "value": "120+", "label": "earlier stage", "pct": 83, "tone": "muted" },
+                { "value": "9", "label": "Phase 3", "pct": 6, "tone": "soft" },
+                { "value": "15", "label": "on sale", "pct": 11, "tone": "primary" }
+              ],
+              "molecules": [
+                {
+                  "name": "Rimegepant",
+                  "brand": "Nurtec",
+                  "indication": "Tablet that treats and prevents migraine",
+                  "role": "Makes the ingredient. About $37M of shipments in FY25, from $10M",
+                  "detail": "$1.32B sales in Jan–Sep 2026, up 30%",
+                  "innovator": "Pfizer",
+                  "ticker": "PFE",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Zavegepant",
+                  "brand": "Zavzpret",
+                  "indication": "Nasal spray for migraine attacks",
+                  "role": "Makes the ingredient. About $2M of shipments in FY25",
+                  "detail": "Same drug family as Nurtec, for people who want faster relief or can't swallow pills",
+                  "innovator": "Pfizer",
+                  "ticker": "PFE",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Paltusotine",
+                  "brand": "Palsonify",
+                  "indication": "Daily pill for acromegaly, caused by excess growth hormone",
+                  "role": "Makes the ingredient. About $2M of shipments in FY25",
+                  "detail": "About $24M sales in the September quarter. Vertex bought its owner on 1 Sep 2026",
+                  "innovator": "Vertex",
+                  "ticker": "VRTX",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Semaglutide",
+                  "brand": "Ozempic, Wegovy",
+                  "indication": "Weekly injection for diabetes and obesity",
+                  "role": "Makes the generic ingredient. Samples are with Indian drug makers",
+                  "detail": "Awaiting approval in India",
+                  "innovator": "Novo Nordisk",
+                  "ticker": "NVO",
+                  "status": "On sale"
+                },
+                {
+                  "name": "SCN-106",
+                  "brand": "Similar to Activase",
+                  "indication": "Dissolves clots after a heart attack or stroke",
+                  "role": "Development partner for this lower-cost copy",
+                  "detail": "Still in development",
+                  "innovator": "Scienture",
+                  "ticker": "SCNX",
+                  "status": "Early stage"
+                },
+                {
+                  "name": "Plecanatide",
+                  "brand": "Trulance",
+                  "indication": "Pill for chronic constipation",
+                  "role": "Makes the peptide ingredient",
+                  "detail": "On Anthem's product list",
+                  "innovator": "Bausch Health",
+                  "ticker": "BHC",
+                  "status": "On sale"
+                }
+              ],
+              "notes": [
+                {
+                  "label": "Also linked:",
+                  "text": "Linaclotide (Linzess, AbbVie, on sale); Liraglutide (Victoza, Novo Nordisk, on sale)."
+                },
+                {
+                  "label": "Still unnamed:",
+                  "text": "most of the 15 on sale and nine in Phase 3. The top three customers are 57% of FY26 revenue."
+                }
+              ],
+              "footer": "Drug sales belong to the drug's owner. As of 25 Dec 2026. For education only, not a recommendation."
+            },
+            {
+              "id": "cohance",
+              "name": "Cohance",
+              "headlinePrefix": "2 molecules behind",
+              "mcap": "₹23,000 Cr market cap.",
+              "subtitle": "Works with all of the top 20 innovators. NJ Bio, its US unit, added 17 biotech customers.",
+              "phaseCaption": "Molecules by phase",
+              "phases": [
+                { "value": "100+", "label": "active projects, Phase 1 to 3", "pct": 77, "tone": "muted" },
+                { "value": "10", "label": "of them in Phase 3", "pct": 8, "tone": "soft" },
+                { "value": "19", "label": "on sale", "pct": 15, "tone": "primary" }
+              ],
+              "molecules": [
+                {
+                  "name": "Trastuzumab deruxtecan",
+                  "brand": "Enhertu",
+                  "indication": "Antibody that carries chemotherapy straight into breast cancer cells",
+                  "role": "Exclusive supplier of a key building block for its chemotherapy part",
+                  "detail": "$4.68B sales in Jan–Sep 2026, up 31%",
+                  "innovator": "AstraZeneca, Daiichi",
+                  "ticker": "AZN",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Sacituzumab govitecan",
+                  "brand": "Trodelvy",
+                  "indication": "Same approach, for triple-negative breast cancer",
+                  "role": "Supplies its chemotherapy part",
+                  "detail": "$1.4B sales in Jan–Sep 2026, up 35%",
+                  "innovator": "Gilead",
+                  "ticker": "GILD",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Respiratory drug",
+                  "brand": "",
+                  "indication": "Calms inflammation in the lungs",
+                  "role": "Four building blocks ordered",
+                  "detail": "Recently approved by the US FDA",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                },
+                {
+                  "name": "New contract win",
+                  "brand": "",
+                  "indication": "Drug already on the market",
+                  "role": "Commercial supply for a large US customer",
+                  "detail": "One of two commercial wins this year",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                },
+                {
+                  "name": "Phase 3 programme",
+                  "brand": "",
+                  "indication": "Added from a large innovator in 2026",
+                  "role": "Building blocks",
+                  "detail": "Takes the Phase 3 list to 10 drugs, from two in FY23",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                },
+                {
+                  "name": "Cancer drug payloads",
+                  "brand": "",
+                  "indication": "Chemotherapy parts for more antibody drugs",
+                  "role": "Developing exatecan, MMAE and MMAF versions",
+                  "detail": "A dedicated block is planned for a large EU company",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                }
+              ],
+              "notes": [
+                {
+                  "label": "Still unnamed:",
+                  "text": "building blocks for RNA drugs, crop chemicals for US and EU companies, and most of the 19 on sale."
+                }
+              ],
+              "footer": "Drug sales belong to the drug's owner. As of 25 Dec 2026. For education only, not a recommendation."
+            },
+            {
+              "id": "neuland-labs",
+              "name": "Neuland Labs",
+              "headlinePrefix": "6 molecules behind",
+              "mcap": "₹30,375 Cr market cap.",
+              "subtitle": "99 active projects. Contract work was 61% of H1 FY27 income and grew 53%.",
+              "phaseCaption": "Projects by phase",
+              "phases": [
+                { "value": "17", "label": "preclinical", "pct": 17, "tone": "muted" },
+                { "value": "23", "label": "Phase 1", "pct": 23, "tone": "muted2" },
+                { "value": "20", "label": "Phase 2", "pct": 20, "tone": "muted3" },
+                { "value": "13", "label": "Phase 3", "pct": 13, "tone": "soft" },
+                { "value": "7", "label": "filed", "pct": 8, "tone": "soft2" },
+                { "value": "19", "label": "on sale", "pct": 19, "tone": "primary" }
+              ],
+              "molecules": [
+                {
+                  "name": "Xanomeline",
+                  "brand": "Cobenfy",
+                  "indication": "First new type of schizophrenia drug in decades",
+                  "role": "Exclusive supplier of this ingredient",
+                  "detail": "$176M sales in Jan–Sep 2026, up 68%. Being tested in Alzheimer's psychosis",
+                  "innovator": "Bristol Myers",
+                  "ticker": "BMY",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Bempedoic acid",
+                  "brand": "Nexletol",
+                  "indication": "Daily pill that lowers cholesterol, for people who can't take statins",
+                  "role": "Makes the ingredient. Capacity is going from 50 to 150 tonnes",
+                  "detail": "ARCHIMED agreed in May 2026 to buy Esperion",
+                  "innovator": "Esperion",
+                  "ticker": "Private",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Setmelanotide",
+                  "brand": "Imcivree",
+                  "indication": "Injection for rare forms of genetic obesity",
+                  "role": "Supplies starting and raw materials",
+                  "detail": "$92.1M sales in the September quarter. AstraZeneca agreed on 14 Dec to buy Rhythm",
+                  "innovator": "Rhythm",
+                  "ticker": "RYTM",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Deutetrabenazine",
+                  "brand": "Austedo",
+                  "indication": "Pill for uncontrolled movements in tardive dyskinesia and Huntington's",
+                  "role": "Makes the ingredient",
+                  "detail": "$727M US sales in the September quarter, up 21%",
+                  "innovator": "Teva",
+                  "ticker": "TEVA",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Viloxazine",
+                  "brand": "Qelbree",
+                  "indication": "ADHD capsule that isn't a stimulant",
+                  "role": "Linked as a supplier of the ingredient",
+                  "detail": "$257.9M sales in Jan–Sep 2026, up 15%",
+                  "innovator": "Supernus",
+                  "ticker": "SUPN",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Obicetrapib",
+                  "brand": "Ubeslo, Evlarco",
+                  "indication": "Daily pill that lowers LDL cholesterol",
+                  "role": "Linked as a supplier, along with three Indian peers",
+                  "detail": "First approval came from the EU in September 2026",
+                  "innovator": "NewAmsterdam",
+                  "ticker": "NAMS",
+                  "status": "EU approved"
+                }
+              ],
+              "notes": [
+                {
+                  "label": "Still unnamed:",
+                  "text": "programmes in COPD, brain disorders and eye disease, plus two peptide projects."
+                }
+              ],
+              "footer": "Drug sales belong to the drug's owner. As of 25 Dec 2026. For education only, not a recommendation."
+            },
+            {
+              "id": "alivus-life-sciences",
+              "name": "Alivus Life Sciences",
+              "headlinePrefix": "Drugs behind",
+              "mcap": "₹18,414 Cr market cap.",
+              "subtitle": "Mostly a generics maker. Contract revenue grew 80% to ₹50 Cr in one recent quarter.",
+              "phaseCaption": "Contract projects",
+              "phases": [
+                { "value": "5", "label": "running projects", "pct": 42, "tone": "primary" },
+                { "value": "7", "label": "under discussion", "pct": 58, "tone": "muted" }
+              ],
+              "molecules": [
+                {
+                  "name": "Crofelemer tablets",
+                  "brand": "Mytesi",
+                  "indication": "Plant-based drug that stops diarrhoea in people on HIV treatment",
+                  "role": "Jaguar's manufacturer. A July 2026 deal sets a minimum of 500 kg a year",
+                  "detail": "$2.6M sales in Jan–Sep 2026, from $8.0M a year earlier",
+                  "innovator": "Jaguar Health",
+                  "ticker": "JAGX",
+                  "status": "On sale"
+                },
+                {
+                  "name": "Crofelemer powder",
+                  "brand": "",
+                  "indication": "Same drug for rare gut failure in babies, children and adults",
+                  "role": "Supplies the same plant-based ingredient",
+                  "detail": "Jaguar plans to file for US approval in a rare infant bowel disease",
+                  "innovator": "Jaguar Health",
+                  "ticker": "JAGX",
+                  "status": "In trials"
+                },
+                {
+                  "name": "Five running projects",
+                  "brand": "",
+                  "indication": "For innovators and specialty drug companies",
+                  "role": "Two started recently, and older ones are recovering",
+                  "detail": "Management expects this to grow faster than the rest of the business",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                },
+                {
+                  "name": "Seven in talks",
+                  "brand": "",
+                  "indication": "New contract projects",
+                  "role": "Not signed yet",
+                  "detail": "Uses its existing library of 176 ingredients",
+                  "innovator": "Undisclosed",
+                  "ticker": "",
+                  "status": ""
+                }
+              ],
+              "notes": [],
+              "footer": "Drug sales belong to the drug's owner. As of 25 Dec 2026. For education only, not a recommendation."
+            }
+          ]
+        },
+        {
+          "id": "thewrap-primer-library",
+          "type": "primer_directory",
+          "title": "TheWrap Industry Primers Directory",
+          "tabLabel": "More Industry Primers (10)",
+          "badge": "TheWrap Library",
+          "date": "27 Dec 2026",
+          "author": "TheWrap MCP",
+          "sourceUrl": "https://thewrap.in/primers",
+          "summary": "Additional live Indian & global industry primers indexed from TheWrap MCP covering Pharma, Defence, Capital Goods, Data Centers, Semiconductors, and Consumer sectors.",
+          "items": [
+            {
+              "title": "The Indian Hospital Industry",
+              "sector": "Pharma",
+              "summary": "How care is delivered, paid for, owned and expanded across India.",
+              "url": "https://thewrap.in/primers/indian-hospital-industry"
+            },
+            {
+              "title": "India's Defence Industry",
+              "sector": "Defence",
+              "summary": "From military need to industrial capability: the platforms, supply chains, procurement systems and business economics behind India's defence ambitions.",
+              "url": "https://thewrap.in/primers/india-defence-industry"
+            },
+            {
+              "title": "Artillery Shells",
+              "sector": "Defence",
+              "summary": "The industry behind empty shell bodies and India's place in global ammunition supply.",
+              "url": "https://thewrap.in/primers/artillery-shells-india"
+            },
+            {
+              "title": "CNC Machines",
+              "sector": "Capital Goods",
+              "summary": "From a drawing to a precision part: how computer-controlled machine tools work, earn their keep, and compete across India and the world.",
+              "url": "https://thewrap.in/primers/cnc-machines"
+            },
+            {
+              "title": "Glass-Lined Equipment",
+              "sector": "Capital Goods",
+              "summary": "A millimetre of glass, fused onto steel at about 870 degrees, is what lets the world make its medicines, its pesticides and its dyes.",
+              "url": "https://thewrap.in/primers/glass-lined-equipment"
+            },
+            {
+              "title": "The Networking Equipment Industry",
+              "sector": "Data Center",
+              "summary": "How bits travel, how AI changes the network, and what global and Indian companies actually make.",
+              "url": "https://thewrap.in/primers/networking-equipment-india-global"
+            },
+            {
+              "title": "Quantum Computing",
+              "sector": "Semiconductor",
+              "summary": "A beginner's guide to the technology, customers, companies and economics of quantum computing.",
+              "url": "https://thewrap.in/primers/quantum-computing"
+            },
+            {
+              "title": "The Nanometre Factory",
+              "sector": "Semiconductor",
+              "summary": "Follows the machines, materials, process kits and invisible utilities that turn a polished wafer into a tested package.",
+              "url": "https://thewrap.in/primers/semiconductor-equipment-materials"
+            },
+            {
+              "title": "Fermentation-Based APIs",
+              "sector": "Pharma",
+              "summary": "How microbes become regulated drug substances — from strain banks and industrial bioreactors to purification, dossiers, and global supply chains.",
+              "url": "https://thewrap.in/primers/fermentation-based-api"
+            },
+            {
+              "title": "Global Wine Industry",
+              "sector": "Consumer",
+              "summary": "From vineyard biology and bottle economics to India's emerging premium-wine market.",
+              "url": "https://thewrap.in/primers/global-wine-industry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weekly-filings",
+      "label": "Weekly Filings",
+      "shortLabel": "Weekly Filings",
+      "description": "Weekly digest of high-signal corporate exchange filings across India — orders, M&A, cyber incidents, capex, and leadership changes.",
+      "articles": [
+        {
+          "id": "week-2026-12-27",
+          "type": "weekly_filings_deck",
+          "title": "Week of 21–27 Dec 2026 · Corporate Filings Digest",
+          "tabLabel": "21–27 Dec 2026 (16 Stories)",
+          "badge": "Weekly Digest",
+          "date": "27 Dec 2026",
+          "author": "@itsTarH",
+          "sourceUrl": "https://x.com/itsTarH/status/2137131795682643998",
+          "summary": "20 Corporate Filings you should know about — Week of 27th Dec 2026: More Cyber Incidents, Big Progress on AMCA (India's fighter jet program), Large CDMO order, Lots of defense orders, and a supplier fire hurting Maruti.",
+          "cover": {
+            "brand": "TheWrap",
+            "author": "@itsTarH",
+            "dateBadge": "21–27 December 2026",
+            "lines": [
+              { "text": "A fighter\njet.", "accent": false },
+              { "text": "A $1 deal.", "accent": true },
+              { "text": "8 cyber\nincidents.", "accent": false }
+            ],
+            "footerTitle": "One week in corporate India",
+            "footerSubtitle": "19 stories from this week's company filings",
+            "footerRight": "Built with TheWrap MCP\nthewrap.in"
+          },
+          "stories": [
+            {
+              "id": "cyber-incidents-8-companies",
+              "cardNumber": "2/20",
+              "category": "Cyber security",
+              "tag": "Cyber security, filed 21–26 December",
+              "titleBlue": "Cyber incidents",
+              "titleDark": "at 8 companies",
+              "mcap": "",
+              "subtitle": "Four banks, a life insurer, a sugar maker, a steam supplier and the Welspun group all reported one in the same week.",
+              "kpis": [
+                { "value": "8", "label": "companies and groups that reported" },
+                { "value": "4", "label": "of them are banks" },
+                { "value": "1", "label": "ransomware attack, at Shree Renuka Sugars" },
+                { "value": "6 days", "label": "from the first filing to the last" }
+              ],
+              "barsTitle": "",
+              "bars": [],
+              "rows": [
+                { "label": "CSB Bank", "text": "Found unauthorised transactions in some customer accounts. Some digital services were paused and are now back.", "highlight": true },
+                { "label": "Bank of India", "text": "Some customers' login details may be compromised. It paused online fund transfers. Its Uganda app was also targeted.", "highlight": true },
+                { "label": "Shree Renuka Sugars", "text": "Hit by ransomware on 21 December. It is still assessing the damage.", "highlight": true },
+                { "label": "Welspun group", "text": "A file server at a group service company was affected. The data is mainly about employees." },
+                { "label": "Karur Vysya Bank", "text": "Blocked suspicious activity on its mobile app and paused the service for a while." },
+                { "label": "SBI Life", "text": "Blocked a flood of requests to one of its online applications. The investigation is still on." },
+                { "label": "Punjab & Sind Bank", "text": "Detected an attempted attack. No money lost by the bank or its customers so far." },
+                { "label": "Steamhouse India", "text": "Stopped an attempted breach of its systems." },
+                { "label": "The bigger picture", "text": "Apart from Shree Renuka, they report no major impact so far. No filing says the incidents are linked." }
+              ],
+              "footer": "Filings of 21–27 Dec 2026. Share price and market cap on 24 Dec. For education only, not a recommendation."
+            },
+            {
+              "id": "amca-bid-three-firms",
+              "cardNumber": "3/20",
+              "category": "Defence",
+              "tag": "Defence, filed 25 December",
+              "titleBlue": "Three firms",
+              "titleDark": "win the AMCA bid",
+              "mcap": "",
+              "subtitle": "Bharat Forge, BEML and Data Patterns are the lowest bidders to build India's first home-grown fifth-generation fighter jet.",
+              "kpis": [
+                { "value": "₹15,000 Cr", "label": "size of the prototype programme, per BEML in June" },
+                { "value": "5", "label": "prototypes to build" },
+                { "value": "3", "label": "companies in the group" },
+                { "value": "1st", "label": "time a private-led group is at the core of a fighter programme" }
+              ],
+              "barsTitle": "The three partners by FY26 sales",
+              "bars": [
+                { "label": "Bharat Forge", "valueText": "₹16,812 Cr", "pct": 100, "highlight": true },
+                { "label": "BEML", "valueText": "₹4,351 Cr", "pct": 26, "highlight": false },
+                { "label": "Data Patterns", "valueText": "₹925 Cr", "pct": 6, "highlight": false }
+              ],
+              "rows": [
+                { "label": "Bharat Forge", "text": "Leads the group. It makes forged parts for vehicles, aircraft and defence. Market cap ₹89,959 Cr." },
+                { "label": "BEML", "text": "The government-owned partner. It makes defence vehicles, rail coaches and mining machines. Market cap ₹19,852 Cr." },
+                { "label": "Data Patterns", "text": "Makes defence electronics such as radars. Market cap ₹29,255 Cr." },
+                { "label": "What happens next", "text": "The purchase order is approved. It will go to a new company the three will set up." },
+                { "label": "What's missing", "text": "The filings give no order value, no split between the three and no delivery dates. Large-scale production would need a separate order.", "highlight": true }
+              ],
+              "footer": "Filings of 21–27 Dec 2026. Share price and market cap on 24 Dec. For education only, not a recommendation."
+            },
+            {
+              "id": "foreign-partners-exit-4-ventures",
+              "cardNumber": "4/20",
+              "category": "Acquisitions",
+              "tag": "Acquisitions, filed 21–22 December",
+              "titleBlue": "Foreign partners",
+              "titleDark": "exit 4 ventures",
+              "mcap": "",
+              "subtitle": "L&T, Zydus and Talbros are buying out their overseas partners. One of them is selling its half for just $1.",
+              "kpis": [
+                { "value": "₹661.5 Cr", "label": "L&T will pay Mitsubishi's two companies" },
+                { "value": "₹150 Cr", "label": "Talbros plans to pay Italy's Marelli" },
+                { "value": "$1", "label": "Zydus paid Hospira" },
+                { "value": "4", "label": "ventures becoming fully Indian-owned" }
+              ],
+              "barsTitle": "Sales of the ventures, FY26",
+              "bars": [
+                { "label": "L&T's boiler venture", "valueText": "₹1,358 Cr", "pct": 100, "highlight": false },
+                { "label": "L&T's turbine venture", "valueText": "₹602 Cr", "pct": 44, "highlight": false },
+                { "label": "Zydus Hospira", "valueText": "₹330 Cr", "pct": 24, "highlight": true }
+              ],
+              "rows": [
+                { "label": "L&T and Mitsubishi", "text": "L&T is buying the 49% it doesn't own in both power equipment ventures. It expects to finish by March 2027." },
+                { "label": "What L&T is paying", "text": "The price values both ventures at about ₹1,350 Cr, below their combined FY26 sales of ₹1,960 Cr." },
+                { "label": "Why only $1", "text": "A flood stopped work at the Zydus Hospira cancer drug plant in Ahmedabad. Hospira sold its half, and Zydus now owns the plant and the repair work.", "highlight": true },
+                { "label": "Talbros and Marelli", "text": "Talbros plans to buy the other half of its chassis parts venture. Only an initial agreement is signed so far." }
+              ],
+              "footer": "Filings of 21–27 Dec 2026. Share price and market cap on 24 Dec. For education only, not a recommendation."
+            },
+            {
+              "id": "lloyds-metals-panguna",
+              "cardNumber": "5/20",
+              "category": "Mining",
+              "tag": "Mining, filed 22 December",
+              "titleBlue": "Lloyds Metals",
+              "titleDark": "eyes a giant mine",
+              "mcap": "₹87,971 Cr market cap.",
+              "subtitle": "It signed initial terms to reopen Panguna, a copper and gold mine shut since 1989.",
+              "kpis": [
+                { "value": "53 lakh", "label": "tonnes of copper estimated in the ground" },
+                { "value": "600", "label": "tonnes of gold estimated in the ground" },
+                { "value": "1989", "label": "the year the mine closed" },
+                { "value": "2 months", "label": "target to sign the final agreements" }
+              ],
+              "barsTitle": "Copper output, tonnes a year",
+              "bars": [
+                { "label": "Panguna, before closing", "valueText": "1,66,000", "pct": 100, "highlight": true },
+                { "label": "Congo plants, planned", "valueText": "70,000", "pct": 42, "highlight": false }
+              ],
+              "rows": [
+                { "label": "Where it is", "text": "Bougainville, a self-governing region of Papua New Guinea." },
+                { "label": "What it signed", "text": "It would be the only partner to develop and run the mine and sell its output, for the life of the mine." },
+                { "label": "What has to happen", "text": "Final agreements, landowner consent, technical studies, funding, government approvals and a yes from its own board.", "highlight": true },
+                { "label": "What's missing", "text": "The cost, a start date and how the money will be shared." },
+                { "label": "Its debt today", "text": "Net debt was ₹19,917 Cr in September, after its first copper deals in Congo, where it owns 49% of the plants." }
+              ],
+              "footer": "Filings of 21–27 Dec 2026. Share price and market cap on 24 Dec. For education only, not a recommendation."
+            },
+            {
+              "id": "dr-reddys-ceo-leaving",
+              "cardNumber": "6/20",
+              "category": "Leadership",
+              "tag": "Leadership, filed 24 December",
+              "titleBlue": "Dr. Reddy's",
+              "titleDark": "CEO is leaving",
+              "mcap": "₹1,10,971 Cr market cap.",
+              "subtitle": "Erez Israeli will step down on 31 March 2027 to pursue opportunities elsewhere.",
+              "kpis": [
+                { "value": "2018", "label": "the year he joined the company" },
+                { "value": "₹33,700 Cr", "label": "FY26 sales, from ₹15,448 Cr in FY19" },
+                { "value": "−27%", "label": "fall in net profit in FY26" },
+                { "value": "−4.1%", "label": "share price from 18 to 24 December" }
+              ],
+              "barsTitle": "Net profit by year",
+              "bars": [
+                { "label": "FY22", "valueText": "₹2,183 Cr", "pct": 38, "highlight": false },
+                { "label": "FY23", "valueText": "₹4,507 Cr", "pct": 79, "highlight": false },
+                { "label": "FY24", "valueText": "₹5,578 Cr", "pct": 97, "highlight": false },
+                { "label": "FY25", "valueText": "₹5,725 Cr", "pct": 100, "highlight": false },
+                { "label": "FY26", "valueText": "₹4,158 Cr", "pct": 73, "highlight": true }
+              ],
+              "rows": [
+                { "label": "Who takes over", "text": "No one has been named. The board has started a search, and co-chairman G.V. Prasad will oversee the company until then." },
+                { "label": "Until March", "text": "He stays in the job and will help with the handover." },
+                { "label": "Same week, FDA trouble", "text": "The US FDA declined to approve its copy of the arthritis drug abatacept for now. On 22 December it sent a second letter about the Bachupally plant.", "highlight": true },
+                { "label": "Company's view", "text": "It says neither letter affects products already approved or in development." }
+              ],
+              "footer": "Filings of 21–27 Dec 2026. Share price and market cap on 24 Dec. For education only, not a recommendation."
+            },
+            {
+              "id": "maruti-supplier-fire",
+              "cardNumber": "7/20",
+              "category": "Production",
+              "tag": "Production, filed 22 December",
+              "titleBlue": "Maruti",
+              "titleDark": "may lose 35,000 cars",
+              "mcap": "₹4,15,986 Cr market cap.",
+              "subtitle": "A fire at a supplier on 12 December has cut the flow of parts to its factories.",
+              "kpis": [
+                { "value": "35,000", "label": "cars, the most it expects to lose in FY27" },
+                { "value": "1.4%", "label": "of the cars it sold in FY26" },
+                { "value": "4 days", "label": "of sales at October's record pace" },
+                { "value": "−2.5%", "label": "share price from 18 to 24 December" }
+              ],
+              "barsTitle": "The loss next to what it sells",
+              "bars": [
+                { "label": "FY26 sales", "valueText": "24.2 lakh cars", "pct": 100, "highlight": false },
+                { "label": "April–September 2026", "valueText": "13.8 lakh cars", "pct": 57, "highlight": false },
+                { "label": "October 2026", "valueText": "2.8 lakh cars", "pct": 12, "highlight": false },
+                { "label": "Possible loss", "valueText": "35,000 cars", "pct": 2, "highlight": true }
+              ],
+              "rows": [
+                { "label": "What happened", "text": "The fire broke out at a supplier's site. No one was hurt." },
+                { "label": "What Maruti is doing", "text": "It is working with the supplier to arrange parts and get production back to normal." },
+                { "label": "What's missing", "text": "The supplier, the part and the models affected aren't named. There is no date for a full recovery.", "highlight": true },
+                { "label": "Why timing matters", "text": "Demand has been strong. Sales in April–September rose 28% from a year earlier, and October was its best month ever." }
+              ],
+              "footer": "Filings of 21–27 Dec 2026. Share price and market cap on 24 Dec. For education only, not a recommendation."
+            },
+            {
+              "id": "nbcc-great-nicobar",
+              "cardNumber": "8/20",
+              "category": "Contract win",
+              "tag": "Contract win, filed 22 December",
+              "titleBlue": "NBCC",
+              "titleDark": "gets Great Nicobar work",
+              "mcap": "₹19,510 Cr market cap.",
+              "subtitle": "It will manage five projects for a new township on the island.",
+              "kpis": [
+                { "value": "₹1,868 Cr", "label": "estimated cost of the five projects" },
+                { "value": "5%", "label": "fee NBCC earns on that cost" },
+                { "value": "₹93 Cr", "label": "what the fee works out to" },
+                { "value": "1.5%", "label": "of the orders it had in September" }
+              ],
+              "barsTitle": "What will be built",
+              "bars": [
+                { "label": "Water supply", "valueText": "₹600 Cr", "pct": 100, "highlight": false },
+                { "label": "Sewers", "valueText": "₹451 Cr", "pct": 75, "highlight": false },
+                { "label": "Storm water drains", "valueText": "₹395 Cr", "pct": 66, "highlight": false },
+                { "label": "Water reservoir", "valueText": "₹310 Cr", "pct": 52, "highlight": false },
+                { "label": "Solid waste", "valueText": "₹112 Cr", "pct": 19, "highlight": false }
+              ],
+              "rows": [
+                { "label": "NBCC's role", "text": "It manages the projects and doesn't pay for them. The order is from the islands' development corporation." },
+                { "label": "The number to watch", "text": "NBCC earns a 5% fee, so this is worth about ₹93 Cr to it, not ₹1,868 Cr.", "highlight": true },
+                { "label": "Why now", "text": "The home ministry approved the spending on 15 December, under its plan to develop Great Nicobar." },
+                { "label": "What's missing", "text": "The filing leaves the completion time blank." }
+              ],
+              "footer": "Filings of 21–27 Dec 2026. Share price and market cap on 24 Dec. For education only, not a recommendation."
+            },
+            {
+              "id": "share-sales-8500-cr",
+              "cardNumber": "9/20",
+              "category": "Fundraising",
+              "tag": "Fundraising, filed 21–26 December",
+              "titleBlue": "Share sales",
+              "titleDark": "raise ₹8,500 Cr",
+              "mcap": "",
+              "subtitle": "Two lenders finished raising money from large investors, and three more companies got in line.",
+              "kpis": [
+                { "value": "₹8,500 Cr", "label": "raised by two lenders" },
+                { "value": "₹2,975 Cr", "label": "planned by three others" },
+                { "value": "₹1,730", "label": "Cholamandalam's share sale price" },
+                { "value": "₹220", "label": "Capri Global's share sale price" }
+              ],
+              "barsTitle": "Who is raising what",
+              "bars": [
+                { "label": "Cholamandalam, done", "valueText": "₹5,000 Cr", "pct": 100, "highlight": true },
+                { "label": "Capri Global, done", "valueText": "₹3,500 Cr", "pct": 70, "highlight": true },
+                { "label": "Park Medi World, plan", "valueText": "₹1,500 Cr", "pct": 30, "highlight": false },
+                { "label": "BLS International, plan", "valueText": "₹975 Cr", "pct": 20, "highlight": false },
+                { "label": "Sambhv Steel, plan", "valueText": "₹500 Cr", "pct": 10, "highlight": false }
+              ],
+              "rows": [
+                { "label": "Cholamandalam", "text": "₹3,000 Cr from shares and ₹2,000 Cr from bonds that must turn into shares. ICICI Prudential funds took a third of the shares." },
+                { "label": "Capri Global", "text": "The stock fell 16% from 18 to 24 December and closed at ₹216.10, below the ₹220 investors paid.", "highlight": true },
+                { "label": "Park Medi World", "text": "The hospital chain wants up to ₹1,500 Cr. Shareholders still have to approve." },
+                { "label": "BLS International", "text": "Up to ₹975 Cr at ₹242 a share, with ₹160 Cr from a promoter. Shareholders vote on 15 January." },
+                { "label": "Sambhv Steel Tubes", "text": "Up to ₹500 Cr, approved along with a plan to add steelmaking capacity." }
+              ],
+              "footer": "Filings of 21–27 Dec 2026. Share price and market cap on 24 Dec. For education only, not a recommendation."
+            },
+            {
+              "id": "bondada-biggest-order",
+              "cardNumber": "11/20",
+              "category": "Contract win",
+              "tag": "Contract win, filed 24 December",
+              "titleBlue": "Bondada's",
+              "titleDark": "biggest order yet",
+              "mcap": "₹2,835 Cr market cap.",
+              "subtitle": "With a partner, it won a ₹5,601 Cr contract to build village broadband in Gujarat.",
+              "kpis": [
+                { "value": "₹5,601 Cr", "label": "total contract value, including taxes" },
+                { "value": "2 times", "label": "its own market cap" },
+                { "value": "2 times", "label": "its FY26 sales" },
+                { "value": "+6.9%", "label": "share price on 24 December" }
+              ],
+              "barsTitle": "The contract next to the company",
+              "bars": [
+                { "label": "FY26 sales", "valueText": "₹2,843 Cr", "pct": 27, "highlight": false },
+                { "label": "Market cap", "valueText": "₹2,835 Cr", "pct": 27, "highlight": false },
+                { "label": "New contract, shared", "valueText": "₹5,601 Cr", "pct": 54, "highlight": true },
+                { "label": "All orders, October", "valueText": "₹10,446 Cr", "pct": 100, "highlight": false }
+              ],
+              "rows": [
+                { "label": "What it will do", "text": "Survey, design, supply, install, test, run and maintain BharatNet, the government's rural internet network." },
+                { "label": "The big unknown", "text": "The value is for the whole group. The filing doesn't say how much is Bondada's share or name the partner.", "highlight": true },
+                { "label": "How firm is it", "text": "This is an advance work order from a Gujarat government company." },
+                { "label": "What's missing", "text": "The time allowed isn't given. The filing only points to the work order." }
+              ],
+              "footer": "Filings of 21–27 Dec 2026. Share price and market cap on 24 Dec. For education only, not a recommendation."
+            },
+            {
+              "id": "solar-grid-orders",
+              "cardNumber": "13/20",
+              "category": "Power",
+              "tag": "Power, filed 21–24 December",
+              "titleBlue": "Solar and grid",
+              "titleDark": "orders pile up",
+              "mcap": "",
+              "subtitle": "Sterling and Wilson and Skipper won ₹4,040 Cr of work between them, as India adds solar, batteries and power lines.",
+              "kpis": [
+                { "value": "₹2,520 Cr", "label": "orders at Sterling and Wilson, with taxes" },
+                { "value": "₹1,520 Cr", "label": "orders at Skipper" },
+                { "value": "550 MWh", "label": "of battery storage in the main solar order" },
+                { "value": "₹12,000 Cr+", "label": "Skipper's orders in hand" }
+              ],
+              "barsTitle": "New orders as a share of market cap",
+              "bars": [
+                { "label": "Sterling and Wilson", "valueText": "72%", "pct": 100, "highlight": true },
+                { "label": "Skipper", "valueText": "26%", "pct": 36, "highlight": false }
+              ],
+              "rows": [
+                { "label": "Sterling and Wilson", "text": "A 600 MW solar plant with batteries in Uttar Pradesh for a government company, plus a battery job for a private one." },
+                { "label": "One order lost", "text": "It also said a ₹467 Cr solar project in Uttar Pradesh was cancelled because of problems getting land.", "highlight": true },
+                { "label": "Skipper", "text": "Towers and poles for North America and South Asia, and three high-voltage lines in India. Its order book is at a record." },
+                { "label": "NLC India", "text": "Signed to sell Gujarat 900 MW of solar and 300 MW of wind power for 25 years." },
+                { "label": "Pace Digitek", "text": "Started 1.37 GWh of batteries in Maharashtra and won a ₹367 Cr battery order." }
+              ],
+              "footer": "Filings of 21–27 Dec 2026. Share price and market cap on 24 Dec. For education only, not a recommendation."
+            },
+            {
+              "id": "ai-money-two-firms",
+              "cardNumber": "14/20",
+              "category": "AI",
+              "tag": "AI, filed 24 December",
+              "titleBlue": "AI money",
+              "titleDark": "reaches two firms",
+              "mcap": "",
+              "subtitle": "Sterlite Technologies won data centre orders, and Prime Focus's AI company got the first part of a $150M round.",
+              "kpis": [
+                { "value": "$108M", "label": "orders at Sterlite Technologies" },
+                { "value": "$65M", "label": "received by Brahma AI" },
+                { "value": "$85M", "label": "more due by 31 January" },
+                { "value": "21%", "label": "of Sterlite's FY26 sales, from these orders" }
+              ],
+              "barsTitle": "In millions of dollars",
+              "bars": [
+                { "label": "Sterlite's new orders", "valueText": "$108M", "pct": 100, "highlight": true },
+                { "label": "Brahma AI, received", "valueText": "$65M", "pct": 60, "highlight": false },
+                { "label": "Brahma AI, still due", "valueText": "$85M", "pct": 79, "highlight": false }
+              ],
+              "rows": [
+                { "label": "Sterlite Technologies", "text": "Optical fibre products for a large overseas data centre company, delivered by June 2027. The customer isn't named." },
+                { "label": "On top of a big pile", "text": "It already had ₹35,274 Cr of orders in September. Its market cap is ₹29,671 Cr." },
+                { "label": "Brahma AI", "text": "Makes AI tools for video and audio. The $150M round is led by the private equity firm Multiples." },
+                { "label": "What Prime Focus owns", "text": "Brahma AI is an associate company, so Prime Focus doesn't fully own it. The money goes to Brahma, not to Prime Focus.", "highlight": true },
+                { "label": "The second payment", "text": "The filing says the remaining $85M is due with no conditions attached." }
+              ],
+              "footer": "Filings of 21–27 Dec 2026. Share price and market cap on 24 Dec. For education only, not a recommendation."
+            },
+            {
+              "id": "azad-ge-vernova-deal",
+              "cardNumber": "15/20",
+              "category": "Contract win",
+              "tag": "Contract win, filed 21 December",
+              "titleBlue": "Azad",
+              "titleDark": "extends its GE Vernova deal",
+              "mcap": "₹17,985 Cr market cap.",
+              "subtitle": "It will supply turbine blades until 2032 under a longer and larger contract.",
+              "kpis": [
+                { "value": "$160.7M", "label": "added to the contract" },
+                { "value": "₹1,481 Cr", "label": "the same amount in rupees" },
+                { "value": "2.5 times", "label": "its FY26 sales" },
+                { "value": "+68%", "label": "share price over the past year" }
+              ],
+              "barsTitle": "The new business next to its sales",
+              "bars": [
+                { "label": "FY24 sales", "valueText": "₹341 Cr", "pct": 23, "highlight": false },
+                { "label": "FY25 sales", "valueText": "₹457 Cr", "pct": 31, "highlight": false },
+                { "label": "FY26 sales", "valueText": "₹603 Cr", "pct": 41, "highlight": false },
+                { "label": "Added, until 2032", "valueText": "₹1,481 Cr", "pct": 100, "highlight": true }
+              ],
+              "rows": [
+                { "label": "What it makes", "text": "Precision blades that sit inside nuclear, industrial and thermal power turbines." },
+                { "label": "What changed", "text": "The original deal was signed in May 2025. It now runs until 31 December 2032." },
+                { "label": "Is it ready", "text": "It already has three plants set aside for GE Vernova. Two of them opened in September." },
+                { "label": "What's missing", "text": "How much GE Vernova will buy each year." },
+                { "label": "What's in the price", "text": "The stock trades at about 131 times the last four quarters' profit.", "highlight": true }
+              ],
+              "footer": "Filings of 21–27 Dec 2026. Share price and market cap on 24 Dec. For education only, not a recommendation."
+            },
+            {
+              "id": "steel-makers-plan-6994-cr",
+              "cardNumber": "16/20",
+              "category": "Expansion",
+              "tag": "Expansion, filed 21–24 December",
+              "titleBlue": "Steel makers",
+              "titleDark": "plan ₹6,994 Cr",
+              "mcap": "",
+              "subtitle": "Steel Exchange and Shyam Metalics both announced new plants. One plan is far bigger than the company behind it.",
+              "kpis": [
+                { "value": "₹5,194 Cr", "label": "Steel Exchange's plan" },
+                { "value": "4.6 times", "label": "its own market cap" },
+                { "value": "₹1,800 Cr", "label": "Shyam Metalics' plan" },
+                { "value": "5%", "label": "of its own market cap" }
+              ],
+              "barsTitle": "Each plan next to the company's market cap",
+              "bars": [
+                { "label": "Steel Exchange, plan", "valueText": "₹5,194 Cr", "pct": 15, "highlight": true },
+                { "label": "Steel Exchange, value", "valueText": "₹1,140 Cr", "pct": 4, "highlight": false },
+                { "label": "Shyam, plan", "valueText": "₹1,800 Cr", "pct": 5, "highlight": true },
+                { "label": "Shyam, value", "valueText": "₹35,115 Cr", "pct": 100, "highlight": false }
+              ],
+              "rows": [
+                { "label": "Steel Exchange", "text": "Triples capacity to 15 lakh tonnes a year in three phases, ending in March 2031. It moves into speciality steel." },
+                { "label": "The size gap", "text": "It earned ₹27 Cr in FY26. The state offers up to ₹1,716 Cr of incentives, but the filing doesn't say how the rest is funded.", "highlight": true },
+                { "label": "Shyam Metalics", "text": "Steel pipes at Durgapur and Nellore, and a cold rolling mill at Nellore due by FY30." },
+                { "label": "Also expanding", "text": "Sambhv Steel Tubes approved new steelmaking capacity and a plan to raise up to ₹500 Cr." }
+              ],
+              "footer": "Filings of 21–27 Dec 2026. Share price and market cap on 24 Dec. For education only, not a recommendation."
+            },
+            {
+              "id": "cyient-dlm-outlook-cut",
+              "cardNumber": "18/20",
+              "category": "Outlook cut",
+              "tag": "Outlook cut, filed 24 December",
+              "titleBlue": "Cyient DLM",
+              "titleDark": "cuts its outlook",
+              "mcap": "₹7,392 Cr market cap.",
+              "subtitle": "The electronics maker can't get enough raw material, so sales and margins will miss its plan.",
+              "kpis": [
+                { "value": "20–25%", "label": "sales growth expected in FY27, from 25–30%" },
+                { "value": "7.5–8%", "label": "operating margin expected, from 9–10%" },
+                { "value": "₹2,813 Cr", "label": "orders in hand in September" },
+                { "value": "+119%", "label": "share price over the past year" }
+              ],
+              "barsTitle": "Operating margin",
+              "bars": [
+                { "label": "FY24", "valueText": "9.3%", "pct": 92, "highlight": false },
+                { "label": "FY25", "valueText": "9.0%", "pct": 89, "highlight": false },
+                { "label": "FY26", "valueText": "10.1%", "pct": 100, "highlight": false },
+                { "label": "FY27, earlier plan", "valueText": "9–10%", "pct": 94, "highlight": false },
+                { "label": "FY27, new plan", "valueText": "7.5–8%", "pct": 77, "highlight": true }
+              ],
+              "rows": [
+                { "label": "What went wrong", "text": "Raw material shortages and wider supply problems slowed production in October–December." },
+                { "label": "Why margins fall", "text": "Volumes are down, but fixed costs were set for a busier quarter.", "highlight": true },
+                { "label": "Before this", "text": "Sales grew 30% in April–September." },
+                { "label": "When it recovers", "text": "Management expects a better January–March quarter and steady performance by April–June 2027." },
+                { "label": "Demand", "text": "New orders are more than 1.5 times sales, so the problem is supply." }
+              ],
+              "footer": "Filings of 21–27 Dec 2026. Share price and market cap on 24 Dec. For education only, not a recommendation."
+            },
+            {
+              "id": "olectra-700-ebuses",
+              "cardNumber": "19/20",
+              "category": "Contract win",
+              "tag": "Contract win, filed 26 December",
+              "titleBlue": "Olectra",
+              "titleDark": "to supply 700 e-buses",
+              "mcap": "₹7,957 Cr market cap.",
+              "subtitle": "The electric buses are for Bengaluru's city bus service, BMTC.",
+              "kpis": [
+                { "value": "700", "label": "electric buses" },
+                { "value": "₹800 Cr", "label": "approximate value to Olectra" },
+                { "value": "20 months", "label": "to deliver them" },
+                { "value": "12 years", "label": "of running and maintenance" }
+              ],
+              "barsTitle": "The order next to its sales",
+              "bars": [
+                { "label": "FY24 sales", "valueText": "₹1,154 Cr", "pct": 50, "highlight": false },
+                { "label": "FY25 sales", "valueText": "₹1,802 Cr", "pct": 78, "highlight": false },
+                { "label": "FY26 sales", "valueText": "₹2,312 Cr", "pct": 100, "highlight": false },
+                { "label": "New order", "valueText": "~₹800 Cr", "pct": 35, "highlight": true }
+              ],
+              "rows": [
+                { "label": "How it works", "text": "BMTC gave the contract to Evey Trans, a related company. Evey runs the buses and buys them from Olectra." },
+                { "label": "Price per bus", "text": "About ₹1.14 Cr each. Olectra will also maintain them." },
+                { "label": "The real test", "text": "It had orders for 9,000+ buses and delivered 401 vehicles in July–September. At that pace, the backlog would take over five years.", "highlight": true },
+                { "label": "Speeding up", "text": "Management is aiming for more than 500 vehicles a quarter, and then 600." },
+                { "label": "What's missing", "text": "The value of the 12-year maintenance work." }
+              ],
+              "footer": "Filings of 21–27 Dec 2026. Share price and market cap on 24 Dec. For education only, not a recommendation."
+            },
+            {
+              "id": "ramky-textile-city",
+              "cardNumber": "20/20",
+              "category": "Big project",
+              "tag": "Big project, filed 24 December",
+              "titleBlue": "Ramky",
+              "titleDark": "to build a textile city",
+              "mcap": "₹2,260 Cr market cap.",
+              "subtitle": "It signed a 50-year deal to develop a 1,000-acre textile park in Lucknow.",
+              "kpis": [
+                { "value": "₹1,947 Cr", "label": "estimated project cost" },
+                { "value": "86%", "label": "of Ramky's own market cap" },
+                { "value": "₹500 Cr", "label": "most it can get as a government grant" },
+                { "value": "50 years", "label": "to build, run and hand back" }
+              ],
+              "barsTitle": "The project next to the company",
+              "bars": [
+                { "label": "Market cap", "valueText": "₹2,260 Cr", "pct": 100, "highlight": false },
+                { "label": "Project cost", "valueText": "₹1,947 Cr", "pct": 86, "highlight": true },
+                { "label": "FY26 sales", "valueText": "₹1,847 Cr", "pct": 82, "highlight": false },
+                { "label": "Largest grant", "valueText": "₹500 Cr", "pct": 22, "highlight": false }
+              ],
+              "rows": [
+                { "label": "The deal", "text": "Five years to build and 45 to operate. The park then goes back to the government." },
+                { "label": "How it earns", "text": "Leasing plots, development charges, and fees for water, steam and upkeep." },
+                { "label": "The grant", "text": "30% of eligible costs, up to ₹500 Cr. Ramky has to arrange the rest.", "highlight": true },
+                { "label": "What's planned", "text": "100+ factories and 25,000+ jobs, with housing, warehouses and shared waste treatment." },
+                { "label": "What's missing", "text": "The filing doesn't say how the rest will be funded." }
+              ],
+              "footer": "Filings of 21–27 Dec 2026. Share price and market cap on 24 Dec. For education only, not a recommendation."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

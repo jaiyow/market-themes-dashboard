@@ -1694,17 +1694,22 @@
           .map((s) => `<span class="fv-scan-pill">${escapeHtml(s)}</span>`)
           .join("");
 
+        const nseUrl = it.nse_url || `https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(it.ticker)}`;
         const filingsHtml = (it.filings && it.filings.length > 0)
-          ? it.filings.slice(0, 3).map((f) => `
+          ? it.filings.slice(0, 3).map((f) => {
+              const fUrl = f.url || nseUrl;
+              const isPdf = fUrl.toLowerCase().endsWith(".pdf");
+              return `
               <div class="fv-filing-row">
                 <span class="fv-filing-date">${escapeHtml(f.date)}</span>
                 <span class="wl-impact-pill">Impact ${f.impact}</span>
                 <span class="wl-cat-pill">${escapeHtml(f.category)}</span>
-                <a class="fv-filing-headline" href="${escapeHtml(it.thewrap_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(f.headline)}${f.value_cr ? ` (₹${escapeHtml(f.value_cr)} Cr)` : ""}</a>
+                <a class="fv-filing-headline" href="${escapeHtml(fUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(f.headline)}${f.value_cr ? ` (₹${escapeHtml(f.value_cr)} Cr)` : ""}${isPdf ? " [NSE PDF ↗]" : " [NSE ↗]"}</a>
                 ${f.summary ? `<span class="fv-filing-summary">— ${escapeHtml(f.summary.slice(0, 140))}${f.summary.length > 140 ? "..." : ""}</span>` : ""}
               </div>
-            `).join("")
-          : `<div class="fv-filing-row"><span class="wl-no-news">No recent exchange filings in last 85 days on TheWrap.</span></div>`;
+            `;
+            }).join("")
+          : `<div class="fv-filing-row"><a class="fv-filing-headline" href="${escapeHtml(nseUrl)}" target="_blank" rel="noopener noreferrer">View corporate filings on NSE India ↗</a></div>`;
 
         return `
           <article class="fv-card">
@@ -1732,7 +1737,7 @@
               <div class="fv-stats-panel">
                 <div class="fv-company-hdr">
                   <div class="fv-company-row">
-                    <a class="fv-company-name" href="${escapeHtml(it.thewrap_url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(it.company)}">${escapeHtml(it.company)}</a>
+                    <a class="fv-company-name" href="${escapeHtml(nseUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(it.company)} (NSE India)">${escapeHtml(it.company)}</a>
                     <a class="tv-link" href="${tvUrl}" target="_blank" rel="noopener noreferrer">TV ↗</a>
                   </div>
                   <div class="fv-industry">${escapeHtml(it.industry)} · Stage ${escapeHtml(it.stage)}</div>

@@ -15,13 +15,16 @@ import json
 import logging
 import re
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import quote
 
 import numpy as np
 import pandas as pd
+import requests
 
 logging.basicConfig(
     level=logging.INFO,
@@ -182,6 +185,106 @@ def _fetch_one_stock(symbol: str, plot_days: int = 90) -> Tuple[str, Optional[Di
         return symbol, None
 
 
+NSE_ANN_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": "https://www.nseindia.com/companies-listing/corporate-filings-announcements",
+}
+
+
+def fetch_nse_corporate_announcements(symbols: List[str]) -> Dict[str, List[Dict[str, str]]]:
+    """Fetch official NSE corporate announcements (with direct nsearchives PDF URLs) for each symbol."""
+    session = requests.Session()
+    session.headers.update(NSE_ANN_HEADERS)
+    try:
+        session.get("https://www.nseindia.com/companies-listing/corporate-filings-announcements", timeout=15)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("[NSE-Filings] Warmup failed: %s", exc)
+
+    results: Dict[str, List[Dict[str, str]]] = {}
+    for sym in symbols:
+        try:
+            resp = session.get(
+                "https://www.nseindia.com/api/corporate-announcements",
+                params={"index": "equities", "symbol": sym},
+                timeout=15,
+            )
+            if resp.status_code == 200 and resp.text.strip().startswith("["):
+                raw = resp.json()
+                parsed: List[Dict[str, str]] = []
+                for it in raw[:15]:
+                    an_dt = str(it.get("an_dt") or "").strip()
+                    iso_date = ""
+                    for fmt in ("%d-%b-%Y %H:%M:%S", "%d-%b-%Y"):
+                        try:
+                            iso_date = datetime.strptime(an_dt, fmt).strftime("%Y-%m-%d")
+                            break
+                        except ValueError:
+                            continue
+                    pdf_url = str(it.get("attchmntFile") or "").strip()
+                    desc = str(it.get("desc") or "Exchange Filing").strip()
+                    text = str(it.get("attchmntText") or "").strip()
+                    if pdf_url and not pdf_url.startswith("http"):
+                        pdf_url = ""
+                    parsed.append(
+                        {
+                            "date": iso_date,
+                            "category": desc,
+                            "headline": desc if len(desc) >= 12 else (text[:90] or desc),
+                            "summary": text[:220],
+                            "url": pdf_url,
+                        }
+                    )
+                results[sym] = parsed
+        except Exception as exc:  # noqa: BLE001
+            logger.debug("[NSE-Filings] Failed for %s: %s", sym, exc)
+        time.sleep(0.18)
+
+    matched = sum(1 for v in results.values() if any(x.get("url") for x in v))
+    logger.info("[NSE-Filings] Fetched direct NSE PDF announcements for %d/%d stocks", matched, len(symbols))
+    return results
+
+
+def _match_nse_pdf_url(filing: Dict[str, Any], nse_anns: List[Dict[str, str]], fallback_url: str) -> str:
+    """Match a filing to its exact official NSE corporate announcement PDF URL."""
+    if not nse_anns:
+        return fallback_url
+    fdate = filing.get("date") or ""
+    headline_words = set(re.findall(r"[a-z]{4,}", f"{filing.get('headline', '')} {filing.get('category', '')}".lower()))
+
+    best_url = ""
+    best_score = -1
+    for ann in nse_anns:
+        if not ann.get("url"):
+            continue
+        score = 0
+        if fdate and ann.get("date") == fdate:
+            score += 10
+        elif fdate and ann.get("date"):
+            try:
+                diff = abs((datetime.strptime(fdate, "%Y-%m-%d") - datetime.strptime(ann["date"], "%Y-%m-%d")).days)
+                if diff <= 1:
+                    score += 6
+                elif diff <= 3:
+                    score += 3
+            except ValueError:
+                pass
+        ann_words = set(re.findall(r"[a-z]{4,}", f"{ann.get('category', '')} {ann.get('summary', '')}".lower()))
+        score += min(5, len(headline_words & ann_words))
+        if score > best_score:
+            best_score = score
+            best_url = ann["url"]
+
+    if best_url and best_score >= 3:
+        return best_url
+    # Fallback to latest available NSE announcement PDF for this stock
+    for ann in nse_anns:
+        if ann.get("url"):
+            return ann["url"]
+    return fallback_url
+
+
 def build_india_watchlist() -> Dict[str, Any]:
     seed = json.loads(SEED_FILE.read_text(encoding="utf-8"))
     now_utc = datetime.now(timezone.utc)
@@ -206,6 +309,9 @@ def build_india_watchlist() -> Dict[str, Any]:
 
     logger.info("[India Watchlist] Successfully built TA levels for %d/%d stocks", len(ta_cache), len(all_symbols))
 
+    # Fetch direct official NSE announcement PDF links
+    nse_anns_map = fetch_nse_corporate_announcements(all_symbols)
+
     def format_watchlist(entries: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         out: List[Dict[str, Any]] = []
         for entry in entries:
@@ -215,8 +321,25 @@ def build_india_watchlist() -> Dict[str, Any]:
                 continue
 
             mcap = float(entry.get("mcap_cr") or 0.0)
+            nse_quote_url = f"https://www.nseindia.com/get-quotes/equity?symbol={quote(sym)}"
+            nse_anns = nse_anns_map.get(sym, [])
+
+            raw_filings = entry.get("filings") or []
+            if not raw_filings and nse_anns:
+                raw_filings = [
+                    {
+                        "date": a["date"],
+                        "category": a["category"],
+                        "value_cr": None,
+                        "headline": a["headline"],
+                        "summary": a["summary"],
+                        "url": a["url"] or nse_quote_url,
+                    }
+                    for a in nse_anns[:3]
+                ]
+
             filings_enriched = []
-            for f in entry.get("filings", [])[:5]:
+            for f in raw_filings[:5]:
                 impact = compute_filing_impact(
                     f.get("category", ""),
                     f.get("value_cr") or "",
@@ -224,9 +347,9 @@ def build_india_watchlist() -> Dict[str, Any]:
                     mcap,
                     now_naive,
                 )
-                filings_enriched.append({**f, "impact": impact})
+                filing_url = f.get("url") or _match_nse_pdf_url(f, nse_anns, nse_quote_url)
+                filings_enriched.append({**f, "impact": impact, "url": filing_url})
 
-            # Sort latest filings: pick highest impact among recent or most recent first
             top_filing = filings_enriched[0] if filings_enriched else None
             tv_sym = "NSE:" + sym.replace("&", "_").replace("-", "_")
 
@@ -243,7 +366,7 @@ def build_india_watchlist() -> Dict[str, Any]:
                     "sales_growth": entry.get("sales_growth") or "--",
                     "profit_growth": entry.get("profit_growth") or "--",
                     "scans": entry.get("scans") or [],
-                    "thewrap_url": entry.get("link") or f"https://thewrap.in/india-data/company/{sym}",
+                    "nse_url": nse_quote_url,
                     "latest_filing": top_filing,
                     "filings": filings_enriched,
                     "ta": ta["summary"],

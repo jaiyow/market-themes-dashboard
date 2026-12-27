@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261227b" />
+  <link rel="stylesheet" href="./styles.css?v=20261227c" />
 </head>
 <body>
   <div class="sidebar-backdrop hidden" id="sidebar-backdrop"></div>
@@ -25,13 +25,13 @@
           <span class="sb-home-label">Home</span>
         </button>
 
-        <!-- ₹ India / $ US Segmented Switcher -->
-        <div class="sb-market-switch" role="group" aria-label="Select Market">
-          <button type="button" class="sb-market-pill" id="sb-pill-india" data-market="india">
+        <!-- ₹ India / $ US Region Switcher -->
+        <div class="sb-market-switch" role="group" aria-label="Select Region">
+          <button type="button" class="sb-market-pill" id="sb-pill-india" data-region-toggle="india">
             <span class="sb-curr">₹</span>
             <span>India</span>
           </button>
-          <button type="button" class="sb-market-pill active" id="sb-pill-us" data-market="us">
+          <button type="button" class="sb-market-pill active" id="sb-pill-us" data-region-toggle="us">
             <span class="sb-curr">$</span>
             <span>US</span>
           </button>
@@ -39,72 +39,60 @@
       </div>
 
       <nav class="sb-scroll" aria-label="Sidebar Menu">
-        <!-- MARKET TOOLS Section -->
-        <div class="sb-section-hdr">
-          <span id="sb-tools-heading">MARKET TOOLS</span>
-          <span class="sb-section-total">4</span>
-        </div>
+        <!-- INDIA TOOLS (shown ONLY when ₹ India is selected) -->
+        <div id="sb-india-tools" class="sb-region-block hidden">
+          <div class="sb-section-hdr">
+            <span>INDIA TOOLS</span>
+            <span class="sb-section-total">2</span>
+          </div>
 
-        <button type="button" class="sb-nav-item" id="sb-nav-scatter" data-nav-action="themes-current">
-          <span class="sb-nav-left">
-            <svg class="sb-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 5v14"></path><rect x="7" y="8" width="4" height="7" rx="1"></rect>
-              <path d="M17 3v16"></path><rect x="15" y="10" width="4" height="6" rx="1"></rect>
-            </svg>
-            <span>Theme Scatter</span>
-          </span>
-        </button>
-
-        <!-- Collapsible: Markets -->
-        <div class="sb-group open" data-sb-group="markets">
-          <button type="button" class="sb-nav-item sb-group-toggle" aria-expanded="true">
+          <button type="button" class="sb-nav-item" id="btn-market-india" data-market="india">
             <span class="sb-nav-left">
               <svg class="sb-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
               </svg>
-              <span>Markets</span>
-            </span>
-            <span class="sb-nav-right">
-              <span class="sb-badge">2</span>
-              <svg class="sb-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </span>
-          </button>
-          <div class="sb-sublist">
-            <button type="button" class="sb-subitem" id="btn-market-india" data-market="india">
               <span>India Themes</span>
-              <span class="sb-subtag">NIFTY 50</span>
-            </button>
-            <button type="button" class="sb-subitem active" id="btn-market-us" data-market="us">
-              <span>US Themes</span>
-              <span class="sb-subtag">SPX</span>
-            </button>
-          </div>
-        </div>
+            </span>
+            <span class="sb-subtag">NIFTY 50</span>
+          </button>
 
-        <!-- Collapsible: Watchlists -->
-        <div class="sb-group open" data-sb-group="watchlists">
-          <button type="button" class="sb-nav-item sb-group-toggle" aria-expanded="true">
+          <button type="button" class="sb-nav-item" id="btn-market-india-watchlist" data-market="india-watchlist">
             <span class="sb-nav-left">
               <svg class="sb-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
               </svg>
-              <span>Scanner &amp; Watchlists</span>
-            </span>
-            <span class="sb-nav-right">
-              <span class="sb-badge">2</span>
-              <svg class="sb-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </span>
-          </button>
-          <div class="sb-sublist">
-            <button type="button" class="sb-subitem" id="btn-market-india-watchlist" data-market="india-watchlist">
               <span>India Watchlist</span>
-              <span class="sb-subtag">NSE</span>
-            </button>
-            <button type="button" class="sb-subitem" id="btn-market-watchlist" data-market="watchlist">
-              <span>US Watchlist</span>
-              <span class="sb-subtag">FINVIZ</span>
-            </button>
+            </span>
+            <span class="sb-subtag">NSE</span>
+          </button>
+        </div>
+
+        <!-- US TOOLS (shown ONLY when $ US is selected) -->
+        <div id="sb-us-tools" class="sb-region-block">
+          <div class="sb-section-hdr">
+            <span>US TOOLS</span>
+            <span class="sb-section-total">2</span>
           </div>
+
+          <button type="button" class="sb-nav-item active" id="btn-market-us" data-market="us">
+            <span class="sb-nav-left">
+              <svg class="sb-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+              <span>US Themes</span>
+            </span>
+            <span class="sb-subtag">SPX</span>
+          </button>
+
+          <button type="button" class="sb-nav-item" id="btn-market-watchlist" data-market="watchlist">
+            <span class="sb-nav-left">
+              <svg class="sb-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+              </svg>
+              <span>US Watchlist</span>
+            </span>
+            <span class="sb-subtag">FINVIZ</span>
+          </button>
         </div>
 
         <!-- READ & LEARN Section -->
@@ -178,30 +166,6 @@
             <div>
               <h1 class="brand-title" id="stage-title">Global Market Themes</h1>
               <p class="brand-subtitle" id="stage-subtitle">Quantitative Theme &amp; Sub-Theme Rotation Terminal</p>
-            </div>
-          </div>
-
-          <div class="topbar-right">
-            <!-- Quick View Pills (always accessible on desktop & mobile) -->
-            <div class="segmented-control country-toggle" role="group" aria-label="Quick Switch View">
-              <button class="seg-btn active" data-market="us" type="button">
-                <span class="market-code">US</span>
-                <span class="market-bench">SPX</span>
-              </button>
-              <button class="seg-btn" data-market="india" type="button">
-                <span class="market-code">INDIA</span>
-                <span class="market-bench">NIFTY 50</span>
-              </button>
-              <button class="seg-btn" data-market="india-watchlist" type="button">
-                <span class="market-code">IN WATCHLIST</span>
-              </button>
-              <button class="seg-btn" data-market="watchlist" type="button">
-                <span class="market-code">US WATCHLIST</span>
-              </button>
-              <button class="seg-btn seg-btn-kb" data-market="knowledge-base" type="button">
-                <span class="market-code">KNOWLEDGE BASE</span>
-                <span class="market-bench">2</span>
-              </button>
             </div>
           </div>
         </header>
@@ -445,53 +409,38 @@
           </div>
         </section>
 
-        <!-- NEW: Knowledge Base Hub (Multiple Category Tabs & Knowledge Articles) -->
+        <!-- NEW: Knowledge Base Hub (Collapsed Primers & Weekly Filing Cards -> Open Full Detailed Deck in New Tab) -->
         <section id="knowledge-base-view" class="kb-shell hidden" aria-label="Knowledge Base">
-          <!-- Primary Category Pill Bar (Industry Primers / Weekly Filings / future tabs) -->
           <div class="kb-header-card">
             <div class="kb-header-top">
               <div>
                 <div class="kb-kicker">READ &amp; LEARN · BUILT WITH THEWRAP MCP</div>
                 <h2 class="kb-title" id="kb-active-tab-title">Industry Primers</h2>
-                <p class="kb-desc" id="kb-active-tab-desc">Deep-dive sector maps, supply-chain trackers, and weekly corporate filing digests.</p>
+                <p class="kb-desc" id="kb-active-tab-desc">Click any collapsed research brief below to open its full detailed deck in a new tab.</p>
               </div>
               <div class="kb-primary-tabs" id="kb-primary-tabs" role="tablist" aria-label="Knowledge Base Categories"></div>
             </div>
 
-            <!-- Article Sub-Tabs (supports multiple knowledge articles per tab) -->
-            <div class="kb-article-bar">
-              <div class="kb-article-tabs" id="kb-article-tabs" role="tablist" aria-label="Knowledge Articles"></div>
-              <div class="kb-article-actions">
-                <div class="segmented-control kb-view-switch" role="group" aria-label="Display Mode">
-                  <button type="button" class="seg-btn active" id="kb-mode-grid" data-kb-mode="grid">Deck Grid</button>
-                  <button type="button" class="seg-btn" id="kb-mode-slide" data-kb-mode="slide">Slide Reader</button>
-                </div>
-                <a id="kb-source-link" class="kb-source-pill hidden" href="#" target="_blank" rel="noopener noreferrer">View on X ↗</a>
-              </div>
-            </div>
-
-            <!-- Search + Dynamic Facet Filters -->
             <div class="kb-filter-bar" id="kb-filter-bar">
               <div class="search-box kb-search-box">
                 <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <circle cx="11" cy="11" r="8"></circle>
                   <path d="m21 21-4.35-4.35"></path>
                 </svg>
-                <input id="kb-search-input" type="search" placeholder="Search molecules, companies, innovators, or filings..." autocomplete="off" />
+                <input id="kb-search-input" type="search" placeholder="Search primers, weekly filings, companies, or molecules..." autocomplete="off" />
               </div>
-              <div class="kb-facet-pills" id="kb-facet-pills"></div>
               <span class="kb-result-count mono muted" id="kb-result-count"></span>
             </div>
           </div>
 
-          <!-- Disclaimer Banner (matches TheWrap aesthetic from screenshot) -->
+          <!-- Disclaimer Banner -->
           <div class="kb-disclaimer-box">
             <span class="kb-disclaimer-tag">DISCLAIMER</span>
             <span id="kb-disclaimer-text">For education only, not a recommendation. All figures, drug sales, and corporate filing summaries are descriptive and built with TheWrap MCP (thewrap.in).</span>
           </div>
 
-          <!-- Dynamic Article Content (Deck Grid or Slide Reader) -->
-          <div id="kb-content" class="kb-content">
+          <!-- Collapsed Knowledge Articles List (Click to open detailed deck in new tab) -->
+          <div id="kb-content" class="kb-collapsed-list">
             <div class="wl-empty">Loading Knowledge Base articles...</div>
           </div>
         </section>
@@ -588,6 +537,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261227b" defer></script>
+  <script src="./app.js?v=20261227c" defer></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261227c" />
+  <link rel="stylesheet" href="./styles.css?v=20261228a" />
 </head>
 <body>
   <div class="sidebar-backdrop hidden" id="sidebar-backdrop"></div>
@@ -166,6 +166,12 @@
             <div>
               <h1 class="brand-title" id="stage-title">Global Market Themes</h1>
               <p class="brand-subtitle" id="stage-subtitle">Quantitative Theme &amp; Sub-Theme Rotation Terminal</p>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <div class="stage-updated-pill" id="stage-updated-pill" title="Latest dataset refresh timestamp">
+              <span class="status-dot"></span>
+              <span class="mono" id="stage-updated-text">Refreshed: --</span>
             </div>
           </div>
         </header>
@@ -521,9 +527,10 @@
       <button type="button" class="drawer-close" id="gh-modal-close" aria-label="Close">&times;</button>
     </div>
     <p class="modal-desc">
-      Paste a <strong>Fine-Grained GitHub Token</strong> scoped only to <code>Actions: Read and write</code> on
-      <code>jaiyow/market-themes-dashboard</code>. It is saved strictly in your browser's <code>localStorage</code>
-      and never sent anywhere except <code>api.github.com</code>.
+      Paste a <strong>GitHub Personal Access Token</strong> (do <em>not</em> paste your Finviz token here):
+      <br/>• <strong>Fine-Grained PAT</strong>: Select repo <code>jaiyow/market-themes-dashboard</code> → Repository permissions → <code>Actions: Read and write</code>.
+      <br/>• <strong>Classic PAT</strong>: Enable the <code>workflow</code> scope.
+      <br/>Saved strictly in your browser's <code>localStorage</code>.
     </p>
     <p class="modal-desc">
       <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="modal-link">Create Fine-Grained Token on GitHub ↗</a>
@@ -537,6 +544,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261227c" defer></script>
+  <script src="./app.js?v=20261228a" defer></script>
 </body>
 </html>

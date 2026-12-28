@@ -56,6 +56,7 @@
     canvasLoading: document.getElementById("canvas-loading"),
     tooltip: document.getElementById("scatter-tooltip"),
     asofText: document.getElementById("asof-text"),
+    stageUpdatedText: document.getElementById("stage-updated-text"),
     chartTitle: document.getElementById("chart-title"),
     themeLegend: document.getElementById("theme-legend"),
     searchInput: document.getElementById("search-input"),
@@ -175,6 +176,23 @@
   }
 
   const ctx = el.canvas.getContext("2d");
+
+  function formatRefreshStamp(isoStr) {
+    if (!isoStr) return "";
+    const d = new Date(isoStr);
+    if (Number.isNaN(d.getTime())) return String(isoStr);
+    const mon = d.toLocaleString("en-GB", { month: "short", timeZone: "UTC" });
+    const day = String(d.getUTCDate()).padStart(2, "0");
+    const yr = d.getUTCFullYear();
+    const hh = String(d.getUTCHours()).padStart(2, "0");
+    const mm = String(d.getUTCMinutes()).padStart(2, "0");
+    return `${day} ${mon} ${yr} ${hh}:${mm} UTC`;
+  }
+
+  function setTabTimestamp(shortLabel, fullLabel) {
+    if (el.asofText) el.asofText.textContent = shortLabel;
+    if (el.stageUpdatedText) el.stageUpdatedText.textContent = fullLabel || shortLabel;
+  }
 
   // Formatting Helpers
   function fmtPct(val, showSign = true) {
@@ -433,11 +451,18 @@
     const benchVol = data.benchmark.volatility[state.horizon];
     const items = getFilteredItems(data);
 
+    const refreshedStr = formatRefreshStamp(data.meta.generated_at_utc);
     if (data.meta.nse_mcp_timestamp) {
-      const tag = data.meta.session_tag ? ` (${data.meta.session_tag})` : "";
-      el.asofText.textContent = `INDIA · NSE ${data.meta.nse_mcp_timestamp} IST${tag}`;
+      const tag = data.meta.session_tag ? ` · ${data.meta.session_tag}` : "";
+      setTabTimestamp(
+        `INDIA · NSE ${data.meta.nse_mcp_timestamp} IST`,
+        `Refreshed: ${refreshedStr} (NSE ${data.meta.nse_mcp_timestamp} IST${tag})`
+      );
     } else {
-      el.asofText.textContent = `${data.meta.market_code.toUpperCase()} · As of ${data.meta.data_as_of}`;
+      setTabTimestamp(
+        `${data.meta.market_code.toUpperCase()} · As of ${data.meta.data_as_of}`,
+        `Refreshed: ${refreshedStr || data.meta.data_as_of} (Close ${data.meta.data_as_of})`
+      );
     }
     el.footerCoverage.textContent = `${data.meta.theme_count} themes · ${data.meta.subtheme_count} sub-themes · ${data.meta.stock_count} stocks`;
 
@@ -1263,7 +1288,22 @@
     }
     el.wlRows.innerHTML = `<div class="wl-empty">Loading Finviz screeners...</div>`;
     try {
-      const res = await fetch(`./data/us_watchlist.json?t=${Date.now()}`, { cache: "no-store" });
+      let res = null;
+      if (forceFetch) {
+        // Bypass GitHub Pages 10-min CDN cache by reading latest committed JSON from raw.githubusercontent.com
+        try {
+          const rawTry = await fetch(
+            `https://raw.githubusercontent.com/${GH_REPO}/main/public/data/us_watchlist.json?t=${Date.now()}`,
+            { cache: "no-store" }
+          );
+          if (rawTry.ok) res = rawTry;
+        } catch (_e) {
+          // fallback to local/Pages JSON
+        }
+      }
+      if (!res) {
+        res = await fetch(`./data/us_watchlist.json?t=${Date.now()}`, { cache: "no-store" });
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       state.watchlistData = await res.json();
       if (!state.activeScreenerId && state.watchlistData.screeners?.length) {
@@ -1271,7 +1311,7 @@
       }
       renderWatchlist();
     } catch (err) {
-      el.wlRows.innerHTML = `<div class="wl-empty">Could not load data/us_watchlist.json (${escapeHtml(err.message)}). Run pipeline/fetch_finviz_watchlist.py or start server.py and click Refresh.</div>`;
+      el.wlRows.innerHTML = `<div class="wl-empty">Could not load data/us_watchlist.json (${escapeHtml(err.message)}). Run pipeline/fetch_finviz_watchlist.py or trigger the GitHub Action.</div>`;
     }
   }
 
@@ -1337,7 +1377,17 @@
       );
 
       if (dispRes.status === 401 || dispRes.status === 403) {
-        throw new Error("GitHub token rejected (needs Actions: Read & Write permission).");
+        let ghMsg = "";
+        try {
+          const errJson = await dispRes.json();
+          ghMsg = errJson.message ? ` (${errJson.message})` : "";
+        } catch (_e) {}
+        // Still reload latest committed snapshot from GitHub so user sees the freshest scheduled run
+        await loadWatchlist(true);
+        el.wlStatusMsg.innerHTML = `GitHub token rejected${escapeHtml(ghMsg)} — needs <strong>Actions: Read &amp; Write</strong> on <code>${GH_REPO}</code>. Reloaded latest snapshot · <a href="#" id="wl-fix-tok-link" style="color:#f59e0b;text-decoration:underline;">Update Token</a> · <a href="https://github.com/${GH_REPO}/actions/workflows/${GH_WORKFLOW}" target="_blank" rel="noopener noreferrer" style="color:#10d876;text-decoration:underline;">Run on GitHub ↗</a>`;
+        const fixLink = document.getElementById("wl-fix-tok-link");
+        if (fixLink) fixLink.addEventListener("click", (ev) => { ev.preventDefault(); openGhModal(); });
+        return;
       }
       if (!dispRes.ok) {
         throw new Error(`GitHub dispatch failed (HTTP ${dispRes.status})`);
@@ -1414,8 +1464,9 @@
       return;
     }
 
-    el.wlTimestamp.textContent = data.meta.display_time || data.meta.generated_at_utc;
-    el.asofText.textContent = `US WATCHLIST · ${data.meta.display_time || ""}`;
+    const wlTime = formatRefreshStamp(data.meta.generated_at_utc) || data.meta.display_time;
+    el.wlTimestamp.textContent = `Refreshed: ${wlTime}`;
+    setTabTimestamp(`US WATCHLIST · ${wlTime}`, `Refreshed: ${wlTime}`);
     el.footerCoverage.textContent = `${data.meta.screener_count} Finviz screeners · ${data.meta.unique_ticker_count} unique US tickers · ${data.meta.news_lookback_hours}h news`;
 
     // Render screener pill tabs
@@ -1794,7 +1845,8 @@
       return;
     }
 
-    el.asofText.textContent = `INDIA WATCHLIST · ${data.meta.display_time}`;
+    const iwlTime = formatRefreshStamp(data.meta.generated_at_utc) || data.meta.display_time;
+    setTabTimestamp(`INDIA WATCHLIST · ${iwlTime}`, `Refreshed: ${iwlTime}`);
     el.footerCoverage.textContent = `TheWrap Top 20 Fundamental & Top 20 Technical · NSE MCP + Delivered Volume`;
 
     // Render Fundamental / Technical tabs
@@ -2071,7 +2123,7 @@
     state.activeKbTabId = activeTab.id;
     syncToggleButtons();
 
-    el.asofText.textContent = `KNOWLEDGE BASE · ${data.meta.updated_at}`;
+    setTabTimestamp(`KNOWLEDGE BASE · ${data.meta.updated_at}`, `Refreshed: ${data.meta.updated_at}`);
     el.footerCoverage.textContent = `Knowledge Base · ${activeTab.label} · Click any brief to open detailed deck in new tab`;
     el.kbActiveTabTitle.textContent = activeTab.label;
     el.kbActiveTabDesc.textContent = activeTab.description;

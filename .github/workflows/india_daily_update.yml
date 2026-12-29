@@ -51,7 +51,10 @@ jobs:
       - name: Run India ETL with NSE Live MCP Overlay
         run: python pipeline/build_datasets.py --markets india --session-tag "${{ steps.session.outputs.tag }}"
 
-      - name: Validate India JSON dataset
+      - name: Refresh India Watchlists (Top 30 Fundamental, Top 30 Technical, HVE/HV52W 6D)
+        run: python pipeline/build_india_watchlist.py
+
+      - name: Validate India JSON datasets
         run: |
           python -c "
           import json
@@ -59,19 +62,24 @@ jobs:
               d = json.load(f)
           assert d['meta']['stock_count'] >= 50, 'India stock_count too low'
           assert len(d['themes']) >= 5, 'India themes too low'
-          print(f\"INDIA OK: {d['meta']['stock_count']} stocks | NSE MCP: {d['meta'].get('nse_mcp_stocks')} | As of {d['meta'].get('nse_mcp_timestamp') or d['meta']['data_as_of']}\")
+          print(f\"INDIA THEMES OK: {d['meta']['stock_count']} stocks | NSE MCP: {d['meta'].get('nse_mcp_stocks')} | As of {d['meta'].get('nse_mcp_timestamp') or d['meta']['data_as_of']}\")
+          with open('public/data/india_watchlist.json', encoding='utf-8') as f:
+              w = json.load(f)
+          assert w['meta']['fundamental_count'] >= 20, 'Fundamental watchlist too small'
+          assert w['meta']['technical_count'] >= 20, 'Technical watchlist too small'
+          print(f\"INDIA WATCHLIST OK: Fund={w['meta']['fundamental_count']} | Tech={w['meta']['technical_count']} | HVE/HV52W(6D)={w['meta']['hve_count']}\")
           "
 
-      - name: Commit updated India dataset if changed
+      - name: Commit updated India datasets if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/india.json
+          git add public/data/india.json public/data/india_watchlist.json
           if git diff --staged --quiet; then
             echo "No India dataset changes to commit."
           else
             DATE=$(date -u +"%Y-%m-%d %H:%M UTC")
-            git commit -m "chore(india): ${{ steps.session.outputs.tag }} NSE MCP refresh (${DATE})"
+            git commit -m "chore(india): ${{ steps.session.outputs.tag }} NSE MCP themes & watchlists refresh (${DATE})"
             git pull --rebase origin main
             git push
           fi

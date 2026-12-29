@@ -22,27 +22,6 @@
           "value_cr": null,
           "headline": "Incorporated new subsidiary",
           "summary": "Standard Engineering Technology Limited incorporated Speed Engineering Industry Private Limited on December 22, 2026, to undertake manpower and workforce services and industrial piping-related businesses."
-        },
-        {
-          "date": "2026-12-09",
-          "category": "Capacity Expansion or New Ventures, Joint Ventures or Collaborations",
-          "value_cr": null,
-          "headline": "1. Telangana AI datacenter manufacturing capacity 2. MoU with Government of Telangana",
-          "summary": "1. Subsidiary GScale Energy signed an MoU with the Government of Telangana to invest approximately ₹1,000 crore to establish and expand manufacturing capacity for AI datacenter infrastructure in the state. 2. GScale Energy signed an MoU with the Government of Telangana for investment in AI datacenter infrastructure manufacturing in the state."
-        },
-        {
-          "date": "2026-12-03",
-          "category": "Joint Ventures or Collaborations, Capacity Expansion or New Ventures",
-          "value_cr": null,
-          "headline": "1. Strategic partnership MoU 2. Hyderabad factory nearing operations",
-          "summary": "1. Subsidiary GScale Energy signed an MoU with Schneider Electric India to use Schneider Electric technology and products in manufacturing power systems and modular solutions for Indian AI datacenters. 2. GScale Energy’s new Hyderabad factory is being built for manufacturing datacenter power, cooling and modular systems and is expected to commence operations in January 2027."
-        },
-        {
-          "date": "2026-12-03",
-          "category": "Joint Ventures or Collaborations",
-          "value_cr": null,
-          "headline": "Strategic manufacturing partnership MoU",
-          "summary": "Subsidiary GScale Energy entered into an MoU with Schneider Electric India to partner on manufacturing power systems and modular solutions for India’s AI datacenters."
         }
       ]
     },
@@ -60,24 +39,9 @@
         "Smart Money + Breakout",
         "Quality at a Fair Price"
       ],
-      "company": "Force Motors Ltd",
-      "industry": "Auto",
-      "filings": [
-        {
-          "date": "2026-12-01",
-          "category": "Business Updates",
-          "value_cr": null,
-          "headline": "November 2026 sales",
-          "summary": "Force Motors reported domestic sales of 3,418 units, export sales of 83 units and combined sales of 3,501 units in November 2026, up 21.44% year on year overall."
-        },
-        {
-          "date": "2026-11-26",
-          "category": "Earnings Call or Presentation",
-          "value_cr": null,
-          "headline": "Q2 and H1 FY27 investor presentation",
-          "summary": "Force Motors filed an investor presentation on its standalone and consolidated financial performance for the quarter and half year ended 30 September 2026."
-        }
-      ]
+      "company": "FORCEMOT",
+      "industry": "NSE Equities",
+      "filings": []
     },
     {
       "ticker": "SYNCOMF",
@@ -130,18 +94,11 @@
       "industry": "Technology",
       "filings": [
         {
-          "date": "2026-12-24",
+          "date": "2026-12-25",
           "category": "Order Wins",
-          "value_cr": null,
-          "headline": "Projector manufacturing agreement",
-          "summary": "Panache Digilife entered into a three-year contract manufacturing agreement to manufacture 50,000 projectors for the Indian subsidiary of a Taiwan-based company."
-        },
-        {
-          "date": "2026-12-07",
-          "category": "Order Wins",
-          "value_cr": null,
-          "headline": "Telecom infrastructure works order",
-          "summary": "Panache Digilife, through its subsidiary Panache Newage Technology Private Limited, secured an order from an unnamed major Indian telecom service provider for OFC connectivity, last-mile and FTTB works, node installation, monitoring tools, and related trenching and ducting."
+          "value_cr": "0.05",
+          "headline": "Tablet design and manufacturing agreement",
+          "summary": "Panache Digilife entered into an agreement to design and manufacture 5 lakh tablets over three years for the Indian subsidiary of a Taiwan-based company."
         }
       ]
     },
@@ -196,6 +153,13 @@
       "industry": "Capital Goods",
       "filings": [
         {
+          "date": "2026-12-29",
+          "category": "Earnings Call or Presentation",
+          "value_cr": null,
+          "headline": "Acquisition update call transcript",
+          "summary": "Ajax Engineering filed the transcript of its acquisition update call held on December 24, 2026, discussing its acquisition of Veerya Attachments Private Limited."
+        },
+        {
           "date": "2026-12-24",
           "category": "Earnings Call or Presentation",
           "value_cr": null,
@@ -222,13 +186,6 @@
           "value_cr": null,
           "headline": "1. Acquisition of Veerya Attachments 2. Acquisition update presentation",
           "summary": "1. Ajax Engineering will acquire 100% of Veerya Attachments Private Limited in two all-cash tranches, with the first tranche covering 85% and the remaining 15% after the FY27 audit. 2. Ajax Engineering filed an investor presentation in December 2026 describing its proposed acquisition of Veerya Attachments."
-        },
-        {
-          "date": "2026-12-16",
-          "category": "Acquisitions",
-          "value_cr": null,
-          "headline": "Acquisition of Veerya Attachments",
-          "summary": "Ajax Engineering announced the acquisition of 85% of Veerya Attachments for Rs. 913 crores, with the remaining 15% to be acquired later to complete 100% ownership by Q2 FY28."
         }
       ]
     },
@@ -245,45 +202,9 @@
       "scans": [
         "Smart Money + Breakout"
       ],
-      "company": "Centum Electronics Limited",
-      "industry": "Defence",
-      "filings": [
-        {
-          "date": "2026-12-10",
-          "category": "Investor Meetings",
-          "value_cr": null,
-          "headline": "Virtual investor meeting",
-          "summary": "Company officials will participate in a virtual meeting with institutional investors and analysts organised by DAM Capital Advisors Limited on 15 December 2026."
-        },
-        {
-          "date": "2026-12-07",
-          "category": "Joint Ventures or Collaborations",
-          "value_cr": null,
-          "headline": "Joint venture with Rafael",
-          "summary": "Centum Electronics and Rafael signed an agreement to establish a new India-based defence company, proposed to be owned 70% by Rafael and 30% by Centum, subject to closing conditions and regulatory approvals."
-        },
-        {
-          "date": "2026-12-07",
-          "category": "Joint Ventures or Collaborations, Capacity Expansion or New Ventures",
-          "value_cr": null,
-          "headline": "1. Centum and Rafael agree to establish defence JV 2. Planned incorporation of defence JV company",
-          "summary": "1. Centum entered into a joint venture agreement with Israel’s Rafael Advanced Defense Systems to establish a defence-focused company in India, owned 30% by Centum and 70% by Rafael. 2. The proposed JV company in India will create a defence manufacturing and supply venture; incorporation and operations remain subject to closing conditions and regulatory approvals."
-        },
-        {
-          "date": "2026-12-07",
-          "category": "Credit Rating",
-          "value_cr": null,
-          "headline": "CRISIL upgrades credit ratings",
-          "summary": "CRISIL upgraded Centum Electronics’ long-term bank-facility rating to A-/Stable from BBB/Positive and its short-term rating to A2+ from A3+."
-        },
-        {
-          "date": "2026-11-24",
-          "category": "Joint Ventures or Collaborations",
-          "value_cr": null,
-          "headline": "MoU with Pixxel on satellite payload development",
-          "summary": "Centum Electronics signed an MoU with Pixxel to explore joint development of advanced satellite payloads, including miniaturised SAR electronics, and related subsystems."
-        }
-      ]
+      "company": "CENTUM",
+      "industry": "NSE Equities",
+      "filings": []
     },
     {
       "ticker": "MONOLITH",
@@ -321,20 +242,6 @@
           "value_cr": null,
           "headline": "Upcoming one-on-one investor meeting",
           "summary": "Monolithisch India Limited scheduled a virtual one-on-one meeting with Wasatch Global Advisors for 17 December 2026."
-        },
-        {
-          "date": "2026-11-25",
-          "category": "Investor Meetings",
-          "value_cr": null,
-          "headline": "Upcoming one-on-one investor meeting",
-          "summary": "Monolithisch India Limited scheduled a virtual one-on-one meeting with Wealthvia Ventures LLP for 30 November 2026."
-        },
-        {
-          "date": "2026-11-19",
-          "category": "Investor Meetings",
-          "value_cr": null,
-          "headline": "Investor meeting scheduled",
-          "summary": "Monolithisch India Limited will hold a virtual one-on-one meeting with Spark Capital PWM on 25 November 2026."
         }
       ]
     },
@@ -372,38 +279,17 @@
       "industry": "Healthcare",
       "filings": [
         {
+          "date": "2026-12-29",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Deutsche Bank AG: takeover-rule disclosure, Regulation 29(2)",
+          "summary": ""
+        },
+        {
           "date": "2026-12-15",
           "category": "SAST",
           "value_cr": null,
           "headline": "Deutsche Bank AG: takeover-rule disclosure, Regulation 29(2)",
-          "summary": ""
-        },
-        {
-          "date": "2026-12-03",
-          "category": "USFDA or Pharma Regulators",
-          "value_cr": null,
-          "headline": "US FDA inspection closure at Morpeth facility",
-          "summary": "The US FDA issued an Establishment Inspection Report with VAI classification, marking successful closure of the inspection at Piramal Pharma’s Morpeth, UK manufacturing facility."
-        },
-        {
-          "date": "2026-12-02",
-          "category": "Capacity Expansion or New Ventures",
-          "value_cr": null,
-          "headline": "Digwal API capacity expansion",
-          "summary": "Piramal Pharma approved an approximately $50 million multi-year expansion at its Digwal facility, initially adding approximately 243 KL of API manufacturing capacity, with qualification and validation targeted for November 2028."
-        },
-        {
-          "date": "2026-11-27",
-          "category": "SAST",
-          "value_cr": null,
-          "headline": "Deutsche Bank AG: takeover-rule disclosure, Regulation 29(2)",
-          "summary": ""
-        },
-        {
-          "date": "2026-11-27",
-          "category": "SAST",
-          "value_cr": null,
-          "headline": "CA Alchemy Investments: takeover-rule disclosure, Regulation 29(2)",
           "summary": ""
         }
       ]
@@ -430,13 +316,6 @@
           "value_cr": null,
           "headline": "Japan branch office established",
           "summary": "Lumax Auto Technologies received the requisite registration certificate for establishing a branch office in Japan to explore business prospects and strengthen technological capabilities."
-        },
-        {
-          "date": "2026-11-26",
-          "category": "Investor Meetings",
-          "value_cr": null,
-          "headline": "Institutional investors roadshow",
-          "summary": "Lumax Auto Technologies will participate in a physical one-on-one non-deal roadshow organized by PhillipCapital Singapore on December 3 and 4, 2026."
         }
       ]
     },
@@ -453,24 +332,9 @@
       "scans": [
         "Smart Money + Breakout"
       ],
-      "company": "Aegis Logistics Limited",
-      "industry": "Logistics",
-      "filings": [
-        {
-          "date": "2026-12-01",
-          "category": "Capacity Expansion or New Ventures, Fund Raising",
-          "value_cr": "~5,554.19 (equity, USD 600 Million)",
-          "headline": "1. Investment in Singapore subsidiary for global expansion 2. ALIPL preference share subscription",
-          "summary": "1. The board approved investments in newly incorporated Singapore subsidiary Aegis Logistics International Pte. Ltd. to support global business expansion and its storage and terminal activities. 2. Aegis Logistics approved investing USD 600 million in ALIPL through subscription to 0.1% optionally convertible redeemable preference shares."
-        },
-        {
-          "date": "2026-11-25",
-          "category": "SAST",
-          "value_cr": null,
-          "headline": "SMALLCAP World Fund, Inc acquired 77,958 shares",
-          "summary": "Holding with persons acting together before: 1,89,27,985 shares (4.982%). After: 1,90,05,943 shares (5.0025%). Disclosed under Regulation 29(1) of the takeover rules."
-        }
-      ]
+      "company": "AEGISLOG",
+      "industry": "NSE Equities",
+      "filings": []
     },
     {
       "ticker": "URBANCO",
@@ -485,45 +349,9 @@
       "scans": [
         "Smart Money + Breakout"
       ],
-      "company": "Urban Company Limited",
-      "industry": "Technology",
-      "filings": [
-        {
-          "date": "2026-11-26",
-          "category": "Product Launches, Capacity Expansion or New Ventures",
-          "value_cr": null,
-          "headline": "1. Native air conditioners launched 2. Entry into air conditioner category",
-          "summary": "1. Urban Company announced Native Ultra and Native Ultra Air residential air conditioners for the Indian market, with pre-bookings opening November 26, 2026, on its app from ₹55,499 onwards. 2. Urban Company added residential air conditioners to its Native product portfolio, with pre-bookings starting November 26, 2026."
-        },
-        {
-          "date": "2026-11-20",
-          "category": "Fund Raising",
-          "value_cr": "2,500.00 (equity)",
-          "headline": "QIP allotment of ₹2,500 crore",
-          "summary": "Urban Company completed its QIP, allotting 16,02,56,410 equity shares at ₹156 per share and raising ₹2,500 crore."
-        },
-        {
-          "date": "2026-11-19",
-          "category": "Fund Raising",
-          "value_cr": "2,500.00 (equity)",
-          "headline": "QIP allotment",
-          "summary": "Urban Company allotted 16,02,56,410 equity shares to qualified institutional buyers at ₹156 per share, raising approximately ₹2,500 crore through a QIP."
-        },
-        {
-          "date": "2026-11-19",
-          "category": "Investor Meetings",
-          "value_cr": null,
-          "headline": "Virtual group investor meeting",
-          "summary": "Urban Company will participate in a virtual group meeting with Sohum Asset Managers Pvt Ltd, ABN Capital Asset Managers LLP and Eternalis Capital Trust on November 25, 2026."
-        },
-        {
-          "date": "2026-11-19",
-          "category": "Capacity Expansion or New Ventures",
-          "value_cr": null,
-          "headline": "Residential air conditioners added to Native segment",
-          "summary": "The Board approved adding residential air conditioners to the Company’s Native segment product portfolio as a new line of business."
-        }
-      ]
+      "company": "URBANCO",
+      "industry": "NSE Equities",
+      "filings": []
     },
     {
       "ticker": "DATAPATTNS",
@@ -538,9 +366,17 @@
       "scans": [
         "Smart Money + Breakout"
       ],
-      "company": "DATAPATTNS",
-      "industry": "NSE Equities",
-      "filings": []
+      "company": "Data Patterns (India) Limited",
+      "industry": "Defence",
+      "filings": [
+        {
+          "date": "2026-12-25",
+          "category": "Order Wins",
+          "value_cr": null,
+          "headline": "AMCA programme L1 selection and purchase-order approval",
+          "summary": "The consortium led by Bharat Forge, including BEML and Data Patterns, was selected as the L1 bidder for the AMCA programme, and the competent authority approved placement of the purchase order on a new company to be set up by the consortium."
+        }
+      ]
     },
     {
       "ticker": "RKFORGE",
@@ -571,27 +407,6 @@
           "value_cr": null,
           "headline": "Crisil ratings reaffirmed",
           "summary": "Crisil reaffirmed the company’s long-term rating at AA- with a Stable outlook, revised from Negative, and reaffirmed its short-term and commercial paper ratings at A1+."
-        },
-        {
-          "date": "2026-12-08",
-          "category": "Orders Placed, Joint Ventures or Collaborations, Capacity Expansion or New Ventures",
-          "value_cr": null,
-          "headline": "1. Solar power purchase agreement 2. Solar power procurement and investment agreements 3. Captive solar power project 4. Termination of earlier solar power agreements",
-          "summary": "1. Ramkrishna Forgings signed a 25-year agreement to procure 20 MW of solar power from AMPIN C&I Power Forty-Two Private Limited. 2. Ramkrishna Forgings signed agreements with AMPIN and the SPV covering a captive solar power arrangement and investment in the power producer. 3. The company is investing in a newly incorporated SPV established to develop, construct, operate and maintain a solar power plant for captive generation. 4. Ramkrishna Forgings and AMPIN terminated the solar power agreements executed on 24 October 2024, including the PPA and SSSA involving AMPIN Energy C&I Fifteen Private Limited."
-        },
-        {
-          "date": "2026-12-08",
-          "category": "Orders Placed, Acquisitions, Debt Events",
-          "value_cr": null,
-          "headline": "1. Solar power purchase agreement 2. Acquisition of 45.78% stake in solar power SPV 3. Termination of previous solar power agreements",
-          "summary": "1. Ramkrishna Forgings signed a 25-year PPA to procure 20 MW of solar power from AMPIN C&I Power Forty-Two Private Limited. 2. The company agreed to invest Rs. 8.60 Crores in AMPIN C&I Power Forty-Two Private Limited for an initial 45.78% equity stake, with completion expected on or before April 2027. 3. Ramkrishna Forgings, AMPIN C&I Power Private Limited and AMPIN Energy C&I Fifteen Private Limited terminated the solar power agreements signed on 24 October 2024."
-        },
-        {
-          "date": "2026-11-25",
-          "category": "SAST",
-          "value_cr": null,
-          "headline": "Riddhi Portfolio Pvt Ltd & PACs: takeover-rule disclosure, Regulation 29(1)",
-          "summary": ""
         }
       ]
     },
@@ -612,18 +427,11 @@
       "industry": "Auto",
       "filings": [
         {
-          "date": "2026-12-07",
-          "category": "Joint Ventures or Collaborations",
+          "date": "2026-12-28",
+          "category": "Capacity Expansion or New Ventures",
           "value_cr": null,
-          "headline": "Technology licence agreement with Shanghai HEDA",
-          "summary": "Sharda Motor Industries signed a technology licence agreement with Shanghai HEDA to develop and manufacture lightweight automotive body and cockpit structures in India."
-        },
-        {
-          "date": "2026-11-20",
-          "category": "Earnings Call or Presentation",
-          "value_cr": null,
-          "headline": "Q2 FY27 earnings call transcript",
-          "summary": "Sharda Motor Industries filed the transcript of its Q2 FY27 earnings conference call held on November 13, 2026."
+          "headline": "Haridwar plant begins commercial production",
+          "summary": "Sharda Motor Industries commenced commercial production at its new plant in Haridwar on December 28, 2026."
         }
       ]
     },
@@ -640,24 +448,9 @@
       "scans": [
         "Turnaround Breaking Out"
       ],
-      "company": "Ideaforge Technology Limited",
-      "industry": "Defence",
-      "filings": [
-        {
-          "date": "2026-11-24",
-          "category": "Investor Meetings",
-          "value_cr": null,
-          "headline": "Investor conference scheduled",
-          "summary": "Company officials are scheduled to attend Antique's Aerospace & Defence Conference in Mumbai on November 30, 2026, for one-on-one and group meetings."
-        },
-        {
-          "date": "2026-11-20",
-          "category": "Investor Meetings",
-          "value_cr": null,
-          "headline": "Upcoming group investor meeting",
-          "summary": "Company officials are scheduled to attend a group meeting with investors and analysts at the Navi Mumbai plant on November 26, 2026."
-        }
-      ]
+      "company": "IDEAFORGE",
+      "industry": "NSE Equities",
+      "filings": []
     },
     {
       "ticker": "UNITEDPOLY",
@@ -672,29 +465,296 @@
       "scans": [
         "Smart Money + Breakout"
       ],
-      "company": "United Polyfab Gujarat Limited",
-      "industry": "Textiles",
+      "company": "UNITEDPOLY",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "UYFINCORP",
+      "mcap_cr": 566.0,
+      "stage": "S2",
+      "rs": 94,
+      "ret_1y": "+108.3%",
+      "sales_growth": "+215.4%",
+      "profit_growth": "+340.7%",
+      "since": "—",
+      "link": "https://thewrap.in/india-data/company/UYFINCORP",
+      "scans": [
+        "Quality at a Fair Price"
+      ],
+      "company": "UYFINCORP",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "NRAIL",
+      "mcap_cr": 1251.0,
+      "stage": "S3",
+      "rs": 93,
+      "ret_1y": "+49.0%",
+      "sales_growth": "+33.5%",
+      "profit_growth": "+350.6%",
+      "since": "2026-12-18",
+      "link": "https://thewrap.in/india-data/company/NRAIL",
+      "scans": [
+        "Smart Money + Breakout",
+        "Turnaround Breaking Out"
+      ],
+      "company": "N R Agarwal Industries Limited",
+      "industry": "Paper & Packaging",
       "filings": [
         {
-          "date": "2026-12-03",
+          "date": "2026-12-28",
           "category": "SAST",
           "value_cr": null,
-          "headline": "Gagan Nirmalkumar Mittal & PACs: takeover-rule disclosure, Regulation 29(2)",
+          "headline": "Rajendra Nagin Agarwal & Others bought 1,655 shares",
+          "summary": "Holding with persons acting together before: 1,26,78,338 shares (74.49%). After: 1,26,79,993 shares (74.5%). Mode: open market. Disclosed under Regulation 29(2) of the takeover rules."
+        },
+        {
+          "date": "2026-12-24",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Rajendra Nagin Agarwal & Others bought 22 shares",
+          "summary": "Holding with persons acting together before: 1,26,78,316 shares (74.49%). After: 1,26,78,338 shares (74.49%). Mode: open market. Disclosed under Regulation 29(2) of the takeover rules."
+        },
+        {
+          "date": "2026-12-23",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Rajendra Nagin Agarwal bought 6,153 shares",
+          "summary": "Holding with persons acting together before: 1,26,72,163 shares (74.45%). After: 1,26,78,316 shares (74.49%). Mode: open market. Disclosed under Regulation 29(2) of the takeover rules."
+        },
+        {
+          "date": "2026-12-22",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Rajendra Nagin Agarwal & Others: takeover-rule disclosure, Regulation 29(2)",
           "summary": ""
         },
         {
-          "date": "2026-12-03",
+          "date": "2026-12-18",
           "category": "SAST",
           "value_cr": null,
-          "headline": "Gagan Mittal & PACs: takeover-rule disclosure, Regulation 29(2)",
+          "headline": "Rajendra Nagin Agarwal & Others: takeover-rule disclosure, Regulation 29(2)",
           "summary": ""
-        },
+        }
+      ]
+    },
+    {
+      "ticker": "KALYANKJIL",
+      "mcap_cr": 74079.0,
+      "stage": "S2",
+      "rs": 93,
+      "ret_1y": "+47.2%",
+      "sales_growth": "+45.2%",
+      "profit_growth": "+72.0%",
+      "since": "2026-11-16",
+      "link": "https://thewrap.in/india-data/company/KALYANKJIL",
+      "scans": [
+        "Quality at a Fair Price"
+      ],
+      "company": "KALYANKJIL",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "ENGINERSIN",
+      "mcap_cr": 18753.0,
+      "stage": "S2",
+      "rs": 93,
+      "ret_1y": "+65.9%",
+      "sales_growth": "+6.0%",
+      "profit_growth": "+67.0%",
+      "since": "2026-11-09",
+      "link": "https://thewrap.in/india-data/company/ENGINERSIN",
+      "scans": [
+        "Quality at a Fair Price"
+      ],
+      "company": "ENGINERSIN",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "BLS",
+      "mcap_cr": 11383.0,
+      "stage": "S1",
+      "rs": 93,
+      "ret_1y": "-14.6%",
+      "sales_growth": "+28.7%",
+      "profit_growth": "+19.1%",
+      "since": "2026-12-11",
+      "link": "https://thewrap.in/india-data/company/BLS",
+      "scans": [
+        "Quality at a Fair Price"
+      ],
+      "company": "BLS International Services Limited",
+      "industry": "Services",
+      "filings": [
         {
-          "date": "2026-11-30",
+          "date": "2026-12-24",
           "category": "Fund Raising",
-          "value_cr": "32.52 (equity)",
-          "headline": "Preferential warrant conversion",
-          "summary": "The company allotted 2,29,51,550 equity shares to two promoters upon conversion of convertible equity warrants, completing a preferential equity raise."
+          "value_cr": null,
+          "headline": "Preferential warrant issue allottee revised",
+          "summary": "The company substituted Ms. Smita Somani for Alphagrow Avenues LLP as the proposed allottee of 4,13,000 warrants at Rs. 242 per warrant; the previously board-approved issue remains subject to shareholder and other approvals."
+        },
+        {
+          "date": "2026-12-22",
+          "category": "Fund Raising",
+          "value_cr": "975.00 (equity)",
+          "headline": "Preferential issue of warrants and OCDs",
+          "summary": "The board approved a preferential raise of up to ₹975 crore through warrants and optionally convertible debentures, subject to shareholder and other approvals; the promoter proposes to subscribe to warrants worth up to ₹160 crore."
+        },
+        {
+          "date": "2026-12-22",
+          "category": "Fund Raising",
+          "value_cr": "974.96 (equity and debt)",
+          "headline": "1. Preferential issue of convertible warrants 2. Preferential issue of optionally convertible debentures",
+          "summary": "1. The board approved a preferential issue of up to 2,66,39,019 fully convertible warrants at Rs. 242 per warrant, aggregating up to Rs. 644,66,42,598, subject to shareholder and other approvals; a promoter is among the proposed allottees. 2. The board approved a preferential issue of up to 1,36,48,855 unsecured, unlisted, redeemable optionally convertible debentures at Rs. 242 each, aggregating up to Rs. 330,30,22,910, subject to shareholder and other approvals."
+        }
+      ]
+    },
+    {
+      "ticker": "KOVAI",
+      "mcap_cr": 8090.0,
+      "stage": "S2",
+      "rs": 93,
+      "ret_1y": "+27.3%",
+      "sales_growth": "+16.7%",
+      "profit_growth": "+20.1%",
+      "since": "2026-12-07",
+      "link": "https://thewrap.in/india-data/company/KOVAI",
+      "scans": [
+        "Quality at a Fair Price"
+      ],
+      "company": "Kovai Medical Center & Hospital Limited",
+      "industry": "Healthcare",
+      "filings": [
+        {
+          "date": "2026-12-17",
+          "category": "Credit Rating",
+          "value_cr": null,
+          "headline": "CRISIL reaffirms bank facility ratings",
+          "summary": "CRISIL reaffirmed Kovai Medical Center & Hospital Limited’s long-term rating at CRISIL AA-/Stable and short-term rating at CRISIL A1+ for bank facilities rated at Rs. 900 Crore."
+        }
+      ]
+    },
+    {
+      "ticker": "ACI",
+      "mcap_cr": 6912.0,
+      "stage": "S4",
+      "rs": 93,
+      "ret_1y": "+6.9%",
+      "sales_growth": "+6.0%",
+      "profit_growth": "-42.3%",
+      "since": "2026-12-18",
+      "link": "https://thewrap.in/india-data/company/ACI",
+      "scans": [
+        "Smart Money + Breakout"
+      ],
+      "company": "ACI",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "LINCOLN",
+      "mcap_cr": 1317.0,
+      "stage": "S1",
+      "rs": 93,
+      "ret_1y": "+36.7%",
+      "sales_growth": "+14.2%",
+      "profit_growth": "+21.1%",
+      "since": "2026-12-23",
+      "link": "https://thewrap.in/india-data/company/LINCOLN",
+      "scans": [
+        "Smart Money + Breakout"
+      ],
+      "company": "Lincoln Pharmaceuticals Limited",
+      "industry": "Healthcare",
+      "filings": [
+        {
+          "date": "2026-12-28",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Munjal Mahendrabhai Patel & PACs: takeover-rule disclosure, Regulation 29(2)",
+          "summary": ""
+        },
+        {
+          "date": "2026-12-23",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Munjal Mahendrabhai Patel & PACs: takeover-rule disclosure, Regulation 29(2)",
+          "summary": ""
+        },
+        {
+          "date": "2026-12-19",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Munjal Mahendrabhai Patel: takeover-rule disclosure, Regulation 29(2)",
+          "summary": ""
+        },
+        {
+          "date": "2026-12-17",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Munjal Mahendrabhai Patel: takeover-rule disclosure, Regulation 29(2)",
+          "summary": ""
+        },
+        {
+          "date": "2026-12-15",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Munjal Mahendrabhai Patel & PACs: takeover-rule disclosure, Regulation 29(2)",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "ticker": "DBOL",
+      "mcap_cr": 1050.0,
+      "stage": "S2",
+      "rs": 93,
+      "ret_1y": "+109.9%",
+      "sales_growth": "not given",
+      "profit_growth": "turned to profit",
+      "since": "2026-11-27",
+      "link": "https://thewrap.in/india-data/company/DBOL",
+      "scans": [
+        "Turnaround Breaking Out"
+      ],
+      "company": "Dhampur Bio Organics Limited",
+      "industry": "Food & Agri",
+      "filings": [
+        {
+          "date": "2026-12-29",
+          "category": "Buyback",
+          "value_cr": null,
+          "headline": "Shareholder-approved open-market buyback",
+          "summary": "Shareholders approved a buyback of the company’s equity shares through the open-market route, for up to ₹50 crore at a maximum price of ₹200 per share; the offer is scheduled to open on January 1, 2027."
+        }
+      ]
+    },
+    {
+      "ticker": "MODIS",
+      "mcap_cr": 929.0,
+      "stage": "S2",
+      "rs": 93,
+      "ret_1y": "+38.8%",
+      "sales_growth": "+81.9%",
+      "profit_growth": "+93.2%",
+      "since": "2026-11-09",
+      "link": "https://thewrap.in/india-data/company/MODIS",
+      "scans": [
+        "Quality at a Fair Price"
+      ],
+      "company": "Modis Navnirman Limited",
+      "industry": "Real Estate & Infra",
+      "filings": [
+        {
+          "date": "2026-12-16",
+          "category": "Capacity Expansion or New Ventures, Business Updates",
+          "value_cr": null,
+          "headline": "1. Dahisar East redevelopment project added 2. Development pipeline crosses ₹1,000 crore GDV",
+          "summary": "1. Modis Navnirman added the Shatrunjay & Tirupati CHSL redevelopment project in Dahisar East, Mumbai, with approximately 8,801 sq. metres of plot area and estimated GDV of ₹350 crore. 2. The company reported that its development portfolio now comprises four redevelopment projects with aggregate estimated GDV of approximately ₹1,010 crore for FY 2026."
         }
       ]
     }
@@ -734,6 +794,13 @@
       "industry": "Textiles",
       "filings": [
         {
+          "date": "2026-12-28",
+          "category": "Mergers, Fund Raising",
+          "value_cr": null,
+          "headline": "1. Amalgamation with BRFL Textiles completed 2. Equity shares allotted under amalgamation",
+          "summary": "1. Gokaldas Exports allotted shares to BRFL Textiles shareholders pursuant to the effective amalgamation scheme. 2. The Company allotted 46,53,445 fully paid-up equity shares of Rs. 5 each to eligible BRFL Textiles shareholders under the Scheme."
+        },
+        {
           "date": "2026-12-20",
           "category": "Investor Meetings",
           "value_cr": null,
@@ -746,27 +813,6 @@
           "value_cr": null,
           "headline": "Investor meetings scheduled",
           "summary": "Gokaldas Exports scheduled virtual institutional investor and research analyst meetings for December 18, 2026."
-        },
-        {
-          "date": "2026-12-03",
-          "category": "Mergers",
-          "value_cr": null,
-          "headline": "NCLT sanctions amalgamation",
-          "summary": "The NCLT Mumbai Bench sanctioned the scheme of amalgamation of BRFL Textiles Private Limited with Gokaldas Exports Limited."
-        },
-        {
-          "date": "2026-12-01",
-          "category": "Investor Meetings",
-          "value_cr": null,
-          "headline": "Institutional investor meetings scheduled",
-          "summary": "Gokaldas Exports scheduled one-on-one physical meetings with institutional investors and research analysts in Mumbai on December 7 and 8, 2026."
-        },
-        {
-          "date": "2026-11-30",
-          "category": "Investor Meetings",
-          "value_cr": null,
-          "headline": "Institutional investor meeting scheduled",
-          "summary": "Gokaldas Exports scheduled a physical one-on-one meeting with Tata AIG General Insurance in Bengaluru on December 3, 2026."
         }
       ]
     },
@@ -806,20 +852,6 @@
           "value_cr": null,
           "headline": "Bandhan Mutual Fund: takeover-rule disclosure, Regulation 29(1)",
           "summary": ""
-        },
-        {
-          "date": "2026-12-08",
-          "category": "Investor Meetings",
-          "value_cr": null,
-          "headline": "Non-deal roadshow",
-          "summary": "Jubilant Pharmova’s management will meet analysts and investors in person at a non-deal roadshow in Mumbai on December 14 and 15, 2026."
-        },
-        {
-          "date": "2026-11-27",
-          "category": "Investor Meetings",
-          "value_cr": null,
-          "headline": "Virtual investor meetings",
-          "summary": "Jubilant Pharmova’s management is scheduled to hold virtual one-on-one meetings with Nippon India AMC and Bandhan AMC on December 3, 2026, organized by Nirmal Bang Institutional Equities."
         }
       ]
     },
@@ -852,13 +884,6 @@
           "value_cr": null,
           "headline": "Upcoming virtual group investor meeting",
           "summary": "Company officials are scheduled to meet investors and analysts in a virtual group meeting on December 18, 2026."
-        },
-        {
-          "date": "2026-11-20",
-          "category": "Earnings Call or Presentation",
-          "value_cr": null,
-          "headline": "Q2 and H1 FY27 earnings call transcript",
-          "summary": "The company filed the transcript of its Q2 and H1 FY27 earnings conference call held on November 16, 2026."
         }
       ]
     },
@@ -875,9 +900,24 @@
       "scans": [
         "New Stage 2"
       ],
-      "company": "XPROINDIA",
-      "industry": "NSE Equities",
-      "filings": []
+      "company": "XPRO India Limited",
+      "industry": "Capital Goods",
+      "filings": [
+        {
+          "date": "2026-12-28",
+          "category": "Leader and Promoter Change",
+          "value_cr": null,
+          "headline": "Managing director transition",
+          "summary": "C. Bhaskar will cease to be Managing Director effective December 31, 2026, and Girish Behal has been appointed Managing Director & Chief Executive Officer effective January 1, 2027."
+        },
+        {
+          "date": "2026-12-28",
+          "category": "Leader and Promoter Change",
+          "value_cr": null,
+          "headline": "Managing Director transition",
+          "summary": "C. Bhaskar will cease to be Managing Director effective December 31, 2026, and Girish Behal is appointed Managing Director and CEO effective January 1, 2027."
+        }
+      ]
     },
     {
       "ticker": "SOLARA",
@@ -892,45 +932,9 @@
       "scans": [
         "New Stage 2"
       ],
-      "company": "Solara Active Pharma Sciences Limited",
-      "industry": "Healthcare",
-      "filings": [
-        {
-          "date": "2026-12-11",
-          "category": "SAST",
-          "value_cr": null,
-          "headline": "Devicam Capital LLP: promoter share encumbrance disclosure, Regulation 31(1)",
-          "summary": ""
-        },
-        {
-          "date": "2026-12-08",
-          "category": "Investor Meetings",
-          "value_cr": null,
-          "headline": "DAM Capital Pharma & Healthcare Conference",
-          "summary": "Solara Active Pharma Sciences’ management is scheduled to participate in one-on-one and group investor meetings at DAM Capital’s Pharma & Healthcare Conference in Mumbai on December 11, 2026."
-        },
-        {
-          "date": "2026-12-08",
-          "category": "SAST",
-          "value_cr": null,
-          "headline": "Devicam Capital LLP: promoter share encumbrance disclosure, Regulation 31(1)",
-          "summary": ""
-        },
-        {
-          "date": "2026-12-07",
-          "category": "Rights Issue",
-          "value_cr": null,
-          "headline": "Rights issue call money received and shares converted",
-          "summary": "The company received applicable call monies and converted 33,793 partly paid-up rights equity shares into fully paid-up equity shares; listing and trading approvals remain to be obtained."
-        },
-        {
-          "date": "2026-11-25",
-          "category": "SAST",
-          "value_cr": null,
-          "headline": "Devicam Capital LLP: promoter share encumbrance disclosure, Regulation 31(1)",
-          "summary": ""
-        }
-      ]
+      "company": "SOLARA",
+      "industry": "NSE Equities",
+      "filings": []
     },
     {
       "ticker": "EIHOTEL",
@@ -945,31 +949,9 @@
       "scans": [
         "New Stage 2"
       ],
-      "company": "EIH Limited",
-      "industry": "Retail & Hospitality",
-      "filings": [
-        {
-          "date": "2026-12-08",
-          "category": "Capacity Expansion or New Ventures",
-          "value_cr": null,
-          "headline": "Wildflower Hall operating rights awarded",
-          "summary": "EIH Limited was declared the successful bidder to operate, manage and maintain Wildflower Hall Hotel in Shimla, with rights to vest after execution of the License Deed and completion of contractual formalities."
-        },
-        {
-          "date": "2026-12-08",
-          "category": "Government Incentives",
-          "value_cr": null,
-          "headline": "Capital subsidy sanctioned for Hotel Rajgarh Palace",
-          "summary": "The Madhya Pradesh Tourism Board sanctioned a capital subsidy of Rs. 80,48,61,238 for establishing Hotel Rajgarh Palace, Khajuraho, as a Heritage Hotel, payable in four instalments from FY 2026–27 to FY 2029–30 subject to conditions."
-        },
-        {
-          "date": "2026-11-20",
-          "category": "Earnings Call or Presentation",
-          "value_cr": null,
-          "headline": "Q2 FY27 results webinar transcript",
-          "summary": "EIH Limited filed the transcript of its Q2 FY27 results webinar held on November 16, 2026."
-        }
-      ]
+      "company": "EIHOTEL",
+      "industry": "NSE Equities",
+      "filings": []
     },
     {
       "ticker": "GSPCROP",
@@ -984,17 +966,9 @@
       "scans": [
         "New Stage 2"
       ],
-      "company": "GSP Crop Science Limited",
-      "industry": "Chemicals",
-      "filings": [
-        {
-          "date": "2026-11-20",
-          "category": "Earnings Call or Presentation",
-          "value_cr": null,
-          "headline": "Q2 and H1 FY27 earnings call transcript",
-          "summary": "GSP Crop Science filed the transcript of its Q2 and H1 FY27 post-results conference call held on November 16, 2026."
-        }
-      ]
+      "company": "GSPCROP",
+      "industry": "NSE Equities",
+      "filings": []
     },
     {
       "ticker": "ENDURANCE",
@@ -1096,17 +1070,9 @@
       "scans": [
         "Pullback to 40W Avg (S2)"
       ],
-      "company": "Delhivery Limited",
-      "industry": "Logistics",
-      "filings": [
-        {
-          "date": "2026-11-27",
-          "category": "Litigation and Arbitration",
-          "value_cr": null,
-          "headline": "Arbitration notice filed",
-          "summary": "Delhivery filed a notice of arbitration against British International Investment PLC, Eaglebay Investment Ltd. and PG Esmeralda Pte. Ltd. at SIAC to recover indemnity claims of Rs. 51.88 Crore related to its Ecom Express acquisition."
-        }
-      ]
+      "company": "DELHIVERY",
+      "industry": "NSE Equities",
+      "filings": []
     },
     {
       "ticker": "ENRIN",
@@ -1122,45 +1088,9 @@
         "New Stage 2",
         "Pullback to 40W Avg (S2)"
       ],
-      "company": "Siemens Energy India Limited",
-      "industry": "Power",
-      "filings": [
-        {
-          "date": "2026-12-10",
-          "category": "Investor Meetings",
-          "value_cr": null,
-          "headline": "Investor meeting with Jefferies",
-          "summary": "Company representatives are scheduled to attend an in-person group investor meeting organised by Jefferies India Private Limited in Mumbai on December 15, 2026."
-        },
-        {
-          "date": "2026-12-02",
-          "category": "Earnings Call or Presentation",
-          "value_cr": null,
-          "headline": "Q4 and FY26 earnings call transcript",
-          "summary": "The company filed the transcript of its Q4 and FY26 earnings call held on November 27, 2026."
-        },
-        {
-          "date": "2026-11-27",
-          "category": "Earnings Call or Presentation",
-          "value_cr": null,
-          "headline": "Analyst call recording",
-          "summary": "The company posted the audio recording of its analysts and institutional investors call held on November 27, 2026."
-        },
-        {
-          "date": "2026-11-25",
-          "category": "Business Updates",
-          "value_cr": null,
-          "headline": "FY2026 results press release",
-          "summary": "The company’s press release reported FY2026 revenue of INR 10,243 crore, up 30.9%, and profit after tax of INR 1,781 crore, up 61.9%."
-        },
-        {
-          "date": "2026-11-23",
-          "category": "Earnings Call or Presentation",
-          "value_cr": null,
-          "headline": "Analysts and investors call scheduled",
-          "summary": "Siemens Energy India scheduled an analysts and institutional investors call for November 27, 2026."
-        }
-      ]
+      "company": "ENRIN",
+      "industry": "NSE Equities",
+      "filings": []
     },
     {
       "ticker": "HDFCAMC",
@@ -1185,34 +1115,6 @@
           "value_cr": null,
           "headline": "Structured credit fund final close",
           "summary": "HDFC AMC announced the final close of HDFC AMC Structured Credit Fund – I with aggregate commitments of over ₹1,800 crore on November 30, 2026."
-        },
-        {
-          "date": "2026-12-09",
-          "category": "Investor Meetings",
-          "value_cr": null,
-          "headline": "Investor tour meeting scheduled",
-          "summary": "HDFC Asset Management Company representatives are scheduled to attend Citi’s 2026 India Financials Investor Tour in Mumbai on December 17, 2026."
-        },
-        {
-          "date": "2026-12-06",
-          "category": "Fund Raising",
-          "value_cr": null,
-          "headline": "HDFC AMC Select Opportunities Fund first close",
-          "summary": "HDFC AMC announced the first close of its Category II AIF with commitments of more than ₹1,800 crore, anchored by Temasek and joined by other investors."
-        },
-        {
-          "date": "2026-12-03",
-          "category": "Product Launches",
-          "value_cr": null,
-          "headline": "H-SIF Equity Ex-Top 100 Long-Short Fund launch",
-          "summary": "HDFC Mutual Fund announced the H-SIF Equity Ex-Top 100 Long-Short Fund, with its NFO scheduled from December 4 to December 18, 2026."
-        },
-        {
-          "date": "2026-11-30",
-          "category": "Investor Meetings",
-          "value_cr": null,
-          "headline": "Investor and analyst meetings scheduled",
-          "summary": "HDFC Asset Management Company scheduled an in-person meeting with Centrum Broking on December 8, 2026, and a virtual Goldman Sachs India Financials Corporate Day on December 16, 2026."
         }
       ]
     },
@@ -1252,20 +1154,6 @@
           "value_cr": null,
           "headline": "Upcoming investor and analyst conference call",
           "summary": "Narayana Hrudayalaya will host a conference call with investors and analysts on December 21, 2026, to discuss the December 18 board meeting outcome."
-        },
-        {
-          "date": "2026-12-02",
-          "category": "Mergers",
-          "value_cr": null,
-          "headline": "NCLT sanctions arrangement scheme",
-          "summary": "The NCLT Bengaluru Bench sanctioned the Scheme of Arrangement between subsidiary Meridian Medical Research & Hospital Limited and Narayana Hrudayalaya Limited; it will become effective after the certified order is filed with the Registrar of Companies."
-        },
-        {
-          "date": "2026-11-30",
-          "category": "Spin Offs, Capacity Expansion or New Ventures",
-          "value_cr": null,
-          "headline": "1. Scheme of arrangement effective 2. Clinical services business transferred",
-          "summary": "1. The scheme transferring NH Integrated Care Private Limited’s clinical services business to Narayana Hrudayalaya Limited became effective on November 30, 2026. 2. Narayana Hrudayalaya Limited received the clinical services undertaking comprising nine clinics in Bengaluru and one in Hosur under the effective scheme."
         }
       ]
     },
@@ -1286,39 +1174,11 @@
       "industry": "Textiles",
       "filings": [
         {
-          "date": "2026-12-11",
-          "category": "SAST",
+          "date": "2026-12-25",
+          "category": "Incidents",
           "value_cr": null,
-          "headline": "Authum Investment & Infrastructure Ltd: takeover-rule disclosure, Regulation 29(1)",
-          "summary": ""
-        },
-        {
-          "date": "2026-12-05",
-          "category": "Investor Meetings, Earnings Call or Presentation",
-          "value_cr": null,
-          "headline": "1. Upcoming virtual investor group meeting 2. Investor meeting presentation available",
-          "summary": "1. Cantabil Retail India will participate in Share India Securities’ virtual investor conference on December 8, 2026. 2. The company said a presentation for the investor meeting is available on its website."
-        },
-        {
-          "date": "2026-12-05",
-          "category": "Incidents, Regulator Actions and Insolvency",
-          "value_cr": null,
-          "headline": "1. Pollution board closure direction 2. Pollution board closure direction",
-          "summary": "1. Haryana State Pollution Control Board directed Cantabil Retail India Limited to close all manufacturing activities at its Bahadurgarh industrial plant over alleged pollution-control violations. 2. Haryana State Pollution Control Board issued a closure direction concerning alleged violations of the Water Act and Air Act."
-        },
-        {
-          "date": "2026-11-30",
-          "category": "Capacity Expansion or New Ventures, Business Updates",
-          "value_cr": null,
-          "headline": "1. 10 new showrooms opened 2. November showroom update",
-          "summary": "1. Cantabil Retail India Limited opened 10 new showrooms/shops at different locations in India during November 2026, bringing its total to 709. 2. The company reported opening 10 showrooms/shops in November 2026, with 709 showrooms/shops in total."
-        },
-        {
-          "date": "2026-11-19",
-          "category": "Earnings Call or Presentation",
-          "value_cr": null,
-          "headline": "Q2 and H1 FY27 earnings call transcript",
-          "summary": "The company filed the transcript of its Q2 and H1 FY27 earnings conference call held on November 16, 2026."
+          "headline": "Manufacturing facility operations permitted to recommence",
+          "summary": "Haryana State Pollution Control Board suspended or revoked the earlier closure directions, permitting Cantabil Retail India Limited to recommence operations at its Bahadurgarh manufacturing facility with immediate effect."
         }
       ]
     },
@@ -1405,31 +1265,9 @@
       "scans": [
         "Pullback to 40W Avg (S2)"
       ],
-      "company": "BGR Energy Systems Limited",
-      "industry": "Real Estate & Infra",
-      "filings": [
-        {
-          "date": "2026-12-07",
-          "category": "Order Wins",
-          "value_cr": "48.96",
-          "headline": "Orders from MEIL and NTPC",
-          "summary": "BGR Energy Systems received two domestic orders aggregating to ₹48.96 crore from MEIL and NTPC."
-        },
-        {
-          "date": "2026-12-05",
-          "category": "Litigation and Arbitration",
-          "value_cr": null,
-          "headline": "Recovery applications settled and disposed",
-          "summary": "DRT-I, Chennai disposed of five recovery applications against BGR Energy Systems as settled under the MRA, subject to compliance with its terms."
-        },
-        {
-          "date": "2026-11-25",
-          "category": "Regulator Actions and Insolvency",
-          "value_cr": null,
-          "headline": "Insolvency proceedings update",
-          "summary": "NCLAT directed the IBBI to address the request concerning CIRP withdrawal and instructed the resolution professional to take parallel steps toward the potential Section 12A route; the appeal is listed for 11 December 2026."
-        }
-      ]
+      "company": "BGRENERGY",
+      "industry": "NSE Equities",
+      "filings": []
     },
     {
       "ticker": "ARVSMART",
@@ -1444,17 +1282,1514 @@
       "scans": [
         "Pullback to 40W Avg (S2)"
       ],
-      "company": "Arvind SmartSpaces Limited",
+      "company": "ARVSMART",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "PGHL",
+      "mcap_cr": 9586.0,
+      "stage": "S2",
+      "rs": 79,
+      "ret_1y": "+2.4%",
+      "sales_growth": "+16.0%",
+      "profit_growth": "+23.8%",
+      "since": "2026-12-21",
+      "link": "https://thewrap.in/india-data/company/PGHL",
+      "scans": [
+        "Pullback to 40W Avg (S2)"
+      ],
+      "company": "PGHL",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "FRONTSP",
+      "mcap_cr": 1666.0,
+      "stage": "S2",
+      "rs": 79,
+      "ret_1y": "+8.9%",
+      "sales_growth": "+19.5%",
+      "profit_growth": "+26.3%",
+      "since": "2026-12-14",
+      "link": "https://thewrap.in/india-data/company/FRONTSP",
+      "scans": [
+        "Pullback to 40W Avg (S2)"
+      ],
+      "company": "FRONTSP",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "HCLTECH",
+      "mcap_cr": 378285.0,
+      "stage": "S2",
+      "rs": 78,
+      "ret_1y": "-16.8%",
+      "sales_growth": "+12.8%",
+      "profit_growth": "+7.9%",
+      "since": "2026-12-23",
+      "link": "https://thewrap.in/india-data/company/HCLTECH",
+      "scans": [
+        "Pullback to 40W Avg (S2)"
+      ],
+      "company": "HCL Technologies Limited",
+      "industry": "Technology",
+      "filings": [
+        {
+          "date": "2026-12-22",
+          "category": "Product Launches",
+          "value_cr": null,
+          "headline": "AMD AI Factory Hub launched",
+          "summary": "HCLTech launched an AMD AI Factory Hub in Chennai to help enterprises test and validate joint AI Factory solutions before deployment."
+        },
+        {
+          "date": "2026-12-21",
+          "category": "Order Wins",
+          "value_cr": null,
+          "headline": "Application managed services and AI-led SRE transformation",
+          "summary": "HCLTech expanded its partnership with a Sweden-based commercial vehicle manufacturer to provide application managed services and a multi-year AI-driven SRE transformation."
+        },
+        {
+          "date": "2026-12-15",
+          "category": "Joint Ventures or Collaborations",
+          "value_cr": null,
+          "headline": "BITS Pilani WILP partnership deepened",
+          "summary": "HCLTech and BITS Pilani WILP deepened their long-standing partnership by launching a new B.Tech program for scholars in HCLTech’s TechBee initiative."
+        }
+      ]
+    },
+    {
+      "ticker": "INDIGO",
+      "mcap_cr": 204933.0,
+      "stage": "S2",
+      "rs": 77,
+      "ret_1y": "+4.3%",
+      "sales_growth": "+12.7%",
+      "profit_growth": "turned to loss",
+      "since": "2026-12-24",
+      "link": "https://thewrap.in/india-data/company/INDIGO",
+      "scans": [
+        "Pullback to 40W Avg (S2)"
+      ],
+      "company": "InterGlobe Aviation Limited",
+      "industry": "Aviation",
+      "filings": [
+        {
+          "date": "2026-12-19",
+          "category": "Orders Placed, Capacity Expansion or New Ventures",
+          "value_cr": null,
+          "headline": "1. CFM engine and maintenance agreements approved 2. Dedicated MRO facility",
+          "summary": "1. The board approved execution of agreements with CFM for engine purchases, maintenance services and related matters. 2. The agreements with CFM include establishment of a dedicated maintenance, repair and overhaul facility for IndiGo’s fleet."
+        },
+        {
+          "date": "2026-12-14",
+          "category": "Incidents",
+          "value_cr": null,
+          "headline": "IT outage disrupted operations",
+          "summary": "A global Microsoft services outage temporarily disrupted IndiGo’s reservation and check-in systems, leading to some flight cancellations; systems have been restored and operations are stabilizing."
+        }
+      ]
+    },
+    {
+      "ticker": "PRIMESECU",
+      "mcap_cr": 1022.0,
+      "stage": "S2",
+      "rs": 77,
+      "ret_1y": "+3.0%",
+      "sales_growth": "+16.2%",
+      "profit_growth": "turned to loss",
+      "since": "2026-12-18",
+      "link": "https://thewrap.in/india-data/company/PRIMESECU",
+      "scans": [
+        "Pullback to 40W Avg (S2)"
+      ],
+      "company": "PRIMESECU",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "SKFINDUS",
+      "mcap_cr": 13507.0,
+      "stage": "S2",
+      "rs": 76,
+      "ret_1y": "+7.5%",
+      "sales_growth": "—",
+      "profit_growth": "—",
+      "since": "2026-12-21",
+      "link": "https://thewrap.in/india-data/company/SKFINDUS",
+      "scans": [
+        "New Stage 2",
+        "Pullback to 40W Avg (S2)"
+      ],
+      "company": "SKFINDUS",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "ULTRACEMCO",
+      "mcap_cr": 347633.0,
+      "stage": "S2",
+      "rs": 76,
+      "ret_1y": "+0.3%",
+      "sales_growth": "+17.8%",
+      "profit_growth": "+18.8%",
+      "since": "2026-12-09",
+      "link": "https://thewrap.in/india-data/company/ULTRACEMCO",
+      "scans": [
+        "Pullback to 40W Avg (S2)"
+      ],
+      "company": "UltraTech Cement Limited",
+      "industry": "Cement",
+      "filings": [
+        {
+          "date": "2026-12-16",
+          "category": "Capacity Expansion or New Ventures",
+          "value_cr": null,
+          "headline": "Incorporated port terminal subsidiary",
+          "summary": "UltraTech Cement incorporated wholly owned UTCL Portlink Private Limited to develop, establish, operate and maintain a cement storage bulk terminal, bagging plant and allied facilities at Syama Prasad Mookerjee Port, Kolkata."
+        },
+        {
+          "date": "2026-12-16",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Life Insurance Corporation of India: takeover-rule disclosure, Regulation 29(1)",
+          "summary": ""
+        },
+        {
+          "date": "2026-12-14",
+          "category": "Capacity Expansion or New Ventures",
+          "value_cr": null,
+          "headline": "Board approves 30 mtpa cement capacity expansion",
+          "summary": "UltraTech Cement approved capex of Rs. 13,779 crores to add 30 mtpa of grey cement capacity through greenfield and brownfield projects, commissioned in phases between FY29 and FY31."
+        },
+        {
+          "date": "2026-12-14",
+          "category": "Capacity Expansion or New Ventures",
+          "value_cr": null,
+          "headline": "Board approves 30 mtpa cement capacity expansion",
+          "summary": "UltraTech Cement approved an investment of Rs. 13,779 crores to add 30 mtpa of grey cement capacity through greenfield and brownfield projects, to be commissioned in phases between FY29 and FY31."
+        }
+      ]
+    },
+    {
+      "ticker": "JSWSTEEL",
+      "mcap_cr": 320208.0,
+      "stage": "S2",
+      "rs": 76,
+      "ret_1y": "+20.0%",
+      "sales_growth": "+14.1%",
+      "profit_growth": "+371.9%",
+      "since": "2026-12-21",
+      "link": "https://thewrap.in/india-data/company/JSWSTEEL",
+      "scans": [
+        "Pullback to 40W Avg (S2)"
+      ],
+      "company": "JSW Steel Limited",
+      "industry": "Steel",
+      "filings": [
+        {
+          "date": "2026-12-22",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Arti Jindal & PACs acquired 1,48,650 shares",
+          "summary": "Holding before: 10 shares. After: 1,48,660 shares. Mode: gift. Disclosed under Regulation 29(2) of the takeover rules."
+        },
+        {
+          "date": "2026-12-21",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Deepika Jindal & PACs: takeover-rule disclosure, Regulation 29(2)",
+          "summary": ""
+        },
+        {
+          "date": "2026-12-16",
+          "category": "Mergers",
+          "value_cr": null,
+          "headline": "Amalgamation scheme record date",
+          "summary": "The amalgamation of Piombino Steel Limited with JSW Steel Limited became effective on October 31, 2026, and December 29, 2026 was fixed as the record date for determining eligible Piombino Steel shareholders for the share allotment."
+        },
+        {
+          "date": "2026-12-11",
+          "category": "Investor Meetings",
+          "value_cr": null,
+          "headline": "Institutional investor meeting",
+          "summary": "JSW Steel scheduled a group meeting with institutional investors in Mumbai on 17 December 2026."
+        }
+      ]
+    },
+    {
+      "ticker": "GAIL",
+      "mcap_cr": 118753.0,
+      "stage": "S2",
+      "rs": 75,
+      "ret_1y": "+5.6%",
+      "sales_growth": "+10.4%",
+      "profit_growth": "+15.7%",
+      "since": "2026-12-24",
+      "link": "https://thewrap.in/india-data/company/GAIL",
+      "scans": [
+        "Early Entry Inside a Base",
+        "Pullback to 40W Avg (S2)"
+      ],
+      "company": "GAIL",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "PIDILITIND",
+      "mcap_cr": 160927.0,
+      "stage": "S2",
+      "rs": 73,
+      "ret_1y": "+9.3%",
+      "sales_growth": "+16.8%",
+      "profit_growth": "+20.6%",
+      "since": "2026-12-24",
+      "link": "https://thewrap.in/india-data/company/PIDILITIND",
+      "scans": [
+        "Early Entry Inside a Base",
+        "Pullback to 40W Avg (S2)"
+      ],
+      "company": "Pidilite Industries Limited",
+      "industry": "Paint & Adhesives",
+      "filings": [
+        {
+          "date": "2026-12-17",
+          "category": "Investor Meetings",
+          "value_cr": null,
+          "headline": "Analyst/investor meeting scheduled",
+          "summary": "Pidilite Industries scheduled a virtual meeting with Balyasny AM on 28 December 2026."
+        }
+      ]
+    }
+  ],
+  "volume_candidates": [
+    {
+      "ticker": "INOXWIND",
+      "mcap_cr": 9315.0,
+      "stage": "S4",
+      "rs": 20,
+      "ret_1y": "-57.4%",
+      "sales_growth": "+11.8%",
+      "profit_growth": "-38.1%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/INOXWIND",
+      "scans": [
+        "52W Volume High (6D)"
+      ],
+      "company": "INOXWIND",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "GRANDOAK",
+      "mcap_cr": 3546.0,
+      "stage": "S2",
+      "rs": 100,
+      "ret_1y": "+68.5%",
+      "sales_growth": "+343416.0%",
+      "profit_growth": "-95.1%",
+      "since": "2026-12-21",
+      "link": "https://thewrap.in/india-data/company/GRANDOAK",
+      "scans": [
+        "Explosive Volume Move"
+      ],
+      "company": "GRANDOAK",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "BAJAJHCARE",
+      "mcap_cr": 1633.0,
+      "stage": "S2",
+      "rs": 99,
+      "ret_1y": "+15.5%",
+      "sales_growth": "+14.2%",
+      "profit_growth": "-55.0%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/BAJAJHCARE",
+      "scans": [
+        "Explosive Volume Move"
+      ],
+      "company": "BAJAJHCARE",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "SYSTMTXC",
+      "mcap_cr": 1336.0,
+      "stage": "S1",
+      "rs": 98,
+      "ret_1y": "-35.7%",
+      "sales_growth": "+1.7%",
+      "profit_growth": "turned to loss",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/SYSTMTXC",
+      "scans": [
+        "Explosive Volume Move",
+        "Volume Spike Up Day"
+      ],
+      "company": "SYSTMTXC",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "GALAPREC",
+      "mcap_cr": 1942.0,
+      "stage": "S2",
+      "rs": 98,
+      "ret_1y": "+94.0%",
+      "sales_growth": "+30.2%",
+      "profit_growth": "+30.1%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/GALAPREC",
+      "scans": [
+        "Explosive Volume Move"
+      ],
+      "company": "Gala Precision Engineering Limited",
+      "industry": "Capital Goods",
+      "filings": [
+        {
+          "date": "2026-12-18",
+          "category": "Credit Rating",
+          "value_cr": null,
+          "headline": "Credit ratings reaffirmed and rated facilities enhanced",
+          "summary": "CRISIL reaffirmed Gala Precision Engineering’s A-/Stable long-term and A2+ short-term ratings and increased the rated bank loan facilities from Rs. 62 crore to Rs. 118 crore."
+        },
+        {
+          "date": "2026-12-16",
+          "category": "Credit Rating",
+          "value_cr": null,
+          "headline": "Credit ratings upgraded",
+          "summary": "Crisil Ratings upgraded Gala Precision Engineering’s long-term bank-facility rating to Crisil A-/Stable from Crisil BBB+/Positive and its short-term rating to Crisil A2+ from Crisil A2; Rs. 62 crore of facilities are rated."
+        }
+      ]
+    },
+    {
+      "ticker": "TECHD",
+      "mcap_cr": 559.0,
+      "stage": "S2",
+      "rs": 98,
+      "ret_1y": "+16.8%",
+      "sales_growth": "+106.2%",
+      "profit_growth": "+66.6%",
+      "since": "2026-12-23",
+      "link": "https://thewrap.in/india-data/company/TECHD",
+      "scans": [
+        "Explosive Volume Move"
+      ],
+      "company": "TechD Cybersecurity Limited",
+      "industry": "Technology",
+      "filings": [
+        {
+          "date": "2026-12-18",
+          "category": "Order Wins",
+          "value_cr": null,
+          "headline": "Orders received during 1–17 December 2026",
+          "summary": "TechD Cybersecurity received multiple customer purchase orders and confirmations during 1–17 December 2026, aggregating approximately INR 6,18,00,334 inclusive of applicable GST."
+        }
+      ]
+    },
+    {
+      "ticker": "COHANCE",
+      "mcap_cr": 22962.0,
+      "stage": "S1",
+      "rs": 97,
+      "ret_1y": "+11.7%",
+      "sales_growth": "+13.7%",
+      "profit_growth": "-80.9%",
+      "since": "2026-12-22",
+      "link": "https://thewrap.in/india-data/company/COHANCE",
+      "scans": [
+        "Explosive Volume Move"
+      ],
+      "company": "Cohance Lifesciences Limited",
+      "industry": "Healthcare",
+      "filings": [
+        {
+          "date": "2026-12-18",
+          "category": "USFDA or Pharma Regulators",
+          "value_cr": null,
+          "headline": "USFDA inspection classified OAI",
+          "summary": "The USFDA classified its inspection of Cohance Lifesciences’ API facility at Jaggaiahpet as Official Action Indicated (OAI); the facility continues manufacturing operations."
+        }
+      ]
+    },
+    {
+      "ticker": "CARRARO",
+      "mcap_cr": 3701.0,
+      "stage": "S2",
+      "rs": 96,
+      "ret_1y": "+22.7%",
+      "sales_growth": "+58.7%",
+      "profit_growth": "+61.1%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/CARRARO",
+      "scans": [
+        "Explosive Volume Move"
+      ],
+      "company": "CARRARO",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "HARSHA",
+      "mcap_cr": 4844.0,
+      "stage": "S2",
+      "rs": 95,
+      "ret_1y": "+41.5%",
+      "sales_growth": "+22.3%",
+      "profit_growth": "+65.4%",
+      "since": "2026-12-24",
+      "link": "https://thewrap.in/india-data/company/HARSHA",
+      "scans": [
+        "Explosive Volume Move",
+        "Volume Spike Up Day"
+      ],
+      "company": "HARSHA",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "AJAXENGG",
+      "mcap_cr": 8230.0,
+      "stage": "S2",
+      "rs": 95,
+      "ret_1y": "+21.6%",
+      "sales_growth": "-2.8%",
+      "profit_growth": "-4.5%",
+      "since": "2026-12-24",
+      "link": "https://thewrap.in/india-data/company/AJAXENGG",
+      "scans": [
+        "Explosive Volume Move"
+      ],
+      "company": "Ajax Engineering Limited",
+      "industry": "Capital Goods",
+      "filings": [
+        {
+          "date": "2026-12-29",
+          "category": "Earnings Call or Presentation",
+          "value_cr": null,
+          "headline": "Acquisition update call transcript",
+          "summary": "Ajax Engineering filed the transcript of its acquisition update call held on December 24, 2026, discussing its acquisition of Veerya Attachments Private Limited."
+        },
+        {
+          "date": "2026-12-24",
+          "category": "Earnings Call or Presentation",
+          "value_cr": null,
+          "headline": "Business update call recording",
+          "summary": "Ajax Engineering uploaded the audio recording of its business update call with analysts and investors held on December 24, 2026, to discuss the acquisition of Veerya Attachments Private Limited."
+        },
+        {
+          "date": "2026-12-21",
+          "category": "Acquisitions",
+          "value_cr": null,
+          "headline": "Completed acquisition of 85% of Veerya Attachments",
+          "summary": "Ajax Engineering completed the first tranche, acquiring 85% of Veerya Attachments Private Limited for INR 913,00,00,000; a further 15% is scheduled for a later closing."
+        },
+        {
+          "date": "2026-12-21",
+          "category": "Earnings Call or Presentation",
+          "value_cr": null,
+          "headline": "Upcoming business update call",
+          "summary": "Ajax Engineering will host a business update call on 24 December 2026 to discuss its acquisition of Veerya Attachments Private Limited."
+        },
+        {
+          "date": "2026-12-18",
+          "category": "Acquisitions, Earnings Call or Presentation",
+          "value_cr": null,
+          "headline": "1. Acquisition of Veerya Attachments 2. Acquisition update presentation",
+          "summary": "1. Ajax Engineering will acquire 100% of Veerya Attachments Private Limited in two all-cash tranches, with the first tranche covering 85% and the remaining 15% after the FY27 audit. 2. Ajax Engineering filed an investor presentation in December 2026 describing its proposed acquisition of Veerya Attachments."
+        }
+      ]
+    },
+    {
+      "ticker": "ZIMLAB",
+      "mcap_cr": 899.0,
+      "stage": "S2",
+      "rs": 94,
+      "ret_1y": "+144.2%",
+      "sales_growth": "+13.1%",
+      "profit_growth": "-68.5%",
+      "since": "2026-12-23",
+      "link": "https://thewrap.in/india-data/company/ZIMLAB",
+      "scans": [
+        "Explosive Volume Move"
+      ],
+      "company": "Zim Laboratories Limited",
+      "industry": "Healthcare",
+      "filings": [
+        {
+          "date": "2026-12-18",
+          "category": "Investor Meetings",
+          "value_cr": null,
+          "headline": "Analyst/investor group meeting",
+          "summary": "Zim Laboratories scheduled a virtual group meeting with investors and analysts for 23 December 2026."
+        }
+      ]
+    },
+    {
+      "ticker": "TPLPLASTEH",
+      "mcap_cr": 662.0,
+      "stage": "S2",
+      "rs": 94,
+      "ret_1y": "+27.8%",
+      "sales_growth": "+31.2%",
+      "profit_growth": "+21.3%",
+      "since": "2026-12-24",
+      "link": "https://thewrap.in/india-data/company/TPLPLASTEH",
+      "scans": [
+        "Explosive Volume Move"
+      ],
+      "company": "TPLPLASTEH",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "INDTONER",
+      "mcap_cr": 275.0,
+      "stage": "S4",
+      "rs": 93,
+      "ret_1y": "+5.2%",
+      "sales_growth": "+4.6%",
+      "profit_growth": "-2.5%",
+      "since": "2026-12-24",
+      "link": "https://thewrap.in/india-data/company/INDTONER",
+      "scans": [
+        "52W Volume High (6D)"
+      ],
+      "company": "INDTONER",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "RUSTOMJEE",
+      "mcap_cr": 5304.0,
+      "stage": "S4",
+      "rs": 92,
+      "ret_1y": "-20.2%",
+      "sales_growth": "+55.3%",
+      "profit_growth": "+113.2%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/RUSTOMJEE",
+      "scans": [
+        "Volume Spike Up Day"
+      ],
+      "company": "Keystone Realtors Limited",
       "industry": "Real Estate & Infra",
       "filings": [
         {
-          "date": "2026-12-03",
+          "date": "2026-12-23",
+          "category": "Acquisitions",
+          "value_cr": null,
+          "headline": "Acquired remaining stake in Luceat Realtors",
+          "summary": "Keystone Realtors acquired 42% of Luceat Realtors Private Limited for cash, making the existing subsidiary wholly owned."
+        },
+        {
+          "date": "2026-12-23",
+          "category": "Joint Ventures or Collaborations",
+          "value_cr": null,
+          "headline": "MoU with Marubeni Corporation",
+          "summary": "Keystone Realtors entered into a non-binding MoU with Japan’s Marubeni Corporation to explore identifying, evaluating, developing and investing in real estate projects across multiple asset classes."
+        },
+        {
+          "date": "2026-12-21",
+          "category": "Joint Ventures or Collaborations",
+          "value_cr": null,
+          "headline": "Non-binding MOU with Marubeni Corporation",
+          "summary": "Keystone Realtors entered into a non-binding MOU with Japan’s Marubeni Corporation to explore collaboration and jointly expand business activities in the Indian real estate market."
+        },
+        {
+          "date": "2026-12-18",
+          "category": "Fund Raising",
+          "value_cr": "405.00 (debt)",
+          "headline": "Board approves private placement of NCDs",
+          "summary": "Keystone Realtors approved raising up to Rs. 405 Crores through a private placement of listed, rated non-convertible debentures."
+        },
+        {
+          "date": "2026-12-15",
           "category": "Investor Meetings",
           "value_cr": null,
-          "headline": "Upcoming non-deal roadshow",
-          "summary": "Arvind SmartSpaces’ management is scheduled to hold an in-person, one-to-one non-deal roadshow in Mumbai on 9 December 2026."
+          "headline": "Investor meetings in Ahmedabad",
+          "summary": "Keystone Realtors scheduled one-on-one and group investor meetings in person in Ahmedabad on 22-12-2026."
         }
       ]
+    },
+    {
+      "ticker": "BBL",
+      "mcap_cr": 3105.0,
+      "stage": "S1",
+      "rs": 92,
+      "ret_1y": "+1.5%",
+      "sales_growth": "+26.4%",
+      "profit_growth": "-11.8%",
+      "since": "2026-12-24",
+      "link": "https://thewrap.in/india-data/company/BBL",
+      "scans": [
+        "Explosive Volume Move"
+      ],
+      "company": "BBL",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "ZOTA",
+      "mcap_cr": 4834.0,
+      "stage": "S2",
+      "rs": 89,
+      "ret_1y": "-9.2%",
+      "sales_growth": "+69.0%",
+      "profit_growth": "loss widened",
+      "since": "2026-12-24",
+      "link": "https://thewrap.in/india-data/company/ZOTA",
+      "scans": [
+        "Volume Spike Up Day"
+      ],
+      "company": "ZOTA",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "BMWVENTLTD",
+      "mcap_cr": 569.0,
+      "stage": "S1",
+      "rs": 89,
+      "ret_1y": "+11.9%",
+      "sales_growth": "+28.0%",
+      "profit_growth": "+27.3%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/BMWVENTLTD",
+      "scans": [
+        "Volume Spike Up Day"
+      ],
+      "company": "BMW Ventures Limited",
+      "industry": "Steel",
+      "filings": [
+        {
+          "date": "2026-12-21",
+          "category": "Mergers",
+          "value_cr": null,
+          "headline": "Amalgamation of promoter entities",
+          "summary": "The Regional Director approved the amalgamation of Ridhisidhi Fincon Private Limited into BMW Fin-Invest Private Limited, and the scheme was completed with 55,35,000 BMW Ventures shares transferred on December 18, 2026."
+        },
+        {
+          "date": "2026-12-21",
+          "category": "Leader and Promoter Change, Mergers",
+          "value_cr": null,
+          "headline": "1. Promoter status change 2. Amalgamation of promoter entities",
+          "summary": "1. Ridhisidhi Fincon Private Limited ceased to be a promoter of BMW Ventures Limited effective December 18, 2026, after its shares were transferred to another promoter entity pursuant to an amalgamation scheme. 2. Ridhisidhi Fincon Private Limited amalgamated with BMW Fin-Invest Private Limited under a scheme approved by the Regional Director, Eastern Region, on August 4, 2026."
+        }
+      ]
+    },
+    {
+      "ticker": "YESBANK",
+      "mcap_cr": 66544.0,
+      "stage": "S4",
+      "rs": 87,
+      "ret_1y": "-1.5%",
+      "sales_growth": "+4.8%",
+      "profit_growth": "+47.9%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/YESBANK",
+      "scans": [
+        "52W Volume High (6D)",
+        "Volume Spike Up Day"
+      ],
+      "company": "Yes Bank Limited",
+      "industry": "BFSI",
+      "filings": [
+        {
+          "date": "2026-12-18",
+          "category": "Investor Meetings",
+          "value_cr": null,
+          "headline": "Investor group meeting held",
+          "summary": "Yes Bank held a virtual group meeting with institutional investors on December 17, 2026, as part of the Goldman Sachs India Financials Virtual Corporate Day."
+        },
+        {
+          "date": "2026-12-17",
+          "category": "Investor Meetings",
+          "value_cr": null,
+          "headline": "Citi investor tour meeting held",
+          "summary": "Yes Bank held a physical group meeting in Mumbai on December 16, 2026, with institutional investors as part of Citi’s 2026 India Financials Investor Tour."
+        },
+        {
+          "date": "2026-12-14",
+          "category": "Investor Meetings",
+          "value_cr": null,
+          "headline": "Goldman Sachs virtual corporate day",
+          "summary": "Yes Bank scheduled a virtual group meeting for the Goldman Sachs India Financials Virtual Corporate Day 2026 on December 17, 2026."
+        },
+        {
+          "date": "2026-12-11",
+          "category": "Investor Meetings",
+          "value_cr": null,
+          "headline": "Citi investor tour meeting",
+          "summary": "YES Bank scheduled a physical group meeting in Mumbai with investors for Citi’s 2026 India Financials Investor Tour on December 16, 2026."
+        }
+      ]
+    },
+    {
+      "ticker": "TALBROAUTO",
+      "mcap_cr": 2723.0,
+      "stage": "S2",
+      "rs": 87,
+      "ret_1y": "+59.3%",
+      "sales_growth": "+15.1%",
+      "profit_growth": "+76.2%",
+      "since": "2026-12-24",
+      "link": "https://thewrap.in/india-data/company/TALBROAUTO",
+      "scans": [
+        "Explosive Volume Move",
+        "Volume Spike Up Day"
+      ],
+      "company": "Talbros Automotive Components Limited",
+      "industry": "Auto",
+      "filings": [
+        {
+          "date": "2026-12-22",
+          "category": "Acquisitions, Joint Ventures or Collaborations",
+          "value_cr": null,
+          "headline": "1. Proposed acquisition of Marelli’s MTCSPL stake 2. MoU for proposed MTCSPL stake acquisition",
+          "summary": "1. Talbros and its wholly owned subsidiary approved an MoU for the proposed acquisition of Marelli’s entire 50% stake in their joint venture MTCSPL for an aggregate consideration of EUR 15.22 million (approximately Rs. 150 crore), subject to definitive agreements, closing conditions and any required statutory approvals. 2. Talbros, Marelli and MTCSPL entered an MoU concerning the proposed acquisition of Marelli’s 50% MTCSPL shareholding; definitive agreements remain to be executed."
+        }
+      ]
+    },
+    {
+      "ticker": "TENNIND",
+      "mcap_cr": 21117.0,
+      "stage": "S1",
+      "rs": 87,
+      "ret_1y": "+1.3%",
+      "sales_growth": "+21.6%",
+      "profit_growth": "no comparable year-ago figure",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/TENNIND",
+      "scans": [
+        "Volume Spike Up Day"
+      ],
+      "company": "TENNIND",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "RPEL",
+      "mcap_cr": 9122.0,
+      "stage": "S2",
+      "rs": 87,
+      "ret_1y": "+109.6%",
+      "sales_growth": "+38.2%",
+      "profit_growth": "+55.0%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/RPEL",
+      "scans": [
+        "Explosive Volume Move"
+      ],
+      "company": "Raghav Productivity Enhancers Limited",
+      "industry": "Capital Goods",
+      "filings": [
+        {
+          "date": "2026-12-28",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Rashmi Kabra: takeover-rule disclosure, Regulation 29(2)",
+          "summary": ""
+        },
+        {
+          "date": "2026-12-28",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Rajesh Kabra: takeover-rule disclosure, Regulation 29(2)",
+          "summary": ""
+        },
+        {
+          "date": "2026-12-26",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Rashmi Kabra: takeover-rule disclosure, Regulation 29(2)",
+          "summary": ""
+        },
+        {
+          "date": "2026-12-26",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Savita Kabra: takeover-rule disclosure, Regulation 29(2)",
+          "summary": ""
+        },
+        {
+          "date": "2026-12-26",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Sanjay Kabra HUF: takeover-rule disclosure, Regulation 29(2)",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "ticker": "LUMAXIND",
+      "mcap_cr": 5666.0,
+      "stage": "S1",
+      "rs": 87,
+      "ret_1y": "+10.8%",
+      "sales_growth": "+28.8%",
+      "profit_growth": "+36.5%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/LUMAXIND",
+      "scans": [
+        "Volume Spike Up Day"
+      ],
+      "company": "LUMAXIND",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "KSCL",
+      "mcap_cr": 4054.0,
+      "stage": "S4",
+      "rs": 87,
+      "ret_1y": "-19.6%",
+      "sales_growth": "-2.8%",
+      "profit_growth": "-15.3%",
+      "since": "2026-12-24",
+      "link": "https://thewrap.in/india-data/company/KSCL",
+      "scans": [
+        "Volume Spike Up Day"
+      ],
+      "company": "Kaveri Seed Company Limited",
+      "industry": "Food & Agri",
+      "filings": [
+        {
+          "date": "2026-12-22",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Vamsheedhar Chennamaneni: notice of a proposed exempt share transfer, Regulation 10(5)",
+          "summary": ""
+        },
+        {
+          "date": "2026-12-22",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Chennamaneni Mithun Chand proposes to acquire 10,25,000 shares",
+          "summary": "Holding before: 7,96,560 shares (1.55%). After the proposed transfer: 18,21,560 shares (3.54%). Disclosed under Regulation 10(5) of the takeover rules."
+        },
+        {
+          "date": "2026-12-21",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Vamsheedhar Chennamaneni: notice of a proposed exempt share transfer, Regulation 10(5)",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "ticker": "TIPSMUSIC",
+      "mcap_cr": 9911.0,
+      "stage": "S2",
+      "rs": 85,
+      "ret_1y": "+46.0%",
+      "sales_growth": "+27.4%",
+      "profit_growth": "+30.6%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/TIPSMUSIC",
+      "scans": [
+        "Explosive Volume Move"
+      ],
+      "company": "Tips Music Limited",
+      "industry": "Media",
+      "filings": [
+        {
+          "date": "2026-12-15",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Takeover-rule disclosure, Regulation 29(2)",
+          "summary": ""
+        },
+        {
+          "date": "2026-12-15",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Kumar Sadhuram Taurani & PACs: takeover-rule disclosure, Regulation 29(2)",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "ticker": "SUPREME",
+      "mcap_cr": 128.0,
+      "stage": "S4",
+      "rs": 83,
+      "ret_1y": "-55.6%",
+      "sales_growth": "-59.9%",
+      "profit_growth": "-58.7%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/SUPREME",
+      "scans": [
+        "52W Volume High (6D)"
+      ],
+      "company": "Supreme Holdings & Hospitality (India) Limited",
+      "industry": "Real Estate & Infra",
+      "filings": [
+        {
+          "date": "2026-12-14",
+          "category": "Capacity Expansion or New Ventures",
+          "value_cr": null,
+          "headline": "Proposed Panvel mixed-use development",
+          "summary": "The company is progressing with plans to develop a proposed residential and retail project at Koproli, Panvel, with an estimated GDV of approximately ₹100 crore."
+        }
+      ]
+    },
+    {
+      "ticker": "VINATIORGA",
+      "mcap_cr": 12790.0,
+      "stage": "S4",
+      "rs": 82,
+      "ret_1y": "-22.4%",
+      "sales_growth": "+11.0%",
+      "profit_growth": "-5.5%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/VINATIORGA",
+      "scans": [
+        "52W Volume High (6D)",
+        "Volume Spike Up Day"
+      ],
+      "company": "VINATIORGA",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "SJVN",
+      "mcap_cr": 23748.0,
+      "stage": "S4",
+      "rs": 80,
+      "ret_1y": "-18.5%",
+      "sales_growth": "+98.9%",
+      "profit_growth": "+77.5%",
+      "since": "2026-12-22",
+      "link": "https://thewrap.in/india-data/company/SJVN",
+      "scans": [
+        "Explosive Volume Move"
+      ],
+      "company": "SJVN",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "JUBLINGREA",
+      "mcap_cr": 10220.0,
+      "stage": "S4",
+      "rs": 78,
+      "ret_1y": "-9.7%",
+      "sales_growth": "+15.4%",
+      "profit_growth": "+21.7%",
+      "since": "2026-12-24",
+      "link": "https://thewrap.in/india-data/company/JUBLINGREA",
+      "scans": [
+        "Explosive Volume Move"
+      ],
+      "company": "Jubilant Ingrevia Limited",
+      "industry": "Chemicals",
+      "filings": [
+        {
+          "date": "2026-12-24",
+          "category": "Fund Raising",
+          "value_cr": "100.00 (debt)",
+          "headline": "Commercial paper issued",
+          "summary": "Jubilant Ingrevia allotted commercial papers worth Rs. 100 Crores on December 24, 2026, with a tenure of 70 days."
+        },
+        {
+          "date": "2026-12-23",
+          "category": "Order Wins",
+          "value_cr": "~7,000.00",
+          "headline": "Specialty molecule manufacturing and supply agreement",
+          "summary": "Jubilant Ingrevia entered an exclusive 15-year agreement to contract-manufacture and supply a high-value specialty molecule to a global personal-care customer, with consideration based on revenue of more than ₹7,000 crore from supplies."
+        },
+        {
+          "date": "2026-12-22",
+          "category": "Order Wins",
+          "value_cr": "upto USD 58.5 Mn",
+          "headline": "Amendment to contract manufacturing agreement",
+          "summary": "Wholly owned subsidiary Jubilant Specialty Chemicals amended its existing contract manufacturing agreement with a customer, with payments of up to USD 58.5 million and expanded use of its multipurpose facility."
+        }
+      ]
+    },
+    {
+      "ticker": "RAMKY",
+      "mcap_cr": 2381.0,
+      "stage": "S4",
+      "rs": 77,
+      "ret_1y": "-40.5%",
+      "sales_growth": "+15.1%",
+      "profit_growth": "+25.3%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/RAMKY",
+      "scans": [
+        "Volume Spike Up Day"
+      ],
+      "company": "Ramky Infrastructure Limited",
+      "industry": "Real Estate & Infra",
+      "filings": [
+        {
+          "date": "2026-12-24",
+          "category": "Capacity Expansion or New Ventures",
+          "value_cr": null,
+          "headline": "PM MITRA textile park development",
+          "summary": "Ramky Infrastructure, through its wholly owned subsidiary UP Textile City Limited, entered into a concession agreement to develop and operate a 1,000-acre PM MITRA textile park in Lucknow, with estimated investment of ₹31,947 crore."
+        },
+        {
+          "date": "2026-12-24",
+          "category": "Capacity Expansion or New Ventures",
+          "value_cr": null,
+          "headline": "PM MITRA Park project concession",
+          "summary": "Ramky Infrastructure’s wholly owned subsidiary UP Textile City Limited executed a 50-year concession agreement to develop, operate and maintain the PM MITRA Mega Textile and Apparel Park in Lucknow, with construction planned for five years."
+        }
+      ]
+    },
+    {
+      "ticker": "JAGSNPHARM",
+      "mcap_cr": 1492.0,
+      "stage": "S4",
+      "rs": 77,
+      "ret_1y": "+14.8%",
+      "sales_growth": "+6.4%",
+      "profit_growth": "-26.6%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/JAGSNPHARM",
+      "scans": [
+        "Volume Spike Up Day"
+      ],
+      "company": "JAGSNPHARM",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "PANACEABIO",
+      "mcap_cr": 2244.0,
+      "stage": "S4",
+      "rs": 76,
+      "ret_1y": "-10.0%",
+      "sales_growth": "+19.4%",
+      "profit_growth": "turned to profit",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/PANACEABIO",
+      "scans": [
+        "Explosive Volume Move"
+      ],
+      "company": "Panacea Biotec Limited",
+      "industry": "Healthcare",
+      "filings": [
+        {
+          "date": "2026-12-24",
+          "category": "Order Wins",
+          "value_cr": "350.00 (US$37.68M)",
+          "headline": "UNICEF vaccine supply award",
+          "summary": "Panacea Biotec received a Letter of Award from UNICEF for a long-term arrangement to supply Easyfive-TT pentavalent vaccine from January 1, 2028 to December 31, 2030, valued at approximately US$37.68 million (approximately Rs.350 Crore)."
+        },
+        {
+          "date": "2026-12-18",
+          "category": "USFDA or Pharma Regulators",
+          "value_cr": null,
+          "headline": "USFDA inspection at Baddi facility",
+          "summary": "USFDA inspected the formulations facility of subsidiary Panacea Biotec Pharma Limited at Baddi from December 7 to 18, 2026, and issued Form 483 with seven procedural observations unrelated to data integrity."
+        }
+      ]
+    },
+    {
+      "ticker": "DIAMONDYD",
+      "mcap_cr": 2594.0,
+      "stage": "S1",
+      "rs": 75,
+      "ret_1y": "-7.7%",
+      "sales_growth": "+13.6%",
+      "profit_growth": "turned to profit",
+      "since": "2026-12-21",
+      "link": "https://thewrap.in/india-data/company/DIAMONDYD",
+      "scans": [
+        "Volume Spike Up Day"
+      ],
+      "company": "DIAMONDYD",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "YOGI",
+      "mcap_cr": 729.0,
+      "stage": "S1",
+      "rs": 74,
+      "ret_1y": "+1.3%",
+      "sales_growth": "no comparable year-ago figure",
+      "profit_growth": "no comparable year-ago figure",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/YOGI",
+      "scans": [
+        "Volume Spike Up Day"
+      ],
+      "company": "YOGI",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "AFFLE",
+      "mcap_cr": 21762.0,
+      "stage": "S4",
+      "rs": 72,
+      "ret_1y": "-13.3%",
+      "sales_growth": "+20.3%",
+      "profit_growth": "+18.5%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/AFFLE",
+      "scans": [
+        "Volume Spike Up Day"
+      ],
+      "company": "Affle 3i Limited",
+      "industry": "Technology",
+      "filings": [
+        {
+          "date": "2026-12-23",
+          "category": "Investor Meetings",
+          "value_cr": null,
+          "headline": "Analyst and investor meetings",
+          "summary": "Affle 3i Limited attended analyst/investor meetings with FYERS Asset Management and Meteora Capital on December 23, 2026."
+        },
+        {
+          "date": "2026-12-20",
+          "category": "Acquisitions",
+          "value_cr": null,
+          "headline": "Perion acquisition update",
+          "summary": "Affle 3i’s wholly owned step-down subsidiary remains party to the proposed acquisition of Perion Network Ltd.; a competing proposal was withdrawn, and the merger remains subject to shareholder and regulatory approvals."
+        },
+        {
+          "date": "2026-12-15",
+          "category": "Investor Meetings",
+          "value_cr": null,
+          "headline": "Analyst/investor meeting",
+          "summary": "Affle 3i Limited attended a one-on-one call with Narnolia Financial Services on December 15, 2026."
+        },
+        {
+          "date": "2026-12-12",
+          "category": "Acquisitions",
+          "value_cr": null,
+          "headline": "Perion acquisition update",
+          "summary": "Affle 3i’s wholly owned step-down subsidiary has a definitive agreement to acquire Perion, but Perion received a competing proposal and could terminate the agreement; no termination is reported."
+        }
+      ]
+    },
+    {
+      "ticker": "RMDRIP",
+      "mcap_cr": 852.0,
+      "stage": "S4",
+      "rs": 66,
+      "ret_1y": "-57.3%",
+      "sales_growth": "+29.6%",
+      "profit_growth": "-39.9%",
+      "since": "2026-12-24",
+      "link": "https://thewrap.in/india-data/company/RMDRIP",
+      "scans": [
+        "Explosive Volume Move"
+      ],
+      "company": "RMDRIP",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "IZMO",
+      "mcap_cr": 1200.0,
+      "stage": "S4",
+      "rs": 65,
+      "ret_1y": "-1.1%",
+      "sales_growth": "+27.6%",
+      "profit_growth": "+70.4%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/IZMO",
+      "scans": [
+        "52W Volume High (6D)",
+        "Volume Spike Up Day"
+      ],
+      "company": "IZMO Limited",
+      "industry": "Auto",
+      "filings": [
+        {
+          "date": "2026-12-28",
+          "category": "Order Wins, Business Updates",
+          "value_cr": null,
+          "headline": "1. Custom semiconductor packaging delivery 2. Infrared imaging packaging programme update",
+          "summary": "1. izmo Microsystems completed commercial delivery of custom semiconductor packages to an Indian infrared-camera manufacturer for defence and space applications. 2. The press release describes izmo Microsystems’ commercial delivery and semiconductor packaging work for infrared imaging, defence and space applications."
+        },
+        {
+          "date": "2026-12-22",
+          "category": "Investor Meetings",
+          "value_cr": null,
+          "headline": "Analysts and institutional investors group meeting",
+          "summary": "IZMO Limited’s management will participate in a virtual group knowledge session for analysts and institutional investors on 7 January 2027."
+        },
+        {
+          "date": "2026-12-14",
+          "category": "Business Updates, Capacity Expansion or New Ventures",
+          "value_cr": null,
+          "headline": "1. H1 FY27 operating performance 2. Bangalore semiconductor capacity expansion",
+          "summary": "1. The shareholder update reports H1 FY27 revenue of ₹131.73 crore, up 13%, operating EBITDA of ₹32.30 crore, up 39.3%, and profit after tax of ₹24.69 crore, up 33%. 2. izmo plans to expand its Bangalore operations, increase semiconductor manufacturing capacity and establish an optical transceiver manufacturing and testing line."
+        }
+      ]
+    },
+    {
+      "ticker": "WESTLIFE",
+      "mcap_cr": 9031.0,
+      "stage": "S3",
+      "rs": 63,
+      "ret_1y": "+6.5%",
+      "sales_growth": "+9.9%",
+      "profit_growth": "-94.8%",
+      "since": "2026-12-24",
+      "link": "https://thewrap.in/india-data/company/WESTLIFE",
+      "scans": [
+        "Volume Spike Up Day"
+      ],
+      "company": "WESTLIFE",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "WEWORK",
+      "mcap_cr": 9049.0,
+      "stage": "S2",
+      "rs": 61,
+      "ret_1y": "+8.7%",
+      "sales_growth": "+29.9%",
+      "profit_growth": "turned to profit",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/WEWORK",
+      "scans": [
+        "Volume Spike Up Day"
+      ],
+      "company": "WeWork India Management Limited",
+      "industry": "Real Estate & Infra",
+      "filings": [
+        {
+          "date": "2026-12-25",
+          "category": "Order Wins",
+          "value_cr": "464.20",
+          "headline": "Managed office contract from Amgen",
+          "summary": "WeWork India entered into a 31-month managed-office agreement with Amgen Technology Private Limited for approximately 3,13,633 square feet at Phoenix Equinox, Hyderabad, valued at ₹464.20 Crore excluding applicable taxes."
+        },
+        {
+          "date": "2026-12-24",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Catalyst Trusteeship Ltd: takeover-rule disclosure, Regulation 29(2)",
+          "summary": ""
+        },
+        {
+          "date": "2026-12-22",
+          "category": "Capacity Expansion or New Ventures",
+          "value_cr": null,
+          "headline": "Bengaluru coworking capacity addition",
+          "summary": "WeWork India entered into a lease deed for additional capacity in Bengaluru, adding approximately 2,874 desks with operations expected on or before the quarter ending June 2027."
+        },
+        {
+          "date": "2026-12-21",
+          "category": "Capacity Expansion or New Ventures",
+          "value_cr": null,
+          "headline": "Mumbai coworking capacity addition",
+          "summary": "WeWork India entered into a leave and license agreement in Mumbai for 79,471 square feet, adding approximately 1,035 desks with operations expected by the quarter ending June 2027."
+        },
+        {
+          "date": "2026-12-21",
+          "category": "Capacity Expansion or New Ventures",
+          "value_cr": null,
+          "headline": "Bengaluru coworking capacity addition",
+          "summary": "WeWork India entered into a lease deed for 27,332 square feet in Bengaluru, adding approximately 642 desks with an investment of approximately ₹15 crore, expected to be operational by the quarter ending June 2027."
+        }
+      ]
+    },
+    {
+      "ticker": "GODREJAGRO",
+      "mcap_cr": 11180.0,
+      "stage": "S4",
+      "rs": 56,
+      "ret_1y": "+2.8%",
+      "sales_growth": "+11.6%",
+      "profit_growth": "+7.2%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/GODREJAGRO",
+      "scans": [
+        "Volume Spike Up Day"
+      ],
+      "company": "GODREJAGRO",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "TBZ",
+      "mcap_cr": 3567.0,
+      "stage": "S3",
+      "rs": 55,
+      "ret_1y": "+226.6%",
+      "sales_growth": "+24.1%",
+      "profit_growth": "+110.4%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/TBZ",
+      "scans": [
+        "Volume Spike Up Day"
+      ],
+      "company": "TBZ",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "BONDADA",
+      "mcap_cr": 2875.0,
+      "stage": "S4",
+      "rs": 54,
+      "ret_1y": "-30.5%",
+      "sales_growth": "+31.8%",
+      "profit_growth": "no comparable year-ago figure",
+      "since": "2026-12-24",
+      "link": "https://thewrap.in/india-data/company/BONDADA",
+      "scans": [
+        "Explosive Volume Move",
+        "Volume Spike Up Day"
+      ],
+      "company": "Bondada Engineering Limited",
+      "industry": "Real Estate & Infra",
+      "filings": [
+        {
+          "date": "2026-12-29",
+          "category": "Order Wins",
+          "value_cr": "5,600.99",
+          "headline": "BharatNet Phase-III AWO in Gujarat",
+          "summary": "Bondada Engineering received, in consortium, an advance work order from Gujarat Fibre Grid Network Limited for the Gujarat Amended BharatNet Programme Phase-III, with a stated total value of ₹5,600.99 crore inclusive of GST."
+        },
+        {
+          "date": "2026-12-24",
+          "category": "Order Wins",
+          "value_cr": "5,600.99",
+          "headline": "BharatNet Phase-III work order in Gujarat",
+          "summary": "Bondada Engineering Limited, in consortium with another EPC partner, received an advance work order from Gujarat Fibre Grid Network Limited for the Gujarat Amended BharatNet Program Phase-III, with a total contract value of ₹5,600.99 Crores inclusive of applicable taxes."
+        },
+        {
+          "date": "2026-12-15",
+          "category": "Orders Placed",
+          "value_cr": null,
+          "headline": "Purchase orders awarded to Avudari Engineering",
+          "summary": "Bondada Engineering awarded turnkey EPC purchase orders worth approximately ₹81,60,00,000 to Avudari Engineering Limited on 11 December 2026."
+        },
+        {
+          "date": "2026-12-14",
+          "category": "Investor Meetings",
+          "value_cr": null,
+          "headline": "Upcoming group investor meeting",
+          "summary": "Bondada Engineering’s management will participate in a virtual group meeting on December 18, 2026."
+        }
+      ]
+    },
+    {
+      "ticker": "IPL",
+      "mcap_cr": 1363.0,
+      "stage": "S4",
+      "rs": 54,
+      "ret_1y": "-32.0%",
+      "sales_growth": "+2.9%",
+      "profit_growth": "-9.5%",
+      "since": "2026-12-24",
+      "link": "https://thewrap.in/india-data/company/IPL",
+      "scans": [
+        "Volume Spike Up Day"
+      ],
+      "company": "India Pesticides Limited",
+      "industry": "Chemicals",
+      "filings": [
+        {
+          "date": "2026-12-26",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Satya Prakash Gupta: takeover-rule disclosure, Regulation 29(1)",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "ticker": "IIRM",
+      "mcap_cr": 785.0,
+      "stage": "S4",
+      "rs": 53,
+      "ret_1y": "+30.0%",
+      "sales_growth": "+14.0%",
+      "profit_growth": "+33.9%",
+      "since": "2026-12-24",
+      "link": "https://thewrap.in/india-data/company/IIRM",
+      "scans": [
+        "Volume Spike Up Day"
+      ],
+      "company": "IIRM",
+      "industry": "NSE Equities",
+      "filings": []
+    },
+    {
+      "ticker": "SRM",
+      "mcap_cr": 896.0,
+      "stage": "S4",
+      "rs": 52,
+      "ret_1y": "-27.6%",
+      "sales_growth": "+61.9%",
+      "profit_growth": "+75.5%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/SRM",
+      "scans": [
+        "Volume Spike Up Day"
+      ],
+      "company": "SRM Contractors Limited",
+      "industry": "Real Estate & Infra",
+      "filings": [
+        {
+          "date": "2026-12-11",
+          "category": "SAST",
+          "value_cr": null,
+          "headline": "Sanjay Mehta & Others: takeover-rule disclosure, Regulation 29(2)",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "ticker": "OLECTRA",
+      "mcap_cr": 8334.0,
+      "stage": "S4",
+      "rs": 50,
+      "ret_1y": "-18.0%",
+      "sales_growth": "+30.6%",
+      "profit_growth": "+27.0%",
+      "since": "2026-12-28",
+      "link": "https://thewrap.in/india-data/company/OLECTRA",
+      "scans": [
+        "Explosive Volume Move",
+        "Volume Spike Up Day"
+      ],
+      "company": "Olectra Greentech Limited",
+      "industry": "Auto",
+      "filings": [
+        {
+          "date": "2026-12-26",
+          "category": "Order Wins",
+          "value_cr": "~800.00",
+          "headline": "BMTC electric bus award",
+          "summary": "Evey Trans Private Limited received a Letter of Award from BMTC for 700 electric buses, which Olectra will supply and maintain for approximately Rs. 800 Crores."
+        }
+      ]
+    },
+    {
+      "ticker": "BHARATRAS",
+      "mcap_cr": 1538.0,
+      "stage": "S4",
+      "rs": 41,
+      "ret_1y": "-59.8%",
+      "sales_growth": "+3.5%",
+      "profit_growth": "+5.3%",
+      "since": "2026-12-24",
+      "link": "https://thewrap.in/india-data/company/BHARATRAS",
+      "scans": [
+        "Explosive Volume Move",
+        "Volume Spike Up Day"
+      ],
+      "company": "BHARATRAS",
+      "industry": "NSE Equities",
+      "filings": []
     }
   ]
 }

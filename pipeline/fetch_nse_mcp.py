@@ -121,7 +121,8 @@ def fetch_nse_live_snapshot(
     needed_prefixes = sorted({sym[0] for sym in sym_to_yf if sym})
     raw_by_symbol: Dict[str, Dict[str, Any]] = {}
 
-    # 2. Fetch equity stocks by first-letter prefix (polite, low-request batching)
+    # 2. Fetch equity stocks by first-letter prefix (polite, low-request batching with circuit breaker)
+    consecutive_failures = 0
     for prefix in needed_prefixes:
         data = _mcp_tool_call(
             session,
@@ -131,16 +132,22 @@ def fetch_nse_live_snapshot(
         )
         req_id += 1
         if data:
+            consecutive_failures = 0
             stocks_list = data.get("stocks") or data.get("data") or []
             for item in stocks_list:
                 sym = str(item.get("symbol") or "").upper()
                 if sym in sym_to_yf:
                     raw_by_symbol[sym] = item
+        else:
+            consecutive_failures += 1
+            if consecutive_failures >= 3:
+                logger.warning("[NSE-MCP] Circuit breaker tripped after 3 failed prefix batches; skipping live overlay.")
+                return benchmark_quote, {}, nse_timestamp
         time.sleep(POLITE_DELAY_SECONDS)
 
-    # 3. Fallback single-symbol lookup for any ticker missed by prefix batching
+    # 3. Fallback single-symbol lookup only if prefix batching succeeded and <= 15 symbols missed
     missing_syms = [sym for sym in sym_to_yf if sym not in raw_by_symbol]
-    if missing_syms:
+    if missing_syms and len(missing_syms) <= 15:
         logger.info("[NSE-MCP] Fetching %d remaining symbols individually...", len(missing_syms))
         for sym in missing_syms:
             data = _mcp_tool_call(session, "cm_get_stock_quote", {"symbol": sym}, req_id=req_id)

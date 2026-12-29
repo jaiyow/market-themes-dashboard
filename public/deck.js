@@ -22,6 +22,7 @@
     dateBadge: document.getElementById("deck-date-badge"),
     modeGrid: document.getElementById("deck-mode-grid"),
     modeSlide: document.getElementById("deck-mode-slide"),
+    modeReport: document.getElementById("deck-mode-report"),
     toggleDeep: document.getElementById("deck-toggle-deep"),
     themeToggle: document.getElementById("deck-theme-toggle"),
     printBtn: document.getElementById("deck-print-btn"),
@@ -183,6 +184,117 @@
           <span class="tw-card-footer-brand">Built with TheWrap MCP<br/>thewrap.in</span>
         </div>
       </article>
+    `;
+  }
+
+  function renderPrimerCoverCard(article) {
+    const cov = article.cover || {};
+    const maxVal = Math.max(1, ...(cov.bars || []).map((b) => b.pct || 1));
+    const barsHtml = (cov.bars || [])
+      .map((b) => {
+        const w = Math.max(6, Math.round(((b.pct || 10) / maxVal) * 84));
+        return `
+          <button type="button" class="tw-cdmo-bar-row ${b.highlight ? "is-top" : ""}" data-jump-story="${escapeHtml(b.storyId || "")}" title="Jump to ${escapeHtml(b.name)}">
+            <span class="tw-cdmo-bar-name">${escapeHtml(b.name)}</span>
+            <span class="tw-cdmo-bar-track">
+              <span class="tw-cdmo-bar-fill" style="width:${w}%"></span>
+              <span class="tw-cdmo-bar-val">${escapeHtml(b.valueText)}</span>
+            </span>
+          </button>
+        `;
+      })
+      .join("");
+
+    return `
+      <article class="tw-cover-card" id="kb-cover-primer">
+        <div class="tw-cover-body">
+          <div class="tw-cover-topbar">
+            <span class="tw-brand-mark">${escapeHtml(cov.brand || "TheWrap")} 🌯</span>
+            <span class="tw-author-mono">${escapeHtml(cov.author || article.author || "Research Desk")}</span>
+          </div>
+          <h3 class="tw-cover-headline">${escapeHtml(cov.titleWhite || "")}<br/><span class="tw-blue">${escapeHtml(cov.titleBlue || "").replace(/\n/g, "<br/>")}</span></h3>
+          <p class="tw-cover-sub"><strong>${escapeHtml(cov.subtitleBold || "")}</strong> ${escapeHtml(cov.subtitleRest || "")}</p>
+          <div class="tw-cdmo-chart-title">${escapeHtml(cov.chartTitle || "")} <span style="opacity:0.65">(click any layer to jump)</span></div>
+          <div class="tw-cdmo-bars">${barsHtml}</div>
+        </div>
+        <div class="tw-cover-footer">
+          <div class="tw-cover-footer-sub" style="color:#475569">${escapeHtml(cov.footerLeft || "")}</div>
+          <div class="tw-cover-footer-right">${escapeHtml(cov.footerRight || "thewrap.in")}</div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderFullPrimerReport(article) {
+    const sections = article.fullReportSections || [];
+    if (!sections.length) {
+      return `<div class="wl-empty">No full report sections attached to this deck.</div>`;
+    }
+    const tocHtml = sections
+      .map(
+        (sec, i) =>
+          `<a class="primer-toc-chip" href="#primer-sec-${i + 1}">${i + 1}. ${escapeHtml(sec.shortTitle || sec.heading)}</a>`
+      )
+      .join("");
+
+    const secsHtml = sections
+      .map((sec, i) => {
+        const parasHtml = (sec.paragraphs || [])
+          .map((p) => `<p class="primer-p">${escapeHtml(p)}</p>`)
+          .join("");
+
+        const calloutHtml = sec.analogy
+          ? `<div class="primer-analogy-box"><div class="primer-analogy-lbl">GRADUATE MENTAL MODEL · PLAIN-ENGLISH ANALOGY</div><div class="primer-analogy-txt">${escapeHtml(sec.analogy)}</div></div>`
+          : "";
+
+        const bulletsHtml =
+          sec.bullets && sec.bullets.length
+            ? `<ul class="primer-ul">${sec.bullets
+                .map((b) => `<li><strong>${escapeHtml(b.lead)}</strong> ${escapeHtml(b.text)}</li>`)
+                .join("")}</ul>`
+            : "";
+
+        let tableHtml = "";
+        if (sec.table && sec.table.headers && sec.table.rows) {
+          const ths = sec.table.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("");
+          const trs = sec.table.rows
+            .map(
+              (row) =>
+                `<tr>${row.map((cell, ci) => `<td class="${ci === 0 ? "primer-td-strong" : ""}">${escapeHtml(cell)}</td>`).join("")}</tr>`
+            )
+            .join("");
+          tableHtml = `
+            <div class="primer-table-wrap">
+              ${sec.table.caption ? `<div class="primer-table-cap">${escapeHtml(sec.table.caption)}</div>` : ""}
+              <table class="primer-table">
+                <thead><tr>${ths}</tr></thead>
+                <tbody>${trs}</tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        return `
+          <section class="primer-sec-card" id="primer-sec-${i + 1}">
+            <div class="primer-sec-kicker mono">${escapeHtml(sec.kicker || `SECTION ${i + 1}`)}</div>
+            <h2 class="primer-sec-title">${escapeHtml(sec.heading)}</h2>
+            ${calloutHtml}
+            ${parasHtml}
+            ${bulletsHtml}
+            ${tableHtml}
+          </section>
+        `;
+      })
+      .join("");
+
+    return `
+      <div class="primer-report-wrap">
+        <nav class="primer-toc-bar" aria-label="Primer Table of Contents">
+          <span class="primer-toc-lbl mono">JUMP TO SECTION:</span>
+          ${tocHtml}
+        </nav>
+        ${secsHtml}
+      </div>
     `;
   }
 
@@ -385,8 +497,20 @@
 
     el.modeGrid.classList.toggle("active", state.viewMode === "grid");
     el.modeSlide.classList.toggle("active", state.viewMode === "slide");
+    if (el.modeReport) {
+      const hasReport = Boolean(article.fullReportSections && article.fullReportSections.length);
+      el.modeReport.classList.toggle("hidden", !hasReport);
+      el.modeReport.classList.toggle("active", state.viewMode === "report");
+    }
     el.toggleDeep.classList.toggle("active", state.showDeepDive);
     el.toggleDeep.textContent = state.showDeepDive ? "Detailed Notes: ON" : "Detailed Notes: OFF";
+
+    if (state.viewMode === "report" && article.fullReportSections?.length) {
+      renderFacetPills([]);
+      el.resultCount.textContent = `${article.fullReportSections.length} comprehensive chapters`;
+      el.content.innerHTML = renderFullPrimerReport(article);
+      return;
+    }
 
     const q = state.search.trim().toLowerCase();
     const facet = state.facet;
@@ -471,7 +595,8 @@
       return;
     }
 
-    if (article.type === "weekly_filings_deck") {
+    if (article.type === "weekly_filings_deck" || article.type === "primer_deck") {
+      const isPrimer = article.type === "primer_deck";
       const cats = Array.from(new Set((article.stories || []).map((s) => s.category)));
       renderFacetPills(cats);
 
@@ -501,11 +626,15 @@
         });
       }
 
-      el.resultCount.textContent = `${stories.length} filing briefs`;
+      el.resultCount.textContent = `${stories.length} ${isPrimer ? "primer modules" : "filing briefs"}`;
 
       const slides = [];
       if (!q && !facet) {
-        slides.push({ id: "cover", label: "Cover · 21–27 Dec 2026", html: renderWeeklyFilingsCoverCard(article) });
+        slides.push({
+          id: "cover",
+          label: isPrimer ? `Cover · ${article.tabLabel || "Industry Primer"}` : "Cover · 21–27 Dec 2026",
+          html: isPrimer ? renderPrimerCoverCard(article) : renderWeeklyFilingsCoverCard(article),
+        });
       }
       stories.forEach((st) => {
         slides.push({
@@ -520,7 +649,7 @@
       } else {
         el.content.innerHTML = slides.length
           ? `<div class="kb-deck-grid">${slides.map((s) => s.html).join("")}</div>`
-          : `<div class="wl-empty">No filing stories match "${escapeHtml(state.search || facet)}".</div>`;
+          : `<div class="wl-empty">No cards match "${escapeHtml(state.search || facet)}".</div>`;
       }
 
       el.content.querySelectorAll("[data-filter-cat]").forEach((tagBtn) => {
@@ -529,6 +658,29 @@
           state.facet = state.facet === cat ? "" : cat;
           state.slideIndex = 0;
           renderDeck();
+        });
+      });
+
+      el.content.querySelectorAll("[data-jump-story]").forEach((barBtn) => {
+        barBtn.addEventListener("click", () => {
+          const sid = barBtn.dataset.jumpStory;
+          if (!sid) return;
+          if (state.viewMode === "slide") {
+            const idx = slides.findIndex((s) => s.id === sid);
+            if (idx >= 0) {
+              state.slideIndex = idx;
+              renderDeck();
+            }
+          } else {
+            const target = document.getElementById(`filing-${sid}`);
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+              target.style.boxShadow = "0 0 0 3px #3b82f6, 0 18px 40px rgba(37,99,235,0.35)";
+              setTimeout(() => {
+                target.style.boxShadow = "";
+              }, 1600);
+            }
+          }
         });
       });
     }
@@ -624,6 +776,12 @@
     state.slideIndex = 0;
     renderDeck();
   });
+  if (el.modeReport) {
+    el.modeReport.addEventListener("click", () => {
+      state.viewMode = "report";
+      renderDeck();
+    });
+  }
   el.toggleDeep.addEventListener("click", () => {
     state.showDeepDive = !state.showDeepDive;
     renderDeck();

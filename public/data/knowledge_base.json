@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at": "2026-12-27",
+    "updated_at": "2026-12-29",
     "source": "Built with TheWrap MCP · thewrap.in",
     "disclaimer": "For education only, not a recommendation. All data is descriptive."
   },
@@ -11,6 +11,1842 @@
       "shortLabel": "Industry Primers",
       "description": "Deep-dive sector maps, supply-chain trackers, and company-to-product matrices built with TheWrap MCP.",
       "articles": [
+        {
+          "id": "cybersecurity-primer",
+          "type": "primer_deck",
+          "title": "Cybersecurity Primer",
+          "tabLabel": "Cybersecurity Primer",
+          "badge": "Cybersecurity Primer",
+          "date": "29 Dec 2026",
+          "author": "Institutional Research",
+          "summary": "Graduate-level & institutional primer covering US ($20.87B) and India (₹22,495+ Cr) cyber threat economics, the $240B→$373B+ vended vs. $2.0T addressable TAM gap, the 7 security layers, organic R&D vs. $130B+ M&A moats, US/India implementation channels, hardware/offline roots-of-trust, and how frontier AI labs are reshaping cyber defense.",
+          "collapsedSummary": "First-principles institutional & graduate-level primer on Global Cybersecurity (US & India): dissects real attack vectors & fraud quantum ($20.87B FBI IC3 losses, ₹22,495–22,845 Cr India I4C toll, Change Healthcare $3.09B hit, WazirX & Digital Arrests), Gartner's $240B→$373B+ vended trajectory vs. McKinsey's $2.0T true TAM, all 7 security layers in plain English, R&D/silicon compounders (FTNT, NET, RBRK, EMUDHRA) vs. $130B+ M&A platformizers (PANW+CyberArk, CRWD+ZS, GOOGL+Wiz, CSCO+Splunk), US & India system integrators/VADs, hardware & optical air-gaps (HSMs, FIDO2, Data Diodes, TEEs, Quantum-Safe Key Exchange), and frontier AI lab winners (Google DeepMind Big Sleep, Anthropic, Microsoft/OpenAI, Meta).",
+          "collapsedStats": [
+            {
+              "value": "$20.9B / ₹22.5k Cr",
+              "label": "Annual US & India Fraud"
+            },
+            {
+              "value": "$240B → $373B+",
+              "label": "Vended Spend (2026–30E)"
+            },
+            {
+              "value": "$1.5T – $2.0T",
+              "label": "McKinsey True Risk TAM"
+            },
+            {
+              "value": "7 Layers · 30+ Stocks",
+              "label": "US & India Stack Mapped"
+            }
+          ],
+          "collapsedHighlights": [
+            "US vs. India Threat & Fraud Quantum: US FBI IC3 losses hit $20.87B in 2025 (+26% YoY; $8.6B investment fraud, $3.05B BEC, $893M AI deepfake/voice scams) alongside Change Healthcare's $3.09B non-MFA Citrix ransomware shock and Salt Typhoon telecom espionage; India I4C losses sit at ₹22,495–22,845 Cr/yr (~75% fake stock/IPO apps, 8–9% 'Digital Arrest' video extortion from SE Asian compounds, ₹13,485 Cr+ lien-frozen via 1930) plus WazirX ($230M+), Star Health, and 8 listed Indian firms filing cyber incidents in 6 days (21–27 Dec 2026).",
+            "TAM & The 7 Security Layers (Plain-English Architecture): Vended spending ($239.8B in 2026 → $372.8B–$412B+ by 2030 at 12–14% CAGR; India 18–22% CAGR) is only ~12% penetrated against McKinsey's $2.0T risk TAM as AI agents push non-human-to-human identity ratios past 80:1. Covers Network/SASE ($40B), Endpoint/EDR ($24B), Identity/PAM ($28B), Cloud/CNAPP ($26B), SecOps/SIEM ($20B), Data/DSPM & Resilience ($18B), and Managed Services & Hardware Trust ($105B).",
+            "Moat Anatomy (R&D/Silicon vs. M&A Platformization) & Implementation: Contrasts organic single-architecture/silicon moats — Fortinet (FortiASIC, 33% GAAP OPM), Cloudflare (single-pass Anycast), Rubrik (data gravity), eMudhra (WebTrust Root CA) — against $130B+ in platform M&A: CrowdStrike+Zscaler ($43.9B Nov 2026), Google+Wiz ($32B Mar 2026), Cisco+Splunk ($28B), Palo Alto+CyberArk ($21.1B Feb 2026 + Terra Security Dec 2026), plus US/India integrators & VADs (ACN, BAH, LDOS, TCS, HCLTECH, INFY, BBOX, ESDS, IVALUE, TECHD).",
+            "Hardware/Offline Renaissance & Frontier AI Labs: Explains why physics beats code via Optical Data Diodes (one-way laser fiber, Owl, Valiant Comm), HSMs & Post-Quantum Key Exchange (Thales, VALIANT Dec 24 2026 PQC filing), FIDO2 YubiKeys, Confidential Computing TEEs (~25% CAGR, NVIDIA/AMD/Intel), and Offline LTO Tape. Evaluates DARPA AIxCC, DeepMind's 'Big Sleep' (first autonomous AI zero-day pre-emption, CVE-2025-6965), Anthropic Project Glasswing, and why Alphabet (GOOGL: Gemini + Wiz + Mandiant at 15.1x P/E) is best positioned among AI labs."
+          ],
+          "executiveBrief": {
+            "title": "Graduate Mental Model: Why 80% of Attacks 'Log In' Rather Than 'Break In' — and Where Economic Value Accrues",
+            "overview": "Forget Hollywood myths of hackers cracking AES-256 math. Over 80% of modern breaches enter using valid credentials, unpatched perimeter appliances, third-party SaaS links, or AI-cloned executive voices. Meanwhile, enterprises run 60–80 disconnected point tools with a 4.5-million-person global shortage of security engineers. As generative and agentic AI compress 'time-to-exploit' from weeks to minutes and multiply machine identities 50x–80x above human headcount, economic profits concentrate in four structural buckets: (1) Single-agent / single-OS R&D compounders and consolidated 3-pillar mega-platforms; (2) High-clearance federal & global SOC implementation engines; (3) Hardware & optical physics roots-of-trust that software bugs cannot bypass; and (4) Frontier AI labs owning both autonomous vulnerability-hunting models and enterprise cloud distribution.",
+            "themes": [
+              {
+                "name": "1. Asymmetric Fraud & Systemic Chokepoints",
+                "detail": "US losses reached $20.87B (IC3 2025) and India ₹22,495+ Cr (I4C), while one missing MFA setting on a Citrix portal at Change Healthcare cost UnitedHealth $3.09B and froze 50% of US medical claims."
+              },
+              {
+                "name": "2. 12% Penetrated $2.0T TAM + Regulatory Teeth",
+                "detail": "Gartner vended spend ($240B in 2026 → $373B–$412B+ by 2030) captures ~12% of McKinsey's $2T true TAM, enforced by SEC 4-day 8-K rules, EU NIS2/DORA, and India's DPDP Act (₹250 Cr fines) & SEBI CSCRF."
+              },
+              {
+                "name": "3. Organic Silicon/OS Moats vs. $130B+ M&A",
+                "detail": "Fortinet (33% OPM via FortiASIC) and Cloudflare build organically on one stack, whereas PANW ($21.1B CyberArk), GOOGL ($32B Wiz), CSCO ($28B Splunk), and CRWD ($43.9B Zscaler bid) buy category kings to win CISO consolidation."
+              },
+              {
+                "name": "4. Physics-Enforced Hardware & Autonomous AI Defenders",
+                "detail": "Optical data diodes, FIDO2 keys, TEEs (+25% CAGR), and PQC hardware (Valiant Comm, Thales) anchor physical trust, while Google DeepMind's Big Sleep (CVE-2025-6965) & DARPA AIxCC prove AI can out-patch attackers."
+              }
+            ]
+          },
+          "cover": {
+            "brand": "TheWrap",
+            "author": "Cybersecurity Primer",
+            "titleWhite": "Defending the",
+            "titleBlue": "AI & cloud\neconomy",
+            "subtitleBold": "7 layers, $240B vended spend ($2.0T risk TAM)",
+            "subtitleRest": "across US & India threats, R&D vs. M&A moats, hardware trust, and frontier AI labs.",
+            "chartTitle": "2026 Global Vended TAM by Architecture Layer (~$240B–$256B Stack)",
+            "footerLeft": "As of 29 Dec 2026. Switch to 'Full Primer Report' above for complete essay & tables.",
+            "footerRight": "thewrap.in",
+            "bars": [
+              {
+                "storyId": "layer-7-services-integrators",
+                "name": "L7: Managed Services & Hardware",
+                "valueText": "$105B",
+                "pct": 100,
+                "highlight": true
+              },
+              {
+                "storyId": "layers-1-2-network-endpoint",
+                "name": "L1: Network & SASE Edge",
+                "valueText": "$40B",
+                "pct": 44
+              },
+              {
+                "storyId": "layers-3-4-identity-cloud",
+                "name": "L3: Identity, PAM & PKI",
+                "valueText": "$28B",
+                "pct": 33
+              },
+              {
+                "storyId": "layers-3-4-identity-cloud",
+                "name": "L4: Cloud CNAPP & AppSec",
+                "valueText": "$26B",
+                "pct": 31
+              },
+              {
+                "storyId": "layers-1-2-network-endpoint",
+                "name": "L2: Endpoint & Workload EDR",
+                "valueText": "$24B",
+                "pct": 29
+              },
+              {
+                "storyId": "layers-5-6-secops-data",
+                "name": "L5: SecOps & Next-Gen SIEM",
+                "valueText": "$20B",
+                "pct": 25
+              },
+              {
+                "storyId": "layers-5-6-secops-data",
+                "name": "L6: Data DSPM & Resilience",
+                "valueText": "$18B",
+                "pct": 23
+              }
+            ]
+          },
+          "stories": [
+            {
+              "id": "us-threats-fraud-quantum",
+              "cardNumber": "1/16",
+              "category": "1. US & India Threats",
+              "tag": "Threat Landscape · United States",
+              "titleBlue": "US Cyber Fraud",
+              "titleDark": "hits $20.87B as one missing MFA costs $3.09B",
+              "mcap": "FBI IC3 & SEC Filings.",
+              "subtitle": "Social-engineered investment/BEC scams dominate dollar volume, while single supply-chain ransomware attacks paralyze entire national industries.",
+              "kpis": [
+                {
+                  "value": "$20.87B",
+                  "label": "2025 FBI IC3 losses (+26% YoY)"
+                },
+                {
+                  "value": "$893M",
+                  "label": "AI deepfake & voice-clone scams"
+                },
+                {
+                  "value": "$3.09B",
+                  "label": "Change Healthcare cost to UNH"
+                },
+                {
+                  "value": "190M",
+                  "label": "Americans' records exposed"
+                }
+              ],
+              "barsTitle": "US Annual Direct Losses by Vector (FBI IC3 2025)",
+              "bars": [
+                {
+                  "label": "Investment / Crypto",
+                  "valueText": "$8.60B",
+                  "pct": 100,
+                  "highlight": true
+                },
+                {
+                  "label": "Elder Fraud (>60y)",
+                  "valueText": "$7.70B",
+                  "pct": 89,
+                  "highlight": false
+                },
+                {
+                  "label": "Business Email (BEC)",
+                  "valueText": "$3.05B",
+                  "pct": 36,
+                  "highlight": false
+                },
+                {
+                  "label": "AI Deepfake / Voice",
+                  "valueText": "$0.89B",
+                  "pct": 14,
+                  "highlight": true
+                }
+              ],
+              "rows": [
+                {
+                  "label": "Plain-English rule",
+                  "text": "Hackers rarely 'crack encryption.' They buy stolen passwords or clone a CFO's voice to trick humans or walk through an unguarded login portal."
+                },
+                {
+                  "label": "Change Healthcare",
+                  "text": "ALPHV/BlackCat logged into one Citrix remote portal lacking MFA — freezing 50% of US medical claims, forcing $9B+ in emergency provider loans, and costing UnitedHealth $3.09B.",
+                  "highlight": true
+                },
+                {
+                  "label": "CDK & Snowflake",
+                  "text": "BlackSuit ransomware put 15,000 US auto dealers on pen-and-paper (~$1B+ impact); credential stuffing on non-MFA Snowflake tenants hit AT&T, Ticketmaster & Santander."
+                },
+                {
+                  "label": "AI Fraud inflection",
+                  "text": "2025 was the first year FBI IC3 formally tracked AI-enabled scams: 22,000+ complaints and $893M lost to real-time voice cloning and deepfake executive calls."
+                }
+              ],
+              "footer": "Sources: FBI IC3 2024 & 2025 Reports; UnitedHealth Group SEC 10-K. Education only.",
+              "deepDive": {
+                "whyItMatters": "US average corporate breach costs (~$9.36M–$10.2M per IBM) are double the global average because of class-action litigation, SEC 4-business-day Form 8-K materiality disclosures, and concentrated SaaS clearinghouses (Change Healthcare, CDK Global) where one single-point identity failure cascades across tens of thousands of businesses.",
+                "watchpoints": "Mandatory phishing-resistant MFA (FIDO2), Privileged Access Management (PAM), and immutable clean-room recovery have shifted from IT 'best practices' to board-level D&O insurance requirements."
+              }
+            },
+            {
+              "id": "india-threats-fraud-quantum",
+              "cardNumber": "2/16",
+              "category": "1. US & India Threats",
+              "tag": "Threat Landscape · India",
+              "titleBlue": "India's ₹22,500 Cr",
+              "titleDark": "fraud wave: 'Digital Arrests', APKs & WazirX",
+              "mcap": "MHA I4C, RBI & NSE/BSE.",
+              "subtitle": "Industrialized SE Asian scam compounds target retail investors on WhatsApp/UPI, while blind-signing & API leaks hit Indian exchanges and insurers.",
+              "kpis": [
+                {
+                  "value": "₹22,845 Cr",
+                  "label": "2024 I4C losses (₹22,495 Cr in '25)"
+                },
+                {
+                  "value": "75%–76%",
+                  "label": "share from fake stock/IPO apps"
+                },
+                {
+                  "value": "₹13,485 Cr+",
+                  "label": "defrauded funds lien-frozen (1930)"
+                },
+                {
+                  "value": "$230M+",
+                  "label": "WazirX multi-sig crypto heist"
+                }
+              ],
+              "barsTitle": "Share of Indian Financial Cyber Fraud Losses (I4C / MHA)",
+              "bars": [
+                {
+                  "label": "Fake Stock/IPO Apps",
+                  "valueText": "~75.5%",
+                  "pct": 100,
+                  "highlight": true
+                },
+                {
+                  "label": "UPI / APK / Card OTP",
+                  "valueText": "~16.0%",
+                  "pct": 24,
+                  "highlight": false
+                },
+                {
+                  "label": "'Digital Arrest' Calls",
+                  "valueText": "~8.5%",
+                  "pct": 14,
+                  "highlight": true
+                }
+              ],
+              "rows": [
+                {
+                  "label": "'Digital Arrest' scam",
+                  "text": "Criminals in fake CBI/ED/Customs studios hold citizens on Skype/WhatsApp video 'house arrest' for days, extorting ₹1,800–2,000+ Cr/yr into fast-dispersing mule bank accounts.",
+                  "highlight": true
+                },
+                {
+                  "label": "Cross-border factories",
+                  "text": "MHA/I4C intelligence traced 45%–50% of major financial frauds targeting Indians to industrial scam compounds in Cambodia, Myanmar, and Laos."
+                },
+                {
+                  "label": "WazirX & Star Health",
+                  "text": "DPRK's Lazarus Group drained $230M+ (₹2,000+ Cr) from WazirX via multi-sig hardware wallet 'blind signing'; Star Health saw 31M+ policyholders' medical/KYC data leaked via Telegram bots."
+                },
+                {
+                  "label": "State counter-punch",
+                  "text": "Helpline 1930 (CFCFRMS), I4C's centralized Suspect Registry, millions of blocked SIM/IMEIs, and RBI's MuleHunter.AI froze ₹13,485 Cr+ for victim restitution."
+                }
+              ],
+              "footer": "Sources: MHA / I4C / NCRP Disclosures, RBI & Statutory Incident Filings. Education only.",
+              "deepDive": {
+                "whyItMatters": "India's 15B+ monthly UPI transactions and 150M+ demat accounts created world-leading payment velocity—which fraudsters exploit via sideloaded Android .apk OTP-stealers and psychological coercion rather than breaking NPCI's core cryptography.",
+                "watchpoints": "Enforcement of India's DPDP Act (penalties up to ₹250 Cr per data breach), RBI MuleHunter.AI deployment across PSU/private banks, and SEBI CSCRF audits across brokers and AMCs."
+              }
+            },
+            {
+              "id": "state-espionage-dec2026-wave",
+              "cardNumber": "3/16",
+              "category": "1. US & India Threats",
+              "tag": "Critical Infra & Nation-State APTs",
+              "titleBlue": "Salt Typhoon",
+              "titleDark": "& India's 8-filing cyber week (21–27 Dec 2026)",
+              "mcap": "Telecom, BFSI & Grids.",
+              "subtitle": "Nation-state actors now pre-position silently inside telecom core routers and power grids without dropping a single traditional malware file.",
+              "kpis": [
+                {
+                  "value": "80+",
+                  "label": "countries hit by Salt Typhoon"
+                },
+                {
+                  "value": "8 Filings",
+                  "label": "Indian firms hit in 6 days (Dec '26)"
+                },
+                {
+                  "value": "15 Days",
+                  "label": "AIIMS Delhi ransomware outage"
+                },
+                {
+                  "value": "6 Hours",
+                  "label": "CERT-In mandatory reporting clock"
+                }
+              ],
+              "barsTitle": "Dec 21–27, 2026 Indian Exchange Cyber Filings by Sector",
+              "bars": [
+                {
+                  "label": "Banks (CSB, BOI, KVB, PSB)",
+                  "valueText": "4 Banks",
+                  "pct": 100,
+                  "highlight": true
+                },
+                {
+                  "label": "Manufacturing / Sugar / Text.",
+                  "valueText": "3 Firms",
+                  "pct": 75,
+                  "highlight": false
+                },
+                {
+                  "label": "Life Insurance (SBI Life)",
+                  "valueText": "1 Insurer",
+                  "pct": 25,
+                  "highlight": false
+                }
+              ],
+              "rows": [
+                {
+                  "label": "Salt Typhoon (US)",
+                  "text": "China-linked APT breached AT&T, Verizon & Lumen backbone routers, accessing court-authorized CALEA wiretap systems and senior US officials' metadata.",
+                  "highlight": true
+                },
+                {
+                  "label": "Volt Typhoon ('LOTL')",
+                  "text": "Uses 'Living-off-the-Land' — executing only native Windows admin tools inside US water/power utilities so legacy signature antivirus sees nothing."
+                },
+                {
+                  "label": "India's Dec '26 surge",
+                  "text": "Within just 6 days (21–27 Dec 2026), CSB Bank, Bank of India, Karur Vysya Bank, Punjab & Sind Bank, SBI Life, Shree Renuka Sugars (ransomware), Welspun & Steamhouse filed cyber events."
+                },
+                {
+                  "label": "Why disclosures jumped",
+                  "text": "SEBI Reg 30 materiality rules, RBI BFSI incident mandates, and CERT-In's 6-hour clock are forcing hidden breaches out into public filings."
+                }
+              ],
+              "footer": "Sources: CISA/FBI Joint Advisories; NSE/BSE Filings via TheWrap MCP (21–27 Dec 2026).",
+              "deepDive": {
+                "whyItMatters": "Living-off-the-Land (LOTL) espionage renders file-based antivirus obsolete; catching an intruder who logs in with a real domain-admin token requires continuous identity behavior analytics (UEBA), micro-segmentation, and hardware out-of-band isolation.",
+                "watchpoints": "Rising BFSI & industrial OT ransomware disclosures in India directly expand domestic order books for SOC operators, network-security integrators, and utility hardware OEMs."
+              }
+            },
+            {
+              "id": "tam-trajectory-2030",
+              "cardNumber": "4/16",
+              "category": "2. TAM & Growth Drivers",
+              "tag": "Market Sizing · 2024–2030E",
+              "titleBlue": "$240B Vended Spend",
+              "titleDark": "vs. McKinsey's $2.0 Trillion true risk TAM",
+              "mcap": "12%–14% Global CAGR | 18%–22% India CAGR.",
+              "subtitle": "Commercial cybersecurity spending is compounding ~3x faster than global GDP—yet penetrates barely ~12% of total enterprise digital risk.",
+              "kpis": [
+                {
+                  "value": "$239.8B",
+                  "label": "2026 Gartner vended spend"
+                },
+                {
+                  "value": "$372.8B+",
+                  "label": "2030E Gartner ($412B+ Morgan Stanley)"
+                },
+                {
+                  "value": "~12%",
+                  "label": "penetration of McKinsey's $2T TAM"
+                },
+                {
+                  "value": "$121.2B",
+                  "label": "2026 Security Software (>50% mix)"
+                }
+              ],
+              "barsTitle": "Global Vended Spend Trajectory (Gartner / Morgan Stanley)",
+              "bars": [
+                {
+                  "label": "2024 Actual",
+                  "valueText": "$193.4B",
+                  "pct": 47,
+                  "highlight": false
+                },
+                {
+                  "label": "2025 Vended",
+                  "valueText": "$213.0B",
+                  "pct": 52,
+                  "highlight": false
+                },
+                {
+                  "label": "2026 Vended",
+                  "valueText": "$239.8B",
+                  "pct": 58,
+                  "highlight": true
+                },
+                {
+                  "label": "2030E Gartner",
+                  "valueText": "$372.8B",
+                  "pct": 90,
+                  "highlight": false
+                },
+                {
+                  "label": "2030E Broad (OT+AI)",
+                  "valueText": "$412.0B+",
+                  "pct": 100,
+                  "highlight": true
+                }
+              ],
+              "rows": [
+                {
+                  "label": "Two TAMs explained",
+                  "text": "'Vended Market' ($240B) is actual invoices paid today. McKinsey's '$1.5T–$2.0T TAM' includes unpenetrated SMBs, unprotected OT factories, cloud APIs, and AI governance."
+                },
+                {
+                  "label": "Software leads mix",
+                  "text": "Gartner 2026 split: Security Software $121.2B (+14.4% YoY), Security Services $92.8B (+10.7%), and Network Security Appliances $25.8B (+11.0%).",
+                  "highlight": true
+                },
+                {
+                  "label": "India outperformance",
+                  "text": "India's domestic cyber market (~$5B+ expanding toward $10B–$12B+ by 2030) compounds at 18%–22% CAGR—1.6x global pace—on BFSI digitization, GCCs & DPDP compliance."
+                },
+                {
+                  "label": "Insurability floor",
+                  "text": "Cyber insurers now refuse coverage without active EDR, MFA, PAM, and air-gapped backups—making cyber spend non-discretionary even in recessions."
+                }
+              ],
+              "footer": "Sources: Gartner Information Security Forecast (2026); McKinsey; Morgan Stanley.",
+              "deepDive": {
+                "whyItMatters": "Unlike CRM or HR SaaS—which scale linearly with human employee headcount—cybersecurity TAM scales with data volume, cloud containers, connected IoT/OT sensors, and non-human AI agents, insulating it from white-collar seat compression.",
+                "watchpoints": "Monitor net-new ARR growth vs. IT budget share: cybersecurity is climbing from ~6% of enterprise IT budgets toward 10%–12%+ in regulated BFSI, healthcare, and defense verticals."
+              }
+            },
+            {
+              "id": "agentic-identity-regulation-drivers",
+              "cardNumber": "5/16",
+              "category": "2. TAM & Growth Drivers",
+              "tag": "Secular Multipliers · AI Agents & Law",
+              "titleBlue": "80:1 Machine Identities",
+              "titleDark": "& ₹250 Cr fines turn security into law",
+              "mcap": "Structural TAM Accelerators.",
+              "subtitle": "Autonomous AI agents with database/API write-access and personal CISO regulatory liability are unlocking the next leg of TAM expansion.",
+              "kpis": [
+                {
+                  "value": "45:1 → 80:1+",
+                  "label": "machine/agent vs. human identities"
+                },
+                {
+                  "value": "₹250 Cr",
+                  "label": "max breach penalty under India DPDP"
+                },
+                {
+                  "value": "4 Days",
+                  "label": "US SEC Form 8-K disclosure rule"
+                },
+                {
+                  "value": "2% Sales",
+                  "label": "EU NIS2 / DORA turnover fines"
+                }
+              ],
+              "barsTitle": "Identity & Workload Explosion Inside a Typical Enterprise",
+              "bars": [
+                {
+                  "label": "Human Employees",
+                  "valueText": "1x Base",
+                  "pct": 6,
+                  "highlight": false
+                },
+                {
+                  "label": "Service / API Keys Today",
+                  "valueText": "~50x",
+                  "pct": 55,
+                  "highlight": false
+                },
+                {
+                  "label": "With Autonomous AI Agents",
+                  "valueText": "100x–200x",
+                  "pct": 100,
+                  "highlight": true
+                }
+              ],
+              "rows": [
+                {
+                  "label": "The AI Agent problem",
+                  "text": "When an enterprise deploys thousands of AI agents that query databases, write code, and send emails autonomously, every agent is a privileged non-human identity that can be prompt-injected.",
+                  "highlight": true
+                },
+                {
+                  "label": "Fresh Dec '26 proof",
+                  "text": "SailPoint partnered with AWS on AI agent identity (Dec 1); Netskope launched local endpoint AI agent action controls (Dec 9); F5 bought Zenity for $700M (Dec 3)."
+                },
+                {
+                  "label": "India regulatory teeth",
+                  "text": "DPDP Act (₹250 Cr fines), SEBI CSCRF (brokers/AMCs/MIIs), RBI Digital Payment Security Controls, and CERT-In audits mandate round-the-clock SOCs."
+                },
+                {
+                  "label": "US & EU mandates",
+                  "text": "SEC 8-K 4-day disclosure, FDA Section 524B (medical device SBOMs), EU DORA (financial resilience), and EU Machinery/AI Act 2027 lifetime cyber duties."
+                }
+              ],
+              "footer": "Sources: SEC, SEBI, MeitY DPDP Act, EU DORA & Dec 2026 Filings via TheWrap MCP.",
+              "deepDive": {
+                "whyItMatters": "Seat-based SaaS fears AI replacing human workers, but identity governance (SAIL, OKTA, PANW/CyberArk) and runtime agent inspection (NTSK, CRWD, FFIV) re-price around machine tokens, API calls, and protected data workloads.",
+                "watchpoints": "Watch how fast enterprise identity vendors transition pricing from 'per human workforce seat' to 'per machine/agent identity & privileged session'."
+              }
+            },
+            {
+              "id": "layers-1-2-network-endpoint",
+              "cardNumber": "6/16",
+              "category": "3. The 7 Security Layers",
+              "tag": "Graduate Guide · Layers 1 & 2",
+              "titleBlue": "Layers 1 & 2:",
+              "titleDark": "Smart Cloud Tollbooths (SASE) & Device Black-Boxes (EDR)",
+              "mcap": "~$64B Combined 2026 TAM → ~$110B by 2030.",
+              "subtitle": "Plain-English analogy: Layer 1 controls the highways and customs gates; Layer 2 puts an autonomous flight-recorder & bodyguard inside every laptop and server.",
+              "kpis": [
+                {
+                  "value": "$38B–$42B",
+                  "label": "Layer 1: Network & SASE (2026)"
+                },
+                {
+                  "value": "18%–22%",
+                  "label": "SASE / Zero-Trust cloud CAGR"
+                },
+                {
+                  "value": "$22B–$26B",
+                  "label": "Layer 2: Endpoint & EDR (2026)"
+                },
+                {
+                  "value": "13%–15%",
+                  "label": "Endpoint / XDR secular CAGR"
+                }
+              ],
+              "barsTitle": "2026 → 2030E Layer TAM Expansion ($ Billions)",
+              "bars": [
+                {
+                  "label": "L1 Network/SASE '26",
+                  "valueText": "$40B",
+                  "pct": 59,
+                  "highlight": false
+                },
+                {
+                  "label": "L1 Network/SASE '30E",
+                  "valueText": "$68B",
+                  "pct": 100,
+                  "highlight": true
+                },
+                {
+                  "label": "L2 Endpoint/EDR '26",
+                  "valueText": "$24B",
+                  "pct": 35,
+                  "highlight": false
+                },
+                {
+                  "label": "L2 Endpoint/EDR '30E",
+                  "valueText": "$42B",
+                  "pct": 62,
+                  "highlight": true
+                }
+              ],
+              "rows": [
+                {
+                  "label": "Layer 1 (Simple terms)",
+                  "text": "Old VPNs dumped remote workers onto the whole corporate network. SASE/ZTNA uses cloud proxies in 300+ cities to connect a verified user ONLY to one specific app—never the whole network."
+                },
+                {
+                  "label": "Layer 1 Best Companies",
+                  "text": "Palo Alto (PANW $411B), Fortinet (FTNT $149B), Cloudflare (NET $141B), Zscaler (ZS $48B), F5 (FFIV $26B), Check Point (CHKP $19B), Akamai (AKAM $17B), Netskope (NTSK $17B).",
+                  "highlight": true
+                },
+                {
+                  "label": "Layer 2 (Simple terms)",
+                  "text": "Old antivirus checked 'Wanted Posters' of known bad files. EDR sits in the OS kernel watching live behavior ('Why did Word spawn hidden PowerShell stealing passwords?') and kills it in milliseconds."
+                },
+                {
+                  "label": "Layer 2 Best Companies",
+                  "text": "CrowdStrike (CRWD $267B), Microsoft Defender (MSFT), SentinelOne (S $12.1B, +132% 1Y), Palo Alto Cortex XDR; in India: Quick Heal / Seqrite (QUICKHEAL ₹1,267 Cr)."
+                }
+              ],
+              "footer": "Prices & market caps via TheWrap MCP as of 28 Dec 2026. Education only.",
+              "deepDive": {
+                "whyItMatters": "Network SASE and Endpoint EDR are the two foundational 'control points' of enterprise security—whoever owns the laptop agent (CRWD) and the inline traffic proxy (ZS/PANW/NET/FTNT) sees 90% of enterprise telemetry first.",
+                "watchpoints": "CrowdStrike's pending $43.9B all-stock acquisition of Zscaler (announced Nov 23, 2026) directly merges the #1 pure-play Layer-2 EDR sensor with the #1 pure-play Layer-1 Zero-Trust proxy."
+              }
+            },
+            {
+              "id": "layers-3-4-identity-cloud",
+              "cardNumber": "7/16",
+              "category": "3. The 7 Security Layers",
+              "tag": "Graduate Guide · Layers 3 & 4",
+              "titleBlue": "Layers 3 & 4:",
+              "titleDark": "Passport Vaults (IAM/PAM) & Cloud MRI Scanners (CNAPP)",
+              "mcap": "~$54B Combined 2026 TAM → ~$107B by 2030.",
+              "subtitle": "Plain-English analogy: Layer 3 guards biometric passports and time-locked nuclear keys; Layer 4 scans 10,000 cloud blueprints & APIs for open backdoors.",
+              "kpis": [
+                {
+                  "value": "$26B–$30B",
+                  "label": "Layer 3: Identity, PAM & PKI ('26)"
+                },
+                {
+                  "value": "14%–17%",
+                  "label": "Identity & PAM CAGR to $52B"
+                },
+                {
+                  "value": "$24B–$28B",
+                  "label": "Layer 4: Cloud CNAPP & AppSec"
+                },
+                {
+                  "value": "16%–20%",
+                  "label": "Cloud Security CAGR (fastest layer)"
+                }
+              ],
+              "barsTitle": "2026 → 2030E Layer TAM Expansion ($ Billions)",
+              "bars": [
+                {
+                  "label": "L3 Identity/PAM '26",
+                  "valueText": "$28B",
+                  "pct": 51,
+                  "highlight": false
+                },
+                {
+                  "label": "L3 Identity/PAM '30E",
+                  "valueText": "$52B",
+                  "pct": 95,
+                  "highlight": true
+                },
+                {
+                  "label": "L4 Cloud/CNAPP '26",
+                  "valueText": "$26B",
+                  "pct": 47,
+                  "highlight": false
+                },
+                {
+                  "label": "L4 Cloud/CNAPP '30E",
+                  "valueText": "$55B",
+                  "pct": 100,
+                  "highlight": true
+                }
+              ],
+              "rows": [
+                {
+                  "label": "Layer 3 (Simple terms)",
+                  "text": "IAM (Okta) checks employee logins; PAM (CyberArk) locks up 'admin root keys' with one-time auto-expiring sessions; IGA (SailPoint) audits permissions; PKI (eMudhra) issues cryptographic IDs."
+                },
+                {
+                  "label": "Layer 3 Best Companies",
+                  "text": "Okta (OKTA $40.4B, +161% 1Y), CyberArk (inside PANW), Microsoft Entra, SailPoint (SAIL $16.1B); India: eMudhra (EMUDHRA ₹4,888 Cr, +28.6% sales growth).",
+                  "highlight": true
+                },
+                {
+                  "label": "Layer 4 (Simple terms)",
+                  "text": "CNAPP (Wiz, Prisma) takes an agentless 'MRI graph' of AWS/Azure/GCP to spot toxic combos ('internet-exposed container + unpatched bug + admin key to customer DB') alongside API/VM scanners."
+                },
+                {
+                  "label": "Layer 4 Best Companies",
+                  "text": "Wiz ($32B inside GOOGL), Palo Alto Prisma, CrowdStrike Cloud, Datadog (DDOG $70B), Qualys (QLYS $8.5B, 34.4% OPM), Tenable (TENB $6.1B, +141% 1Y); India: TAC Infosec (TAC ₹645 Cr)."
+                }
+              ],
+              "footer": "Prices & market caps via TheWrap MCP as of 28 Dec 2026. Education only.",
+              "deepDive": {
+                "whyItMatters": "Identity (Layer 3) and Cloud CNAPP (Layer 4) were the #1 and #2 targets of record-breaking M&A in 2026—Google paid $32B cash for Wiz (Layer 4) and Palo Alto paid $21.1B ($25B announced) for CyberArk (Layer 3)—proving these two layers are indispensable to AI-era platforms.",
+                "watchpoints": "Watch Qualys (71.9% ROIC, 34.4% OPM) and Tenable (+140.5% 1Y) in Continuous Threat Exposure Management (CTEM) as enterprises prioritize patching only the 2% of bugs sitting on active attack paths."
+              }
+            },
+            {
+              "id": "layers-5-6-secops-data",
+              "cardNumber": "8/16",
+              "category": "3. The 7 Security Layers",
+              "tag": "Graduate Guide · Layers 5, 6 & 7",
+              "titleBlue": "Layers 5–7:",
+              "titleDark": "AI Radar Towers (SIEM), Data Time-Machines & 24/7 SWAT Teams",
+              "mcap": "~$143B Combined 2026 Spend → ~$224B+ by 2030.",
+              "subtitle": "Correlating billions of daily alerts in seconds (Layer 5), locking down sensitive files & air-gapped backups (Layer 6), and staffing global SOCs & silicon vaults (Layer 7).",
+              "kpis": [
+                {
+                  "value": "$18B–$22B",
+                  "label": "Layer 5: SecOps & Next-Gen SIEM"
+                },
+                {
+                  "value": "$16B–$20B",
+                  "label": "Layer 6: Data DSPM & Resilience"
+                },
+                {
+                  "value": "$92.8B",
+                  "label": "Layer 7a: Managed/Impl. Services"
+                },
+                {
+                  "value": "~$12B+",
+                  "label": "Layer 7b: Specialized Hardware Trust"
+                }
+              ],
+              "barsTitle": "2026 → 2030E Non-Perimeter Stack Expansion ($ Billions)",
+              "bars": [
+                {
+                  "label": "L5 SecOps/SIEM '30E",
+                  "valueText": "$36B",
+                  "pct": 48,
+                  "highlight": false
+                },
+                {
+                  "label": "L6 Data/Backup '30E",
+                  "valueText": "$38B",
+                  "pct": 51,
+                  "highlight": true
+                },
+                {
+                  "label": "L7 Services+HW '30E",
+                  "valueText": "$150B+",
+                  "pct": 100,
+                  "highlight": true
+                }
+              ],
+              "rows": [
+                {
+                  "label": "Layer 5: Autonomous SOC",
+                  "text": "Ingests billions of logs across Layers 1–4 into an AI data lake to spot real intruders and auto-revoke tokens in seconds. Leaders: Cisco/Splunk (CSCO), PANW XSIAM, CRWD LogScale, MSFT Sentinel, GOOGL SecOps."
+                },
+                {
+                  "label": "Layer 6: DSPM & Recovery",
+                  "text": "DSPM maps sensitive files so internal LLMs don't leak secrets; Immutable Backups act as an un-encryptable time machine if ransomware wins. Leaders: Rubrik (RBRK $30.1B, +38% sales), Varonis (VRNS $5.7B), Commvault (CVLT $7.7B).",
+                  "highlight": true
+                },
+                {
+                  "label": "Layer 7: Services & Silicon",
+                  "text": "Bridges the 4.5M global talent shortage via 24/7 MDR/SOCs & Zero-Trust integration (ACN, BAH, TCS, HCLTECH, INFY, BBOX, TECHD) anchored by hardware HSMs, FIDO2 keys & data diodes (Thales, Yubico, VALIANT)."
+                }
+              ],
+              "footer": "Sources: Gartner 2026 Segment Data & TheWrap MCP (28 Dec 2026). Education only.",
+              "deepDive": {
+                "whyItMatters": "Legacy SIEMs (QRadar, ArcSight, older Splunk deployments) charged punishing ingestion fees and required armies of human L1 analysts. AI-native SOC platforms (Cortex XSIAM, Falcon Next-Gen SIEM, Google SecOps) cut Mean-Time-to-Respond from days to minutes.",
+                "watchpoints": "Rubrik (+38.2% YoY sales growth, 79.8% gross margin) exemplifies why CISOs now treat 'clean-room cyber recovery' (Layer 6) as equal in priority to breach prevention."
+              }
+            },
+            {
+              "id": "moat-organic-rd-silicon",
+              "cardNumber": "9/16",
+              "category": "4. Moats: R&D vs. M&A",
+              "tag": "Moat Archetype A · Organic R&D & Silicon",
+              "titleBlue": "Organic R&D Moats:",
+              "titleDark": "Custom ASICs, Single-Pass Networks & Data Gravity",
+              "mcap": "FTNT · NET · RBRK · QLYS · EMUDHRA.",
+              "subtitle": "Companies that build every product from one unified internal codebase or custom chip avoid 'Franken-platform' bloat and earn superior unit economics.",
+              "kpis": [
+                {
+                  "value": "33.0%",
+                  "label": "Fortinet GAAP OPM (custom ASICs)"
+                },
+                {
+                  "value": "71.9%",
+                  "label": "Qualys ROIC (34.4% GAAP OPM)"
+                },
+                {
+                  "value": "+35.7%",
+                  "label": "Cloudflare YoY organic sales growth"
+                },
+                {
+                  "value": "+38.2%",
+                  "label": "Rubrik YoY sales (79.8% gross mgn)"
+                }
+              ],
+              "barsTitle": "GAAP Operating Margin Comparison: Organic R&D vs. M&A Roll-Ups",
+              "bars": [
+                {
+                  "label": "Qualys (Organic R&D)",
+                  "valueText": "34.4%",
+                  "pct": 100,
+                  "highlight": true
+                },
+                {
+                  "label": "Fortinet (Custom ASIC)",
+                  "valueText": "33.0%",
+                  "pct": 96,
+                  "highlight": true
+                },
+                {
+                  "label": "Check Point (Organic)",
+                  "valueText": "30.5%",
+                  "pct": 89,
+                  "highlight": false
+                },
+                {
+                  "label": "eMudhra (Root CA R&D)",
+                  "valueText": "23.4%",
+                  "pct": 68,
+                  "highlight": false
+                },
+                {
+                  "label": "Palo Alto (Post-M&A GAAP)",
+                  "valueText": "3.9%",
+                  "pct": 14,
+                  "highlight": false
+                }
+              ],
+              "rows": [
+                {
+                  "label": "Fortinet (FTNT $149B)",
+                  "text": "Spends decades designing proprietary FortiASIC chips + unified FortiOS, delivering 5x–30x packet-inspection throughput per watt and peer-leading 33.0% GAAP operating margins (+148.6% 1Y).",
+                  "highlight": true
+                },
+                {
+                  "label": "Cloudflare (NET $141B)",
+                  "text": "Every service (DDoS, WAF, Zero Trust, Workers AI) runs on one software stack across 330+ cities; seeing ~20% of web traffic creates an unmatched real-time threat flywheel."
+                },
+                {
+                  "label": "Rubrik (RBRK $30.1B)",
+                  "text": "Petabytes of immutable backup history create multi-year data-gravity switching costs—no CISO rips out their ransomware time-machine to save 10%."
+                },
+                {
+                  "label": "eMudhra (₹4,888 Cr)",
+                  "text": "Owns an Asian WebTrust-accredited Root Certificate Authority embedded natively in Microsoft/Apple/Mozilla browsers—a regulatory & cryptographic moat taking ~10 years to replicate."
+                }
+              ],
+              "footer": "Financials & margins via TheWrap MCP (TTM to Sep/Oct 2026). Education only.",
+              "deepDive": {
+                "whyItMatters": "Notice the stark GAAP operating margin divide in TheWrap MCP data: organic architecture compounders like Qualys (34.4% OPM), Fortinet (33.0% OPM), and Check Point (30.5% OPM) convert revenue cleanly into GAAP profit without massive M&A intangible amortization.",
+                "watchpoints": "Organic R&D leaders can still invest aggressively for growth (Cloudflare -14.1% OPM at +35.7% revenue growth; Rubrik -16.0% OPM at +38.2% growth), but their 72%–80% gross margins and single-codebase velocity give them clean long-term operating leverage."
+              }
+            },
+            {
+              "id": "moat-ma-platformization",
+              "cardNumber": "10/16",
+              "category": "4. Moats: R&D vs. M&A",
+              "tag": "Moat Archetype B · $130B+ M&A Consolidation",
+              "titleBlue": "$130B+ M&A Wave:",
+              "titleDark": "Buying category kings to win CISO platformization",
+              "mcap": "CRWD+ZS · GOOGL+Wiz · CSCO+Splunk · PANW+CyberArk.",
+              "subtitle": "With CISOs slashing 70 point-vendors down to 3–4 platforms, tech titans spent tens of billions in 2024–2026 buying proven leaders faster than R&D could build them.",
+              "kpis": [
+                {
+                  "value": "$43.9B",
+                  "label": "CRWD all-stock deal for Zscaler (Nov '26)"
+                },
+                {
+                  "value": "$32.0B",
+                  "label": "Google all-cash buy of Wiz (Mar '26)"
+                },
+                {
+                  "value": "$28.0B",
+                  "label": "Cisco cash buy of Splunk (Mar '24)"
+                },
+                {
+                  "value": "$21.1B",
+                  "label": "PANW closed buy of CyberArk (Feb '26)"
+                }
+              ],
+              "barsTitle": "Landmark Cybersecurity Mega-Acquisitions (2024–2026)",
+              "bars": [
+                {
+                  "label": "CrowdStrike + Zscaler",
+                  "valueText": "$43.9B",
+                  "pct": 100,
+                  "highlight": true
+                },
+                {
+                  "label": "Google + Wiz",
+                  "valueText": "$32.0B",
+                  "pct": 73,
+                  "highlight": true
+                },
+                {
+                  "label": "Cisco + Splunk",
+                  "valueText": "$28.0B",
+                  "pct": 64,
+                  "highlight": false
+                },
+                {
+                  "label": "Palo Alto + CyberArk",
+                  "valueText": "$21.1B",
+                  "pct": 48,
+                  "highlight": true
+                }
+              ],
+              "rows": [
+                {
+                  "label": "Palo Alto (PANW $411B)",
+                  "text": "Bought Demisto, Expanse, Bridgecrew, Talon, Dig, QRadar SaaS, closed CyberArk ($25B announced / $21.1B closed Feb '26) for Identity/PAM, and announced Terra Security (Dec 23, '26) for AI pentesting.",
+                  "highlight": true
+                },
+                {
+                  "label": "CrowdStrike (CRWD $267B)",
+                  "text": "Built an organic single-agent Endpoint/SIEM moat first, added AI AppSec bolt-ons (Pangea, Lakera), and on Nov 23, 2026 signed a $43.9B stock merger for Zscaler to own inline Zero-Trust networking."
+                },
+                {
+                  "label": "Google & Cisco",
+                  "text": "Google paired Wiz ($32B, Mar '26) + Mandiant ($5.4B) + Siemplify to challenge Microsoft in multicloud; Cisco fused Splunk ($28B) with network telemetry (+69.1% 1Y stock re-rating)."
+                },
+                {
+                  "label": "The 'Franken-stack' test",
+                  "text": "M&A creates a true moat ONLY when post-deal R&D rewrites acquired code onto one agent, one data lake, and one console—otherwise customers suffer multi-console bloat."
+                }
+              ],
+              "footer": "Sources: SEC Form 8-K & Form 425 Filings (2024–Dec 2026) & TheWrap MCP.",
+              "deepDive": {
+                "whyItMatters": "Speed-to-platform-completeness beat organic build times during the 2025–2026 AI agent land grab. Notice F5 ($25.6B Mcap) also joined on Dec 3, 2026, acquiring AI-agent security firm Zenity for ~$700M.",
+                "watchpoints": "Track antitrust clearance & integration execution on CrowdStrike/Zscaler ($43.9B), and watch Palo Alto's GAAP operating margin recovery (currently 3.9% post-CyberArk closing) as deal amortization rolls off."
+              }
+            },
+            {
+              "id": "us-implementation-integrators",
+              "cardNumber": "11/16",
+              "category": "5. US & India Integrators",
+              "tag": "Implementation Channel · United States",
+              "titleBlue": "US Integrators",
+              "titleDark": "capture ~40¢ of every cyber dollar across F500 & Pentagon",
+              "mcap": "ACN · BAH · LDOS · CACI · CDW.",
+              "subtitle": "Software licenses don't configure themselves: a 4.5M global cyber workforce deficit makes commercial GSIs, cleared DoD contractors & VARs indispensable.",
+              "kpis": [
+                {
+                  "value": "4.0M–4.8M",
+                  "label": "global cyber talent shortage"
+                },
+                {
+                  "value": "$152.7B",
+                  "label": "Accenture mcap (17.8x P/E, 29% ROIC)"
+                },
+                {
+                  "value": "+53.6%",
+                  "label": "Booz Allen 3M return (16.3x P/E)"
+                },
+                {
+                  "value": "11.6%",
+                  "label": "Leidos FCF yield (11.9x P/E)"
+                }
+              ],
+              "barsTitle": "US Cyber Integrator & Channel Valuations (Trailing P/E, TheWrap MCP)",
+              "bars": [
+                {
+                  "label": "CACI Intl ($15.6B)",
+                  "valueText": "28.8x P/E",
+                  "pct": 100,
+                  "highlight": false
+                },
+                {
+                  "label": "CDW Corp ($23.5B)",
+                  "valueText": "21.4x P/E",
+                  "pct": 74,
+                  "highlight": false
+                },
+                {
+                  "label": "Accenture ($152.7B)",
+                  "valueText": "17.8x P/E",
+                  "pct": 62,
+                  "highlight": true
+                },
+                {
+                  "label": "Booz Allen ($12.8B)",
+                  "valueText": "16.3x P/E",
+                  "pct": 57,
+                  "highlight": true
+                },
+                {
+                  "label": "Leidos ($16.9B)",
+                  "valueText": "11.9x P/E",
+                  "pct": 41,
+                  "highlight": true
+                }
+              ],
+              "rows": [
+                {
+                  "label": "Commercial F500 GSI",
+                  "text": "Accenture Security (ACN, 15.9% OPM) architects multi-year Zero-Trust overhauls, post-breach cleanups, and 24/7 MDR across Global 2000 banks, healthcare & energy."
+                },
+                {
+                  "label": "Federal & DoD Moat",
+                  "text": "Booz Allen Hamilton (BAH, 70% ROE), Leidos (LDOS), and CACI hold Top-Secret/SCI workforce clearances that software vendors cannot replicate for NSA, Cyber Command & Pentagon Zero-Trust.",
+                  "highlight": true
+                },
+                {
+                  "label": "Mid-Market & Gov VAR",
+                  "text": "CDW ($23.5B Mcap, +35.1% 1Y; launched AI Control Plane Nov 2026), Arrow (ARW), and Ingram Micro (INGM) bundle and deploy multi-vendor stacks for US hospitals, schools & mid-market."
+                },
+                {
+                  "label": "Valuation contrast",
+                  "text": "While pure-play US cyber software trades at 15x–50x Sales, cash-generative US cyber integrators trade at 1.0x–2.0x Sales and 12x–21x Earnings with 4%–11.6% FCF yields."
+                }
+              ],
+              "footer": "Prices, multiples & FCF yields via TheWrap MCP as of 28 Dec 2026.",
+              "deepDive": {
+                "whyItMatters": "Every major M&A platform migration (e.g., ripping out legacy QRadar for PANW XSIAM, or deploying Wiz + CyberArk across 50 subsidiaries) requires 6–18 months of systems-integration labor.",
+                "watchpoints": "US federal defense cyber budgets remain bipartisan priorities amid Salt Typhoon and Volt Typhoon critical-infrastructure disclosures, supporting BAH, CACI, and LDOS backlog conversion."
+              }
+            },
+            {
+              "id": "layer-7-services-integrators",
+              "cardNumber": "12/16",
+              "category": "5. US & India Integrators",
+              "tag": "Implementation Channel · India",
+              "titleBlue": "India's Dual Engine:",
+              "titleDark": "Fortune 500 SOC Factory + Domestic DPDP & VAD Boom",
+              "mcap": "TCS · INFY · HCLTECH · BBOX · IVALUE · TECHD.",
+              "subtitle": "India runs global 24/7 Cyber Fusion Centers for Western multinationals while wiring domestic banks, smart cities & enterprises for RBI/SEBI/DPDP compliance.",
+              "kpis": [
+                {
+                  "value": "13.8x–19.8x",
+                  "label": "Tier-1 IT P/E (4.3%–4.7% div yield)"
+                },
+                {
+                  "value": "+80.4%",
+                  "label": "Black Box 1Y return (₹17,654 Cr)"
+                },
+                {
+                  "value": "+44.8%",
+                  "label": "iValue Info 3M return (16.9x P/E)"
+                },
+                {
+                  "value": "+106.2%",
+                  "label": "TechD Cyber TTM sales growth (31% OPM)"
+                }
+              ],
+              "barsTitle": "India Cyber Ecosystem Revenue Growth (TTM / FY26, TheWrap MCP)",
+              "bars": [
+                {
+                  "label": "TechD Cyber (SOC/OT)",
+                  "valueText": "+106.2%",
+                  "pct": 100,
+                  "highlight": true
+                },
+                {
+                  "label": "Kratikal (VAPT/AI)",
+                  "valueText": "+76.1%",
+                  "pct": 72,
+                  "highlight": false
+                },
+                {
+                  "label": "TAC Infosec (AppSec)",
+                  "valueText": "+55.2%",
+                  "pct": 52,
+                  "highlight": false
+                },
+                {
+                  "label": "ESDS (Sovereign Cloud)",
+                  "valueText": "+30.7%",
+                  "pct": 29,
+                  "highlight": true
+                },
+                {
+                  "label": "iValue Info (Cyber VAD)",
+                  "valueText": "+9.8% 3Y",
+                  "pct": 14,
+                  "highlight": true
+                }
+              ],
+              "rows": [
+                {
+                  "label": "Global SOC Titans",
+                  "text": "TCS (₹9.02L Cr, 62.4% ROCE), Infosys (₹4.44L Cr), HCLTech (₹3.83L Cr, 'Frontier AI Resilience' & SSE Fusion Centers), Wipro & TechM run 24/7 global MDR for the Fortune 500."
+                },
+                {
+                  "label": "Infra & Sovereign Cloud",
+                  "text": "Black Box (BBOX ₹17,654 Cr, 24x7 XDR SOC), ESDS Software (₹11,932 Cr, 49.6% OPM sovereign cloud + managed security), Tata Comm (UEBA/SOAR SOCs) & Allied Digital (Smart City SOCs)."
+                },
+                {
+                  "label": "Picks-and-Shovels VADs",
+                  "text": "iValue Infosolutions (IVALUE ₹1,738 Cr, 16.9x P/E, 22% ROCE) is India's specialized cybersecurity & data-protection aggregator alongside Redington (₹24,075 Cr) & Rashi Peripherals (10.6x P/E).",
+                  "highlight": true
+                },
+                {
+                  "label": "High-Growth Cyber SMEs",
+                  "text": "TechD (₹559 Cr, IT+OT+Vehicle SOC & Provenance AI 2.0), Sattrix (₹338 Cr, 24/7 SOC), Kratikal (₹185 Cr, CERT-In VAPT & AI pentesting) & TAC Infosec (₹645 Cr, CASA AppSec)."
+                }
+              ],
+              "footer": "All market caps, multiples & FY26/TTM filings via TheWrap MCP (28 Dec 2026).",
+              "deepDive": {
+                "whyItMatters": "For institutional investors unable to buy illiquid micro-cap SMEs, iValue Infosolutions (IVALUE, 16.9x P/E, +37.9% 1M), Black Box (BBOX), eMudhra (EMUDHRA), and Tier-1 IT (HCLTECH/TCS at 4.3%–4.5% dividend yields) offer liquid participation in India's 18%–22% cyber spending boom.",
+                "watchpoints": "On SME board names (TECHD trade-for-trade ST series, TAC insider selling & -60% 1Y drawdown, KRATIKAL/SATTRIX), track cash-flow conversion (CFO/EBITDA) and receivable days closely."
+              }
+            },
+            {
+              "id": "hardware-diodes-hsm-pqc",
+              "cardNumber": "13/16",
+              "category": "6. Hardware & Offline Tech",
+              "tag": "Physical & Cryptographic Hardware",
+              "titleBlue": "When Physics Beats Code:",
+              "titleDark": "Optical Data Diodes, HSMs, FIDO2 Keys & Quantum-Safe Gear",
+              "mcap": "Thales · Yubico · Owl · VALIANT · BEL · EMUDHRA.",
+              "subtitle": "Because every software firewall has undiscovered bugs, critical grids, banks & defense networks are turning to one-way laser fiber and tamper-zeroizing silicon.",
+              "kpis": [
+                {
+                  "value": "0 Return Wire",
+                  "label": "Optical Data Diode physical air-gap"
+                },
+                {
+                  "value": "$5B+ (12% CAGR)",
+                  "label": "Hardware Security Modules (HSM)"
+                },
+                {
+                  "value": ">99.9%",
+                  "label": "phishing drop with FIDO2 YubiKeys"
+                },
+                {
+                  "value": "+114.7%",
+                  "label": "Valiant Comm 1Y ret (Dec '26 PQC)"
+                }
+              ],
+              "barsTitle": "Hardware & Physical Trust Segment Growth Rates (CAGR to 2030)",
+              "bars": [
+                {
+                  "label": "Confidential Computing",
+                  "valueText": "~25% CAGR",
+                  "pct": 100,
+                  "highlight": true
+                },
+                {
+                  "label": "Optical Data Diodes / OT",
+                  "valueText": "13%–15%",
+                  "pct": 58,
+                  "highlight": true
+                },
+                {
+                  "label": "HSMs & PQC Appliances",
+                  "valueText": "11%–12%",
+                  "pct": 48,
+                  "highlight": false
+                },
+                {
+                  "label": "FIDO2 Hardware Keys",
+                  "valueText": "~15%+",
+                  "pct": 60,
+                  "highlight": false
+                }
+              ],
+              "rows": [
+                {
+                  "label": "Optical Data Diodes",
+                  "text": "Uses an LED/laser on the power-plant/nuclear side shining across one fiber to a photo-receiver on the IT side with NO return fiber. Light cannot travel backward—remote hacking is physically impossible (Owl Cyber Defense, Waterfall, Advenica)."
+                },
+                {
+                  "label": "Valiant Comm (India Gem)",
+                  "text": "VALIANT (BSE 526775, ₹2,145 Cr Mcap, 39.4% OPM, 39.6% ROCE, +114.1% PAT growth) builds utility/grid teleprotection & cyber hardware—and on 24 Dec 2026 added Quantum-Safe Key Exchange!",
+                  "highlight": true
+                },
+                {
+                  "label": "HSMs & Post-Quantum",
+                  "text": "Tamper-proof physical vaults (Thales Luna/payShield, Entrust) vaporize master keys if drilled and are upgrading to NIST Post-Quantum Cryptography to defeat 'Harvest Now, Decrypt Later'."
+                },
+                {
+                  "label": "FIDO2 Hardware Keys",
+                  "text": "Physical USB-C/NFC keys (Yubico YubiKey, OneSpan OSPN, eMudhra crypto tokens) bind signatures to exact URL origins in silicon, neutralizing deepfake phishing & SIM-swaps."
+                }
+              ],
+              "footer": "Sources: TheWrap MCP Networking Primer Sec 44, BSE Filing (24 Dec 2026) & Market Forecasts.",
+              "deepDive": {
+                "whyItMatters": "Nation-state attacks on grids/telecoms (Volt/Salt Typhoon) and quantum decryption timelines have made hardware roots-of-trust one of the highest-margin niches in security—evidenced by Valiant Communications' 39.4% operating margin and 39.6% ROCE.",
+                "watchpoints": "Track Indian defense/utility hardware orders across Valiant Communications (VALIANT), Bharat Electronics (BEL tactical IP/MPLS gateways), and Data Patterns (encrypted satellite modems)."
+              }
+            },
+            {
+              "id": "hardware-confidential-computing-tape",
+              "cardNumber": "14/16",
+              "category": "6. Hardware & Offline Tech",
+              "tag": "Silicon Enclaves & Offline Vaults",
+              "titleBlue": "Confidential Silicon",
+              "titleDark": "(TEEs) & Offline Tape: protecting AI weights and cold backups",
+              "mcap": "NVDA · AMD · INTC · FTNT · IBM · RBRK.",
+              "subtitle": "Encrypting RAM inside CPU/GPU silicon (~25% CAGR toward $80B+) protects sensitive AI workloads in use, while unplugged magnetic tape stops ransomware cold.",
+              "kpis": [
+                {
+                  "value": "~25% CAGR",
+                  "label": "Confidential Computing growth"
+                },
+                {
+                  "value": "$80B+",
+                  "label": "projected TEE ecosystem horizon"
+                },
+                {
+                  "value": "10x–30x",
+                  "label": "throughput/watt on custom ASIC/DPU"
+                },
+                {
+                  "value": "100% Offline",
+                  "label": "LTO-9/10 robotic tape air-gap"
+                }
+              ],
+              "barsTitle": "The 3 States of Data Encryption (Closing the Last Gap)",
+              "bars": [
+                {
+                  "label": "At Rest (Disk / SSD)",
+                  "valueText": "Solved (AES)",
+                  "pct": 100,
+                  "highlight": false
+                },
+                {
+                  "label": "In Transit (Fiber / TLS)",
+                  "valueText": "Solved (TLS/PQC)",
+                  "pct": 100,
+                  "highlight": false
+                },
+                {
+                  "label": "In Use (CPU/GPU RAM)",
+                  "valueText": "NEW: Silicon TEEs",
+                  "pct": 100,
+                  "highlight": true
+                }
+              ],
+              "rows": [
+                {
+                  "label": "Confidential Computing",
+                  "text": "Intel TDX, AMD SEV-SNP, and NVIDIA Hopper/Blackwell Confidential Computing encrypt data & AI model weights inside chip RAM—even a hacked cloud hypervisor or rogue admin sees gibberish.",
+                  "highlight": true
+                },
+                {
+                  "label": "Inline Security Silicon",
+                  "text": "Fortinet FortiASIC SPUs, NVIDIA BlueField-3 DPUs, and Cisco Silicon One / Hypershield offload packet filtering & TLS inspection onto dedicated silicon isolated from the host server OS."
+                },
+                {
+                  "label": "Offline Tape Renaissance",
+                  "text": "'You cannot hack a magnetic tape cartridge sitting unplugged on a robotic shelf.' Banks, hospitals & hyperscalers pair LTO-9/10 cold tape (IBM, Quantum) with Rubrik/Commvault WORM clean rooms."
+                },
+                {
+                  "label": "Out-of-Band Management",
+                  "text": "Dedicated physical management networks and hardware kill-switches allow defenders to rebuild bricked servers remotely when main corporate networks are ransom-locked."
+                }
+              ],
+              "footer": "Sources: Confidential Computing Consortium, Gartner & Vendor Technical Disclosures.",
+              "deepDive": {
+                "whyItMatters": "Regulated banks, pharma innovators, and sovereign governments refuse to send proprietary datasets to cloud GPUs unless hardware-attested Confidential Computing proves the cloud provider itself cannot inspect memory.",
+                "watchpoints": "NVIDIA GPU Confidential Computing attestation is rapidly becoming a standard requirement for enterprise sovereign AI deployments."
+              }
+            },
+            {
+              "id": "ai-labs-cyber-frontier",
+              "cardNumber": "15/16",
+              "category": "7. AI Labs & Stock Matrix",
+              "tag": "Frontier AI Labs · Defense vs. Offense",
+              "titleBlue": "AI Labs in Cyber:",
+              "titleDark": "DeepMind's 'Big Sleep' pre-empts zero-days; Alphabet best placed",
+              "mcap": "Google DeepMind · Anthropic · OpenAI/MSFT · Meta · DARPA AIxCC.",
+              "subtitle": "AI slashes exploit time to minutes—but autonomous Cyber Reasoning Systems are now finding and patching 20-year-old kernel & database bugs before hackers strike.",
+              "kpis": [
+                {
+                  "value": "CVE-2025-6965",
+                  "label": "1st zero-day stopped pre-exploit by AI"
+                },
+                {
+                  "value": "$32B + $5.4B",
+                  "label": "Google's Wiz + Mandiant stack"
+                },
+                {
+                  "value": "15.1x P/E",
+                  "label": "Alphabet valuation (TheWrap MCP)"
+                },
+                {
+                  "value": "78T+ / day",
+                  "label": "signals feeding MSFT Security Copilot"
+                }
+              ],
+              "barsTitle": "AI Lab Commercial Cybersecurity Monetization Readiness",
+              "bars": [
+                {
+                  "label": "Google (Gemini+Wiz+Mandiant)",
+                  "valueText": "#1 Full-Stack",
+                  "pct": 100,
+                  "highlight": true
+                },
+                {
+                  "label": "Microsoft + OpenAI (E5/Daybreak)",
+                  "valueText": "#1 Seat Scale",
+                  "pct": 94,
+                  "highlight": true
+                },
+                {
+                  "label": "Anthropic (Glasswing/Claude Code)",
+                  "valueText": "#1 Dev/AppSec",
+                  "pct": 85,
+                  "highlight": true
+                },
+                {
+                  "label": "Meta (Purple Llama Open SOC)",
+                  "valueText": "Open Enabler",
+                  "pct": 62,
+                  "highlight": false
+                }
+              ],
+              "rows": [
+                {
+                  "label": "Google DeepMind (#1 Pick)",
+                  "text": "DeepMind + Project Zero's 'Big Sleep' agent pre-empted an imminent in-the-wild SQLite zero-day (CVE-2025-6965) and dozens of OSS bugs. Paired with Wiz ($32B), Mandiant ($5.4B), VirusTotal & Google SecOps at 15.1x P/E, Alphabet owns both brain and distribution.",
+                  "highlight": true
+                },
+                {
+                  "label": "Anthropic (Claude)",
+                  "text": "Project Glasswing & Claude Mythos-class models uncover deep OpenBSD/Linux kernel chains; gated strictly via ASL-3/4 Responsible Scaling & Cyber Verification Program while monetizing shift-left secure code via Claude Code."
+                },
+                {
+                  "label": "Microsoft + OpenAI",
+                  "text": "OpenAI runs vetted blue-team tiers (Daybreak) & reasoning patchers; Microsoft monetizes across hundreds of millions of E5/Entra/Defender/Security Copilot seats (though past MSFT breaches keep CISOs buying independent multi-cloud guardrails)."
+                },
+                {
+                  "label": "DARPA AIxCC & Meta",
+                  "text": "DARPA's AI Cyber Challenge (won by Team Atlanta, Trail of Bits, Theori) open-sourced autonomous bug-fixing CRSs; Meta's Purple Llama / CyberSecEval powers private air-gapped on-prem SOC models."
+                }
+              ],
+              "footer": "Sources: Google Project Zero, Anthropic, OpenAI, DARPA AIxCC & TheWrap MCP (28 Dec 2026).",
+              "deepDive": {
+                "whyItMatters": "Pure model capability without enterprise telemetry and workflow distribution gets commoditized; Google (Gemini + Wiz + Mandiant) and Microsoft/OpenAI (Copilot + Defender/Sentinel) monetize directly through multi-billion-dollar enterprise security budgets, while Anthropic dominates developer-stage code hardening.",
+                "watchpoints": "Watch whether autonomous AI code-auditing compresses standalone legacy SAST/DAST tool vendors while boosting runtime CNAPP, Identity/PAM, and data-resilience platforms."
+              }
+            },
+            {
+              "id": "equity-regime-valuation-risks",
+              "cardNumber": "16/16",
+              "category": "7. AI Labs & Stock Matrix",
+              "tag": "Institutional Playbook · US & India",
+              "titleBlue": "Stock Playbook:",
+              "titleDark": "Stage-2 US leaders, Indian RS outliers & Top 5 Risks",
+              "mcap": "Verified via TheWrap MCP & market_environment.py (29 Dec 2026).",
+              "subtitle": "US Software (IGV) leads momentum with broad Stage-2 breakouts; in India's selective Hard-Money market, PKI, quantum-safe hardware & cyber VADs stand out.",
+              "kpis": [
+                {
+                  "value": "RS 88–100",
+                  "label": "US Stage-2 cyber leaders (IGV #3)"
+                },
+                {
+                  "value": "+77.5% Alpha",
+                  "label": "eMudhra 21D RS alpha vs Nifty 50"
+                },
+                {
+                  "value": "15x–52x P/S",
+                  "label": "high-multiple US mega-cap risk"
+                },
+                {
+                  "value": "16.9x / 24.9x",
+                  "label": "IVALUE P/E & FFIV Fwd P/E"
+                }
+              ],
+              "barsTitle": "1-Year Stock Performance Across Archetypes (TheWrap MCP, 28 Dec '26)",
+              "bars": [
+                {
+                  "label": "Palo Alto (PANW $411B)",
+                  "valueText": "+165.4%",
+                  "pct": 100,
+                  "highlight": true
+                },
+                {
+                  "label": "Okta (OKTA $40B)",
+                  "valueText": "+160.7%",
+                  "pct": 97,
+                  "highlight": false
+                },
+                {
+                  "label": "Fortinet (FTNT $149B)",
+                  "valueText": "+148.6%",
+                  "pct": 90,
+                  "highlight": true
+                },
+                {
+                  "label": "CrowdStrike (CRWD $267B)",
+                  "valueText": "+115.5%",
+                  "pct": 70,
+                  "highlight": false
+                },
+                {
+                  "label": "Valiant Comm (VALIANT IN)",
+                  "valueText": "+114.7%",
+                  "pct": 69,
+                  "highlight": true
+                }
+              ],
+              "rows": [
+                {
+                  "label": "US Platform & R&D Picks",
+                  "text": "Mega-Platforms: PANW ($411B), CRWD ($267B), GOOGL ($3.54T at 15.1x P/E), CSCO ($521B). Organic R&D/Data Compounders: FTNT (33% OPM), NET (+35.7% sales), RBRK (+38.2% sales), QLYS (28.9x Fwd P/E, 72% ROIC), FFIV (24.9x Fwd P/E)."
+                },
+                {
+                  "label": "India Core & Niche Picks",
+                  "text": "Cryptographic Identity & Hardware: EMUDHRA (₹4,888 Cr, 23.4% OPM) & VALIANT (₹2,145 Cr, 39.4% OPM, PQC key exchange). Channel/Integrators: IVALUE (16.9x P/E, 22% ROCE), BBOX (+80% 1Y), HCLTECH/TCS. High-growth SMEs: TECHD (+106% sales), TAC, KRATIKAL.",
+                  "highlight": true
+                },
+                {
+                  "label": "#1 Valuation & Outage Risk",
+                  "text": "US leaders at 33x–52x Sales (PANW, CRWD, NET) price near-perfection; kernel-agent outage liability (July '24 BSOD lesson) and M&A antitrust/integration on CRWD+ZS ($43.9B) require position discipline."
+                },
+                {
+                  "label": "Indian SME Liquidity Gate",
+                  "text": "SME-board cyber names carry trade-for-trade limits, lumpy government/BFSI receivables, and sharp drawdowns (e.g., TAC -60% 1Y despite 46% OPM)—size strictly as satellite allocations."
+                }
+              ],
+              "footer": "Script-verified US & India Market Regimes (29 Dec 2026) + TheWrap MCP. Not investment advice.",
+              "deepDive": {
+                "whyItMatters": "Pairing high-growth R&D/Platform winners (FTNT, PANW, CRWD, RBRK) with GARP cash-flow compounders and integrators/AI-cloud owners (GOOGL 15.1x P/E, QLYS 28.9x Fwd P/E, BAH 16.3x P/E, EMUDHRA, IVALUE 16.9x P/E) captures the 12%–22% secular cyber tailwind without over-concentrating in 45x P/S multiples.",
+                "watchpoints": "Click 'Full Primer Report' in the top-right toggle bar to read all 10 graduate-level chapters, full US & India valuation matrices, and the complete Sources & Evidence Ledger."
+              }
+            }
+          ],
+          "fullReportSections": [
+            {
+              "shortTitle": "Threats & Fraud (US vs India)",
+              "kicker": "CHAPTER 1 · THREAT LANDSCAPE & QUANTUM OF FRAUD",
+              "heading": "What Threats Are Being Exploited in the US and India — Examples & Fraud Quantum",
+              "analogy": "Imagine the modern internet as a city where every hospital ICU, bank wire room, power substation, and personal wallet sits on the same public highway. Over 80% of modern hackers no longer 'break down steel vault doors' (cracking encryption); instead, they 'log in' using stolen digital passports, unpatched side doors, third-party vendor tunnels, or AI-cloned executive voices.",
+              "paragraphs": [
+                "In the United States, FBI Internet Crime Complaint Center (IC3) reported direct losses surged 33% in 2024 to $16.6 Billion (~860,000 complaints) and another 26% in 2025 to $20.87 Billion across over 1 million complaints. Psychological and identity-driven financial crime dominates dollar volume: crypto-linked investment ('pig-butchering') fraud hit $8.6B in 2025 (up from $6.5B), Business Email Compromise (BEC) wire hijacking reached $3.05B, Elder Fraud hit $7.7B, and—tracked formally by the FBI for the first time—AI-enabled deepfake and voice-cloning fraud generated $893 Million in losses across 22,000+ complaints.",
+                "Parallel to mass fraud, corporate America faced systemic supply-chain and nation-state shocks. In February 2024, ALPHV/BlackCat ransomware affiliates logged into a single Change Healthcare Citrix remote portal that lacked Multi-Factor Authentication (MFA), freezing 50% of US medical claims, exposing 190 million Americans, and inflicting $3.09 Billion in total financial damage on UnitedHealth Group. Four months later, BlackSuit ransomware paralyzed CDK Global (~15,000 auto dealerships, ~$1B+ disruption), infostealer credential-stuffing hit non-MFA Snowflake cloud tenants (AT&T, Ticketmaster, Santander), and China-linked Salt Typhoon infiltrated AT&T, Verizon, and Lumen core routers and court wiretap systems across 80+ countries.",
+                "In India, Ministry of Home Affairs (MHA) / Indian Cyber Crime Coordination Centre (I4C) data reveals annual citizen financial cyber fraud losses of ₹22,845 Crore (~$2.7B) in 2024 and ₹22,495 Crore in 2025 across 24–28 million tracked complaint entries. Fake stock-trading, IPO allotment, and Telegram/WhatsApp investment apps account for 75%–76% of all Indian losses (~₹17,000+ Cr/yr), while 'Digital Arrest' video-call extortion (fraudsters posing as CBI, ED, or Customs officers in replica studios) accounts for 8%–9% (~₹1,800–2,000+ Cr/yr), alongside sideloaded Android .apk OTP-stealers on UPI. Nearly half (45%–50%) originate from industrial scam compounds in Cambodia, Myanmar, and Laos. Institutional breaches included WazirX ($230M+ / ₹2,000+ Cr stolen via Lazarus Group multi-sig blind signing), Star Health (31M+ policyholders leaked on Telegram), AIIMS Delhi ransomware, and 8 listed Indian companies (4 banks, SBI Life, Shree Renuka Sugars ransomware, Welspun, Steamhouse) filing cyber incidents within just 6 days (21–27 Dec 2026)."
+              ],
+              "table": {
+                "caption": "US vs. India Cyber Threat & Fraud Comparison (Official Disclosures)",
+                "headers": [
+                  "Dimension",
+                  "United States (FBI IC3 / SEC)",
+                  "India (MHA I4C / RBI / CERT-In)",
+                  "Core Takeaway"
+                ],
+                "rows": [
+                  [
+                    "Annual Direct Fraud Losses",
+                    "$16.6B (2024) → $20.87B (2025, >1M cases)",
+                    "₹22,845 Cr (2024) → ₹22,495 Cr (2025)",
+                    "True losses incl. unreported crime are 3x–5x higher"
+                  ],
+                  [
+                    "#1 & #2 Fraud Vectors",
+                    "Investment/Crypto ($8.6B) & BEC Wire Fraud ($3.05B)",
+                    "Fake Stock/IPO Apps (~75.5%) & Digital Arrests (~8.5%)",
+                    "Social engineering & credential theft drive >80% of losses"
+                  ],
+                  [
+                    "AI Deepfake / Voice Fraud",
+                    "$893M across 22,000+ complaints (IC3 2025)",
+                    "Synthetic KYC, celebrity stock tips & CBI video spoofs",
+                    "GenAI erased language & audio barriers for attackers"
+                  ],
+                  [
+                    "Landmark Enterprise Breaches",
+                    "Change Healthcare ($3.09B, 190M), CDK, Snowflake, Salt Typhoon",
+                    "WazirX ($230M+), Star Health (31M), AIIMS, 8 filings in Dec '26",
+                    "Missing MFA, blind signing & third-party APIs are top culprits"
+                  ],
+                  [
+                    "State Recovery / Defense Rail",
+                    "SEC 4-day 8-K rule, CISA KEV mandates",
+                    "1930 Helpline, Suspect Registry & MuleHunter.AI (₹13,485 Cr frozen)",
+                    "Real-time payment liens + harsh statutory fines"
+                  ]
+                ]
+              }
+            },
+            {
+              "shortTitle": "TAM Expansion (2024–2030)",
+              "kicker": "CHAPTER 2 · TOTAL ADDRESSABLE MARKET TRAJECTORY",
+              "heading": "How the Cybersecurity TAM Will Increase Over the Years",
+              "analogy": "Why does Gartner say cybersecurity is a ~$240 Billion market while McKinsey calls it a $2.0 Trillion market? Gartner counts actual invoices paid today ('vended spend'), whereas McKinsey measures total unprotected corporate digital risk—showing the industry is only ~12% penetrated.",
+              "paragraphs": [
+                "According to Gartner's Information Security forecasts, global vended end-user spending expanded from $193.41B in 2024 to $213.03B in 2025 (+15.1%) and $239.76B–$244B in 2026 (+12.6%), compounding at a durable 12%–14% CAGR to reach $372.8B by 2030 ($412B–$440B+ under Morgan Stanley and broader OT/AI-inclusive frameworks). Security Software ($121.15B in 2026) now accounts for over half of global spend and compounds fastest (~14%–16% CAGR), ahead of Security Services ($92.78B) and Network Security Appliances ($25.83B).",
+                "In India, domestic enterprise and government cybersecurity spending (~$5B+ base) is compounding at 18%–22% annually—roughly 1.6x the global growth rate—scaling toward $10B–$12B+ by 2030 on the back of India's DPDP Act (fines up to ₹250 Cr per breach), SEBI's mandatory CSCRF framework across capital markets, RBI BFSI cyber-resilience mandates, and Global Capability Center (GCC) expansion."
+              ],
+              "bullets": [
+                {
+                  "lead": "Non-Human & AI Agent Identity Explosion:",
+                  "text": "Machine identities already outnumber human employees 45:1 to 80:1; autonomous AI agents with read/write tool permissions push that ratio toward 200:1, detaching security budgets from human headcount."
+                },
+                {
+                  "lead": "Cyber Insurance Underwriting Gates:",
+                  "text": "Carriers refuse to underwrite policies without verified EDR, phishing-resistant MFA, PAM, and air-gapped recovery—making cyber tools a prerequisite for doing business."
+                },
+                {
+                  "lead": "Personal Board & CISO Liability:",
+                  "text": "US SEC 4-day Form 8-K rules, EU NIS2/DORA (up to 2% of global revenue fines), and India CERT-In 6-hour reporting + DPDP ₹250 Cr penalties insulate budgets during macro slowdowns."
+                }
+              ],
+              "table": {
+                "caption": "Gartner Global Vended Cybersecurity Spending Forecast ($ Billions)",
+                "headers": [
+                  "Primary Segment",
+                  "2024 Actual",
+                  "2025 Vended",
+                  "2026 Vended",
+                  "2030E Trajectory",
+                  "Secular CAGR & Core Catalyst"
+                ],
+                "rows": [
+                  [
+                    "Security Software",
+                    "$94.96B",
+                    "$105.94B",
+                    "$121.15B",
+                    "~$205B+",
+                    "14%–16% CAGR · Cloud CNAPP, PAM/AI Agent Identity, DSPM, SIEM"
+                  ],
+                  [
+                    "Security Services",
+                    "$77.13B",
+                    "$83.81B",
+                    "$92.78B",
+                    "~$133B+",
+                    "10%–11% CAGR · 4.5M talent gap, 24/7 MDR & Zero-Trust integration"
+                  ],
+                  [
+                    "Network Security Equip",
+                    "$21.32B",
+                    "$23.27B",
+                    "$25.83B",
+                    "~$35B+",
+                    "8%–9% CAGR · Custom-ASIC refresh, SASE/SD-WAN convergence"
+                  ],
+                  [
+                    "Total Global Vended",
+                    "$193.41B",
+                    "$213.03B",
+                    "$239.76B",
+                    "$372.8B–$412B+",
+                    "12%–14% Global CAGR (~12% penetrated vs. $2.0T McKinsey TAM)"
+                  ]
+                ]
+              }
+            },
+            {
+              "shortTitle": "The 7 Security Layers",
+              "kicker": "CHAPTER 3 · ARCHITECTURE STACK IN PLAIN LANGUAGE",
+              "heading": "The 7 Layers of Cybersecurity, Layer TAMs & Best Companies in Each",
+              "analogy": "Think of securing a global enterprise like defending an international airport that also houses a central bank gold vault across 50 cloud cities: you need smart highway customs gates (Layer 1), bodyguards on every plane/laptop (Layer 2), biometric passports & time-locked vault keys (Layer 3), building blueprint inspectors (Layer 4), a central AI radar tower (Layer 5), dye-packs & indestructible time-machine backups (Layer 6), and 24/7 SWAT operators plus steel/silicon vaults (Layer 7).",
+              "paragraphs": [
+                "Because attackers chain small weaknesses across networks, laptops, cloud buckets, and human/machine identities, no single tool stops everything ('Defense in Depth'). Below is every layer translated from industry acronyms into graduate-student plain English alongside its 2026→2030E TAM and category leaders."
+              ],
+              "table": {
+                "caption": "Complete 7-Layer Cybersecurity Stack, Plain-English Role, TAM & Category Leaders",
+                "headers": [
+                  "Layer",
+                  "Plain-English Role (What It Actually Does)",
+                  "2026 → 2030E TAM (CAGR)",
+                  "Best Listed Global & Indian Companies"
+                ],
+                "rows": [
+                  [
+                    "1. Network & Edge (NGFW, SASE, ZTNA, WAF)",
+                    "Replaces old castle-and-moat VPNs with smart cloud tollbooths connecting a verified user ONLY to one authorized app while absorbing DDoS floods.",
+                    "$38B–$42B → $68B (SASE 18–22% CAGR)",
+                    "Palo Alto (PANW), Fortinet (FTNT), Zscaler (ZS), Cloudflare (NET), Netskope (NTSK), F5 (FFIV), Check Point (CHKP), Akamai (AKAM)"
+                  ],
+                  [
+                    "2. Endpoint & Workload (EPP, EDR, XDR)",
+                    "Installs a tiny kernel flight-recorder on every laptop, server & container to spot malicious live behavior and kill/quarantine it in milliseconds.",
+                    "$22B–$26B → $42B (13–15% CAGR)",
+                    "CrowdStrike (CRWD), Microsoft Defender (MSFT), SentinelOne (S), PANW Cortex; India: Quick Heal / Seqrite (QUICKHEAL)"
+                  ],
+                  [
+                    "3. Identity, PAM & PKI (IAM, PAM, IGA)",
+                    "Passport control (SSO/MFA), time-locked root vault keys (PAM), permission audits (IGA), and cryptographic certificates for humans & AI agents.",
+                    "$26B–$30B → $52B (14–17% CAGR)",
+                    "Okta (OKTA), CyberArk (inside PANW), MSFT Entra, SailPoint (SAIL); India: eMudhra (EMUDHRA)"
+                  ],
+                  [
+                    "4. Cloud & AppSec (CNAPP, API, VM/CTEM)",
+                    "Takes an agentless MRI graph of AWS/Azure/GCP blueprints, containers & APIs to fix toxic misconfigurations and code bugs before exploit.",
+                    "$24B–$28B → $55B (16–20% CAGR)",
+                    "Wiz (inside GOOGL), PANW Prisma, CRWD Cloud, Datadog (DDOG), Qualys (QLYS), Tenable (TENB); India: TAC Infosec (TAC)"
+                  ],
+                  [
+                    "5. SecOps & AI SOC (Next-Gen SIEM, SOAR)",
+                    "Central radar data-lake ingesting billions of daily logs across Layers 1–4, using AI agents to correlate clues and auto-block intruders.",
+                    "$18B–$22B → $36B (12–15% CAGR)",
+                    "Cisco+Splunk (CSCO), PANW Cortex XSIAM, CRWD LogScale SIEM, MSFT Sentinel, Google SecOps+Mandiant (GOOGL)"
+                  ],
+                  [
+                    "6. Data Security & Resilience (DSPM, Backup)",
+                    "Locks down over-shared sensitive files before GenAI tools leak them (DSPM) and keeps immutable air-gapped time-machine backups for clean recovery.",
+                    "$16B–$20B → $38B (15–19% CAGR)",
+                    "Rubrik (RBRK), Varonis (VRNS), Commvault (CVLT), Netskope (NTSK)"
+                  ],
+                  [
+                    "7. Services & Hardware Trust (MSSP, HSM, TEE)",
+                    "24/7 outsourced SOCs & Zero-Trust integrators closing the 4.5M talent gap, backed by physical optical data diodes, HSMs, FIDO2 keys & silicon TEEs.",
+                    "$93B Services + $12B HW → $150B+",
+                    "Accenture (ACN), Booz Allen (BAH), TCS, HCLTech, Infosys, Black Box, Thales, Yubico, Valiant Comm (VALIANT)"
+                  ]
+                ]
+              }
+            },
+            {
+              "shortTitle": "Moats: R&D vs. M&A",
+              "kicker": "CHAPTER 4 · COMPETITIVE MOAT ANATOMY",
+              "heading": "Organic Service/R&D Moats vs. M&A Consolidation Moats",
+              "analogy": "Building an organic R&D moat is like designing an iPhone where custom chip, OS, and apps share one blueprint (high margins, zero integration seams). Building an M&A platform moat is like buying the #1 camera maker, #1 battery maker, and #1 modem maker so corporate buyers only sign one master contract—powerful commercially, but requiring massive post-deal engineering so it doesn't become a 'Franken-phone.'",
+              "paragraphs": [
+                "True Operational & Organic R&D Moats belong to vendors whose core architecture cannot be replicated by stitching startups together: Fortinet (FTNT, $149B Mcap) designs custom FortiASIC chips running one converged FortiOS, generating an industry-best 33.0% GAAP operating margin; Cloudflare (NET, $141B Mcap, +35.7% sales growth) runs every security and edge-AI service on a single-pass network across 330+ cities inspecting ~20% of web traffic; Qualys (QLYS, 34.4% OPM, 71.9% ROIC) compounds on a single cloud scanner platform; Rubrik (RBRK, +38.2% sales growth) and Varonis (VRNS) enjoy petabyte data-gravity switching costs; and India's eMudhra (EMUDHRA, 23.4% OPM) holds a decade-hard WebTrust Root Certificate Authority embedded directly in global browsers.",
+                "Conversely, between 2024 and December 2026, enterprise 'vendor fatigue' and the sudden rise of autonomous AI agents unleashed over $130 Billion in landmark platform M&A. Palo Alto Networks (PANW, $410.6B Mcap, +165.4% 1Y) exemplified the M&A-plus-R&D playbook: after assembling Prisma Cloud and Cortex via a dozen acquisitions, it closed its ~$25B ($21.1B final accounting value) acquisition of identity/PAM king CyberArk on Feb 11, 2026 and announced buying agentic-AI pentester Terra Security on Dec 23, 2026 (compressing short-term GAAP OPM to 3.9% via amortization/SBC in exchange for +30.3% YoY top-line scale). Google finalized its $32.0B all-cash purchase of Wiz in March 2026 alongside Mandiant ($5.4B); Cisco closed Splunk ($28.0B); F5 announced Zenity ($700M, Dec 3, 2026); and CrowdStrike—after proving its organic single-agent Falcon moat—signed a blockbuster $43.9B all-stock merger agreement on Nov 23, 2026 to acquire Zscaler."
+              ],
+              "table": {
+                "caption": "Moat Comparison: Pure Organic R&D Compounders vs. Mega-M&A Platform Consolidators",
+                "headers": [
+                  "Company",
+                  "Moat Strategy",
+                  "Core Architectural / Deal Anchor",
+                  "TheWrap MCP Economics (28 Dec 2026)"
+                ],
+                "rows": [
+                  [
+                    "Fortinet (FTNT)",
+                    "Organic Custom Silicon + Single OS",
+                    "Proprietary FortiASIC SPUs + unified FortiOS + FortiAgent",
+                    "$149.0B Mcap · +20.2% YoY Sales · 79.7% GM · 33.0% GAAP OPM"
+                  ],
+                  [
+                    "Cloudflare (NET)",
+                    "Organic Single-Pass Global Edge",
+                    "330+ city Anycast network running WAF, Zero Trust & Workers AI",
+                    "$141.1B Mcap · +35.7% YoY Sales · 71.9% GM · +94.6% 1Y"
+                  ],
+                  [
+                    "Rubrik (RBRK)",
+                    "Organic Data-Gravity Resilience",
+                    "Immutable air-gapped recovery snapshots & DSPM clean rooms",
+                    "$30.1B Mcap · +38.2% YoY Sales · 79.8% GM · +82.7% 1Y"
+                  ],
+                  [
+                    "Palo Alto (PANW)",
+                    "Aggressive M&A + Platform ELA",
+                    "CyberArk ($21.1B closed Feb '26) + Terra Sec (Dec '26) + QRadar/Talon/Dig",
+                    "$410.6B Mcap · +30.3% YoY Sales · 3.9% GAAP OPM · +165.4% 1Y"
+                  ],
+                  [
+                    "CrowdStrike (CRWD)",
+                    "Organic Single-Agent + Mega-M&A",
+                    "Falcon kernel/eBPF sensor + pending $43.9B Zscaler merger (Nov '26)",
+                    "$267.2B Mcap · +25.9% YoY Sales · 75.5% GM · +115.5% 1Y"
+                  ],
+                  [
+                    "Alphabet (GOOGL)",
+                    "M&A Cloud Stack + Organic AI Lab",
+                    "Wiz ($32B Mar '26) + Mandiant ($5.4B) + DeepMind Big Sleep",
+                    "$3,542.7B Mcap · 33.3% OPM · 55.6% ROIC · 15.1x P/E"
+                  ],
+                  [
+                    "Cisco (CSCO)",
+                    "Network Hardware + SIEM M&A",
+                    "Splunk ($28B) + Isovalent eBPF + Duo",
+                    "$521.2B Mcap · 26.3% OPM · 34.8x P/E · +69.1% 1Y"
+                  ]
+                ]
+              }
+            },
+            {
+              "shortTitle": "Implementation (US & India)",
+              "kicker": "CHAPTER 5 · IMPLEMENTATION, GSIs, MSSPs & VADs",
+              "heading": "Which Companies Implement & Operate Cybersecurity in the US and India?",
+              "analogy": "Buying CrowdStrike, Wiz, and CyberArk licenses without an implementation partner is like buying MRI machines and surgical robots without radiologists or hospital wiring. Because the world is short ~4.5 million trained cyber specialists, roughly 40% of total cyber spending goes to the architects, Managed SOC operators, and value-added distributors who deploy and run them 24/7.",
+              "paragraphs": [
+                "In the United States, commercial Global 2000 deployments are led by Accenture Security (ACN, $152.7B Mcap, 17.8x P/E, 29.3% ROIC), IBM Consulting, and Big-4 cyber practices, while mid-market fulfillment runs through CDW ($23.5B Mcap, 21.4x P/E), Arrow, and Ingram Micro. Inside the US federal, DoD, and intelligence ecosystem—where Top-Secret clearances create high barriers to entry—Booz Allen Hamilton (BAH, $12.8B Mcap, 16.3x P/E, +53.6% 3M), Leidos (LDOS, $16.9B Mcap, 11.9x P/E, 11.6% FCF yield), and CACI ($15.6B Mcap, +29.6% 1Y) dominate mission-critical cyber engineering.",
+                "India operates a powerful dual engine. First, Tier-1 IT services giants—TCS (₹9.02L Cr Mcap, 16.2x P/E, 62.4% ROCE), Infosys (₹4.44L Cr, 13.8x P/E), HCLTech (₹3.83L Cr, 19.8x P/E, Cyber Fusion Centers & Frontier AI Resilience), Wipro, and Tech Mahindra—serve as the 24/7 global Managed SOC and IAM implementation backbone for Western multinationals. Second, domestic compliance (DPDP Act, RBI, SEBI CSCRF) is fueling infrastructure integrators like Black Box (BBOX, ₹17,654 Cr, +80.4% 1Y), sovereign cloud/SOC operator ESDS Software (₹11,932 Cr, 49.6% OPM), pure-play cybersecurity Value-Added Distributor iValue Infosolutions (IVALUE, ₹1,738 Cr, 16.9x P/E, 22.0% ROCE, +44.8% 3M), broad distributors Redington and Rashi Peripherals (10.6x P/E), and fast-growing pure-play cyber SMEs led by TechD Cybersecurity (TECHD, +106.2% sales growth, IT+OT+Vehicle SOC), Sattrix, Kratikal Tech (+76.1% FY26 sales), and TAC Infosec."
+              ]
+            },
+            {
+              "shortTitle": "Hardware & Offline Tech",
+              "kicker": "CHAPTER 6 · HARDWARE, SILICON & AIR-GAPPED SECURITY",
+              "heading": "The Hardware & Offline Cybersecurity Angle: Where Physics Replaces Software Trust",
+              "analogy": "A software firewall is a written rule telling a guard not to let intruders walk inward—a clever exploit or misconfiguration can still trick the guard. An optical data diode is a one-way laser beam across a glass fiber with no return cable: light physically cannot travel backward, making remote inbound hacking impossible regardless of how smart the hacker's AI is.",
+              "paragraphs": [
+                "As nation-state actors compromise operating systems and hypervisors—and quantum computers threaten classical RSA/ECC encryption ('Harvest Now, Decrypt Later')—CISOs across power grids, defense, banking, and sovereign AI clusters are shifting spend toward six hardware- and offline-enforced technologies:"
+              ],
+              "bullets": [
+                {
+                  "lead": "1. Optical Data Diodes & Unidirectional Gateways (10%–15% CAGR):",
+                  "text": "Hardware-enforced one-way optical links allowing nuclear plants, substations, and defense networks to stream telemetry outward while making inbound intrusion physically impossible. Global leaders: Owl Cyber Defense, Waterfall Security, Advenica; India critical-infra OEMs: Valiant Communications (VALIANT), Bharat Electronics (BEL), and Data Patterns."
+                },
+                {
+                  "lead": "2. Hardware Security Modules (HSMs) & Post-Quantum Cryptography (11%–12% CAGR → $5B+):",
+                  "text": "Tamper-zeroizing physical key vaults upgrading to NIST quantum-safe lattice algorithms. Leaders: Thales (Luna/payShield), Entrust; in India, Valiant Communications (VALIANT, ₹2,145 Cr Mcap, +114.7% 1Y, 39.4% OPM) announced adding Quantum-Safe Key Exchange to its critical-infra products on 24 Dec 2026, alongside eMudhra's cryptographic tokens."
+                },
+                {
+                  "lead": "3. Phishing-Resistant FIDO2 Hardware Keys:",
+                  "text": "Physical USB-C/NFC keys (Yubico YubiKey, OneSpan OSPN, Thales, eMudhra) whose non-exportable silicon private keys verify exact domain URLs, cutting phishing account takeovers by >99.9%."
+                },
+                {
+                  "lead": "4. Silicon Confidential Computing / TEEs (~25% CAGR → $80B+):",
+                  "text": "Intel TDX, AMD SEV-SNP, and NVIDIA Hopper/Blackwell GPU Confidential Computing encrypt memory 'in use' inside silicon so cloud operators or hacked kernels cannot read sensitive AI weights or financial records."
+                },
+                {
+                  "lead": "5. Custom Security ASICs & Inline DPUs:",
+                  "text": "Fortinet FortiASIC SPUs, NVIDIA BlueField-3 DPUs, and Cisco Silicon One isolate wire-speed encryption and micro-segmentation in dedicated chips."
+                },
+                {
+                  "lead": "6. Offline Robotic LTO Tape & WORM Air-Gaps:",
+                  "text": "Unplugged magnetic tape cartridges (IBM LTO-9/10, Quantum) paired with immutable clean rooms (Rubrik, Commvault) provide the ultimate offline survival vault against wiper malware."
+                }
+              ]
+            },
+            {
+              "shortTitle": "AI Labs &TAM Winners",
+              "kicker": "CHAPTER 7 · FRONTIER AI LABS IN CYBERSECURITY",
+              "heading": "Views of Leading AI Labs, How They Are Tackling Cyber & Who Benefits Most",
+              "analogy": "Frontier AI labs view cybersecurity as a speed race between automated lock-picks and automated locksmiths. If AI inspects and patches software blueprints BEFORE code ever ships to customers, defenders gain permanent home-field advantage—a thesis proven live at DARPA's AI Cyber Challenge (AIxCC).",
+              "paragraphs": [
+                "Google DeepMind, Anthropic, OpenAI, Microsoft, and Meta all recognize that frontier LLMs compress 'time-to-exploit' after a patch is published, necessitating strict Responsible Scaling guardrails. Crucially, however, 2025–2026 proved autonomous AI defense works in the real world: Google DeepMind and Project Zero's agentic system 'Big Sleep' discovered and pre-emptively neutralized a critical SQLite memory-corruption bug (CVE-2025-6965) that threat intelligence showed attackers were actively staging as an in-the-wild zero-day—history's first autonomous AI zero-day pre-emption—before scaling across FFmpeg, Redis, and ImageMagick. Likewise, DARPA's AIxCC finals (won by Team Atlanta ahead of Trail of Bits and Theori) demonstrated fully autonomous bug discovery and patching, open-sourcing the winning Cyber Reasoning Systems.",
+                "Which AI Lab benefits most financially from the widening TAM? Alphabet / Google (GOOGL, 15.1x P/E) ranks #1 overall because it uniquely owns BOTH the frontier AI vulnerability-hunting brain (Gemini / Big Sleep / Sec-Gemini) AND the elite multi-cloud commercial security stack—Wiz ($32B, closed Mar 2026) + Mandiant ($5.4B frontline breach intelligence) + VirusTotal + Google SecOps. Microsoft + OpenAI ranks #1 in raw seat volume via Security Copilot, Defender, Entra, and OpenAI's vetted 'Daybreak' defender tier (though Microsoft's own historical cloud breaches compel CISOs to retain independent vendors like CrowdStrike, Palo Alto, and Wiz). Anthropic ranks #1 in 'shift-left' developer & AppSec monetization—gating its deep kernel-hunting Glasswing/Mythos capabilities behind its Cyber Verification Program while capturing enterprise code-hardening budgets directly inside engineering workflows via Claude Code. Meta's open-weight Purple Llama and CyberSecEval empower enterprises and integrators to run private, air-gapped SOC models offline."
+              ]
+            },
+            {
+              "shortTitle": "US & India Stock Matrix",
+              "kicker": "CHAPTER 8 · INSTITUTIONAL EQUITY BENCHMARKING & RISKS",
+              "heading": "US & India Listed Equity Benchmarks, Market Regime & Top 5 Risks (As of 29 Dec 2026)",
+              "paragraphs": [
+                "Deterministic stock-analysis market_environment.py diagnostics on 29 Dec 2026 confirm a Selective / Narrow-Leadership US regime where Software (IGV: 73.4 score, +9.7% 21D) is a top-3 momentum sector and US cyber leaders sit firmly in Stage-2 uptrends (RS 88–100). In India's broader Hard-Money regime (EM/XP = 5.9, Nifty 50 -1.3% 21D), pure-play cybersecurity, PKI, quantum-safe hardware, and cyber VAD stocks exhibit standout relative strength: eMudhra (+77.5% 21D RS Alpha, +67.8% 1M), Valiant Communications (+114.7% 1Y), TechD (+49.7% 1M), and iValue Infosolutions (+37.9% 1M).",
+                "Key Investor Watchpoints & Top 5 Risks: (1) Extreme multiple dispersion—US platform leaders trade at 33x–52x Sales (PANW, CRWD, NET), making GARP compounders (QLYS 28.9x Fwd P/E, FFIV 24.9x Fwd P/E, CHKP 18.0x P/E, GOOGL 15.1x P/E) and integrators (ACN 17.8x, BAH 16.3x, LDOS 11.9x, IVALUE 16.9x) attractive risk-adjusted complements; (2) Monoculture kernel-agent outage liability (post-July 2024 global BSOD); (3) Antitrust and codebase-stitching risk on mega-mergers (CRWD+ZS $43.9B, PANW+CyberArk $21.1B); (4) Hyperscaler E5/cloud-credit bundling pressure on single-tool vendors; and (5) Indian SME board illiquidity, trade-for-trade settlement, and working-capital receivable cycles."
+              ],
+              "table": {
+                "caption": "Selected US & India Cybersecurity Benchmark Scorecard (TheWrap MCP · 28 Dec 2026)",
+                "headers": [
+                  "Company (Ticker)",
+                  "Market & Role",
+                  "Mcap",
+                  "1Y Return",
+                  "Sales Growth",
+                  "Op Margin",
+                  "Valuation (P/S · P/E)"
+                ],
+                "rows": [
+                  [
+                    "Palo Alto Networks (PANW)",
+                    "US · 3-Pillar Platform + CyberArk PAM",
+                    "$410.6B",
+                    "+165.4%",
+                    "+30.3% YoY",
+                    "3.9% GAAP",
+                    "33.0x P/S · 126.2x Fwd P/E"
+                  ],
+                  [
+                    "CrowdStrike (CRWD)",
+                    "US · Endpoint + SIEM (+ $43.9B ZS bid)",
+                    "$267.2B",
+                    "+115.5%",
+                    "+25.9% YoY",
+                    "-1.2% GAAP",
+                    "46.5x P/S · 206.5x Fwd P/E"
+                  ],
+                  [
+                    "Fortinet (FTNT)",
+                    "US · Custom-ASIC NGFW & SASE (R&D)",
+                    "$149.0B",
+                    "+148.6%",
+                    "+20.2% YoY",
+                    "33.0% GAAP",
+                    "18.9x P/S · 56.4x Fwd P/E"
+                  ],
+                  [
+                    "Cloudflare (NET)",
+                    "US · Single-Pass Edge, Zero Trust & AI",
+                    "$141.1B",
+                    "+94.6%",
+                    "+35.7% YoY",
+                    "-14.1% GAAP",
+                    "51.7x P/S · 293.3x Fwd P/E"
+                  ],
+                  [
+                    "Rubrik (RBRK)",
+                    "US · Air-Gapped Cyber Recovery & DSPM",
+                    "$30.1B",
+                    "+82.7%",
+                    "+38.2% YoY",
+                    "-16.0% GAAP",
+                    "18.2x P/S · 210.5x Fwd P/E"
+                  ],
+                  [
+                    "F5, Inc. (FFIV)",
+                    "US · API Security + Zenity AI Agent Sec",
+                    "$25.6B",
+                    "+70.5%",
+                    "+10.6% YoY",
+                    "23.9% GAAP",
+                    "7.5x P/S · 24.9x Fwd P/E"
+                  ],
+                  [
+                    "Qualys (QLYS)",
+                    "US · Cloud VM/CTEM (71.9% ROIC)",
+                    "$8.5B",
+                    "+75.5%",
+                    "+10.4% YoY",
+                    "34.4% GAAP",
+                    "11.8x P/S · 28.9x Fwd P/E"
+                  ],
+                  [
+                    "Alphabet (GOOGL)",
+                    "US · DeepMind Big Sleep + Wiz + Mandiant",
+                    "$3,542.7B",
+                    "-7.4%",
+                    "+16.6% 3Y",
+                    "33.3% GAAP",
+                    "7.5x P/S · 15.1x P/E"
+                  ],
+                  [
+                    "Booz Allen (BAH)",
+                    "US · Federal / DoD Cyber Integrator",
+                    "$12.8B",
+                    "+26.4%",
+                    "+6.6% 5Y",
+                    "9.3% GAAP",
+                    "1.2x P/S · 16.3x P/E"
+                  ],
+                  [
+                    "eMudhra (EMUDHRA)",
+                    "IN · Root CA PKI, Crypto Tokens & IAM",
+                    "₹4,888 Cr",
+                    "+67.8% (1M)",
+                    "+28.6% TTM",
+                    "23.4% OPM",
+                    "6.3x P/S · 39.9x P/E"
+                  ],
+                  [
+                    "Valiant Comm (VALIANT)",
+                    "IN · Grid Cyber HW & Quantum-Safe Keys",
+                    "₹2,145 Cr",
+                    "+114.7%",
+                    "+52.3% TTM",
+                    "39.4% OPM",
+                    "22.4x P/S · 73.2x P/E"
+                  ],
+                  [
+                    "iValue Info (IVALUE)",
+                    "IN · Pure-Play Cybersecurity VAD",
+                    "₹1,738 Cr",
+                    "+44.8% (3M)",
+                    "+9.8% 3Y",
+                    "14.8% OPM",
+                    "2.0x P/S · 16.9x P/E"
+                  ],
+                  [
+                    "Black Box (BBOX)",
+                    "IN · Network Security SI & 24x7 XDR SOC",
+                    "₹17,654 Cr",
+                    "+80.4%",
+                    "+41.0% 3Y PAT",
+                    "9.2% OPM",
+                    "2.5x P/S · 56.8x P/E"
+                  ],
+                  [
+                    "TechD Cyber (TECHD)",
+                    "IN · IT/OT/Vehicle SOC & Provenance AI",
+                    "₹559 Cr",
+                    "+49.7% (1M)",
+                    "+106.2% TTM",
+                    "30.9% OPM",
+                    "7.7x P/S · 31.8x P/E"
+                  ],
+                  [
+                    "HCLTech (HCLTECH)",
+                    "IN · Global Cyber Fusion & AI Resilience",
+                    "₹3,82,627 Cr",
+                    "+28.1% (6M)",
+                    "+9.1% 3Y",
+                    "20.6% OPM",
+                    "2.8x P/S · 19.8x P/E"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
         {
           "id": "cdmo-molecules-india",
           "type": "cdmo_deck",

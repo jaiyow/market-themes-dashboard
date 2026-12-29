@@ -2111,6 +2111,9 @@
             .map((r) => `${r.label} ${r.text}`)
             .join(" ")}`
       ),
+      ...(article.fullReportSections || []).map(
+        (sec) => `${sec.heading} ${sec.kicker || ""} ${(sec.paragraphs || []).join(" ")}`
+      ),
     ];
     return chunks.join(" ").toLowerCase().includes(q);
   }

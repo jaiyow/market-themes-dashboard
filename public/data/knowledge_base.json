@@ -35,15 +35,15 @@
               "label": "McKinsey True Risk TAM"
             },
             {
-              "value": "7 Layers · 30+ Stocks",
-              "label": "US & India Stack Mapped"
+              "value": "7 Layers · 40+ Stocks",
+              "label": "US, India & Bank Stack"
             }
           ],
           "collapsedHighlights": [
             "US vs. India Threat & Fraud Quantum: US FBI IC3 losses hit $20.87B in 2025 (+26% YoY; $8.6B investment fraud, $3.05B BEC, $893M AI deepfake/voice scams) alongside Change Healthcare's $3.09B non-MFA Citrix ransomware shock and Salt Typhoon telecom espionage; India I4C losses sit at ₹22,495–22,845 Cr/yr (~75% fake stock/IPO apps, 8–9% 'Digital Arrest' video extortion from SE Asian compounds, ₹13,485 Cr+ lien-frozen via 1930) plus WazirX ($230M+), Star Health, and 8 listed Indian firms filing cyber incidents in 6 days (21–27 Dec 2026).",
             "TAM & The 7 Security Layers (Plain-English Architecture): Vended spending ($239.8B in 2026 → $372.8B–$412B+ by 2030 at 12–14% CAGR; India 18–22% CAGR) is only ~12% penetrated against McKinsey's $2.0T risk TAM as AI agents push non-human-to-human identity ratios past 80:1. Covers Network/SASE ($40B), Endpoint/EDR ($24B), Identity/PAM ($28B), Cloud/CNAPP ($26B), SecOps/SIEM ($20B), Data/DSPM & Resilience ($18B), and Managed Services & Hardware Trust ($105B).",
             "Moat Anatomy (R&D/Silicon vs. M&A Platformization) & Implementation: Contrasts organic single-architecture/silicon moats — Fortinet (FortiASIC, 33% GAAP OPM), Cloudflare (single-pass Anycast), Rubrik (data gravity), eMudhra (WebTrust Root CA) — against $130B+ in platform M&A: CrowdStrike+Zscaler ($43.9B Nov 2026), Google+Wiz ($32B Mar 2026), Cisco+Splunk ($28B), Palo Alto+CyberArk ($21.1B Feb 2026 + Terra Security Dec 2026), plus US/India integrators & VADs (ACN, BAH, LDOS, TCS, HCLTECH, INFY, BBOX, ESDS, IVALUE, TECHD).",
-            "Hardware/Offline Renaissance & Frontier AI Labs: Explains why physics beats code via Optical Data Diodes (one-way laser fiber, Owl, Valiant Comm), HSMs & Post-Quantum Key Exchange (Thales, VALIANT Dec 24 2026 PQC filing), FIDO2 YubiKeys, Confidential Computing TEEs (~25% CAGR, NVIDIA/AMD/Intel), and Offline LTO Tape. Evaluates DARPA AIxCC, DeepMind's 'Big Sleep' (first autonomous AI zero-day pre-emption, CVE-2025-6965), Anthropic Project Glasswing, and why Alphabet (GOOGL: Gemini + Wiz + Mandiant at 15.1x P/E) is best positioned among AI labs."
+            "Section 8 — Indian Banks Cyber Infra Overhaul, Hardware Trust & AI Labs: Maps the exact beneficiaries of RBI's July 2026 Cyber Resilience Directions, MuleHunter.AI, & May 2027 DPDP deadline across Indian banks — eMudhra (80+ FIs, 47-day TLS CLM & bank PQC), Dynacons DSSL (14.8x P/E, RBI/NPCI/Central Bank of India SOCs), NPST (+87% sales, eFRM anti-mule), iValue (16.9x P/E, 474 BFSI clients, 13-OEM stack), ESDS (co-op bank SOC cloud), OFSS, Protean (400+ banks, Dec '26 CERT-In), Valiant Comm (Dec '26 Quantum-Safe Key Exchange), TechD & Thales HSMs — alongside DeepMind's 'Big Sleep' & Alphabet's #1 AI-cyber stack."
           ],
           "executiveBrief": {
             "title": "Graduate Mental Model: Why 80% of Attacks 'Log In' Rather Than 'Break In' — and Where Economic Value Accrues",
@@ -120,13 +120,20 @@
                 "name": "L6: Data DSPM & Resilience",
                 "valueText": "$18B",
                 "pct": 23
+              },
+              {
+                "storyId": "indian-banks-cyber-beneficiaries",
+                "name": "Sec 8: Indian Banks Cyber Spend",
+                "valueText": "RBI '26",
+                "pct": 36,
+                "highlight": true
               }
             ]
           },
           "stories": [
             {
               "id": "us-threats-fraud-quantum",
-              "cardNumber": "1/16",
+              "cardNumber": "1/18",
               "category": "1. US & India Threats",
               "tag": "Threat Landscape · United States",
               "titleBlue": "US Cyber Fraud",
@@ -205,7 +212,7 @@
             },
             {
               "id": "india-threats-fraud-quantum",
-              "cardNumber": "2/16",
+              "cardNumber": "2/18",
               "category": "1. US & India Threats",
               "tag": "Threat Landscape · India",
               "titleBlue": "India's ₹22,500 Cr",
@@ -278,7 +285,7 @@
             },
             {
               "id": "state-espionage-dec2026-wave",
-              "cardNumber": "3/16",
+              "cardNumber": "3/18",
               "category": "1. US & India Threats",
               "tag": "Critical Infra & Nation-State APTs",
               "titleBlue": "Salt Typhoon",
@@ -351,7 +358,7 @@
             },
             {
               "id": "tam-trajectory-2030",
-              "cardNumber": "4/16",
+              "cardNumber": "4/18",
               "category": "2. TAM & Growth Drivers",
               "tag": "Market Sizing · 2024–2030E",
               "titleBlue": "$240B Vended Spend",
@@ -436,7 +443,7 @@
             },
             {
               "id": "agentic-identity-regulation-drivers",
-              "cardNumber": "5/16",
+              "cardNumber": "5/18",
               "category": "2. TAM & Growth Drivers",
               "tag": "Secular Multipliers · AI Agents & Law",
               "titleBlue": "80:1 Machine Identities",
@@ -509,7 +516,7 @@
             },
             {
               "id": "layers-1-2-network-endpoint",
-              "cardNumber": "6/16",
+              "cardNumber": "6/18",
               "category": "3. The 7 Security Layers",
               "tag": "Graduate Guide · Layers 1 & 2",
               "titleBlue": "Layers 1 & 2:",
@@ -588,7 +595,7 @@
             },
             {
               "id": "layers-3-4-identity-cloud",
-              "cardNumber": "7/16",
+              "cardNumber": "7/18",
               "category": "3. The 7 Security Layers",
               "tag": "Graduate Guide · Layers 3 & 4",
               "titleBlue": "Layers 3 & 4:",
@@ -667,7 +674,7 @@
             },
             {
               "id": "layers-5-6-secops-data",
-              "cardNumber": "8/16",
+              "cardNumber": "8/18",
               "category": "3. The 7 Security Layers",
               "tag": "Graduate Guide · Layers 5, 6 & 7",
               "titleBlue": "Layers 5–7:",
@@ -736,7 +743,7 @@
             },
             {
               "id": "moat-organic-rd-silicon",
-              "cardNumber": "9/16",
+              "cardNumber": "9/18",
               "category": "4. Moats: R&D vs. M&A",
               "tag": "Moat Archetype A · Organic R&D & Silicon",
               "titleBlue": "Organic R&D Moats:",
@@ -821,7 +828,7 @@
             },
             {
               "id": "moat-ma-platformization",
-              "cardNumber": "10/16",
+              "cardNumber": "10/18",
               "category": "4. Moats: R&D vs. M&A",
               "tag": "Moat Archetype B · $130B+ M&A Consolidation",
               "titleBlue": "$130B+ M&A Wave:",
@@ -900,7 +907,7 @@
             },
             {
               "id": "us-implementation-integrators",
-              "cardNumber": "11/16",
+              "cardNumber": "11/18",
               "category": "5. US & India Integrators",
               "tag": "Implementation Channel · United States",
               "titleBlue": "US Integrators",
@@ -985,7 +992,7 @@
             },
             {
               "id": "layer-7-services-integrators",
-              "cardNumber": "12/16",
+              "cardNumber": "12/18",
               "category": "5. US & India Integrators",
               "tag": "Implementation Channel · India",
               "titleBlue": "India's Dual Engine:",
@@ -1070,7 +1077,7 @@
             },
             {
               "id": "hardware-diodes-hsm-pqc",
-              "cardNumber": "13/16",
+              "cardNumber": "13/18",
               "category": "6. Hardware & Offline Tech",
               "tag": "Physical & Cryptographic Hardware",
               "titleBlue": "When Physics Beats Code:",
@@ -1149,7 +1156,7 @@
             },
             {
               "id": "hardware-confidential-computing-tape",
-              "cardNumber": "14/16",
+              "cardNumber": "14/18",
               "category": "6. Hardware & Offline Tech",
               "tag": "Silicon Enclaves & Offline Vaults",
               "titleBlue": "Confidential Silicon",
@@ -1222,8 +1229,8 @@
             },
             {
               "id": "ai-labs-cyber-frontier",
-              "cardNumber": "15/16",
-              "category": "7. AI Labs & Stock Matrix",
+              "cardNumber": "15/18",
+              "category": "7. Frontier AI Labs",
               "tag": "Frontier AI Labs · Defense vs. Offense",
               "titleBlue": "AI Labs in Cyber:",
               "titleDark": "DeepMind's 'Big Sleep' pre-empts zero-days; Alphabet best placed",
@@ -1300,9 +1307,185 @@
               }
             },
             {
+              "id": "indian-banks-rbi-triggers",
+              "cardNumber": "16/18",
+              "category": "8. Indian Banks Cyber Infra",
+              "tag": "Section 8A · RBI 2026 Mandate & PSU Bank Blueprint",
+              "titleBlue": "Indian Banks",
+              "titleDark": "forced into a cyber capex wave by RBI's July 2026 Directions",
+              "mcap": "RBI DAKSH 6-Hr Clock · MuleHunter.AI · DPDP May 2027.",
+              "subtitle": "After 4 banks disclosed cyber incidents in 6 days (Dec 2026), Bank of India's Q2 FY27 deck reveals what PSU & private banks are urgently buying.",
+              "kpis": [
+                {
+                  "value": "6 Hours",
+                  "label": "mandatory RBI DAKSH reporting clock"
+                },
+                {
+                  "value": "30+ Banks",
+                  "label": "live on RBIH MuleHunter.AI"
+                },
+                {
+                  "value": "13 May 2027",
+                  "label": "DPDP compliance deadline (₹250 Cr fine)"
+                },
+                {
+                  "value": "47 Days",
+                  "label": "upcoming TLS cert renewal cycle"
+                }
+              ],
+              "barsTitle": "Where an Indian Bank's New Cyber Rupee Goes (Indicative Split)",
+              "bars": [
+                {
+                  "label": "Global OEMs & Payment HSMs",
+                  "valueText": "~42%",
+                  "pct": 100,
+                  "highlight": false
+                },
+                {
+                  "label": "24x7 C-SOC, Cloud & Bank SIs",
+                  "valueText": "~26%",
+                  "pct": 62,
+                  "highlight": true
+                },
+                {
+                  "label": "eFRM Anti-Mule & Core AML",
+                  "valueText": "~15%",
+                  "pct": 36,
+                  "highlight": true
+                },
+                {
+                  "label": "PKI, 47-Day Certs, IAM & PQC",
+                  "valueText": "~10%",
+                  "pct": 24,
+                  "highlight": true
+                },
+                {
+                  "label": "Bi-Annual CERT-In VAPT/Audit",
+                  "valueText": "~7%",
+                  "pct": 18,
+                  "highlight": false
+                }
+              ],
+              "rows": [
+                {
+                  "label": "RBI Jul 2026 Directions",
+                  "text": "Bans CISOs from reporting to Heads of IT, enforces a 6-hour DAKSH breach clock, and mandates 6-monthly VAPT, API red-teaming, and third-party vendor audits across commercial banks.",
+                  "highlight": true
+                },
+                {
+                  "label": "Inside Bank of India's deck",
+                  "text": "BOI's Q2 FY27 presentation (Slide 47, 23 Oct 2026) discloses live adoption of MuleHunter.AI + I4C + AMLOCK, AI-enabled Red Teaming, a Quantum-Safe PQC policy, and defenses against 'Mythos-class' AI attacks!"
+                },
+                {
+                  "label": "47-Day TLS & .bank.in",
+                  "text": "RBI's exclusive .bank.in domain migration and shrinking 47-day TLS certificate lifespans make manual spreadsheet certificate renewals impossible—forcing automated PKI/CLM software."
+                },
+                {
+                  "label": "Co-op & SFB catch-up",
+                  "text": "Hundreds of urban/rural co-operative banks and SFBs lack in-house cyber engineers, forcing turnkey outsourcing to RBI-localized sovereign cloud SOCs and CERT-In MSSPs."
+                }
+              ],
+              "footer": "Sources: RBI Directions (Jul 2026); Bank of India Q2 FY27 Deck p. 47; eMudhra Dec 2026 Deck.",
+              "deepDive": {
+                "whyItMatters": "Remember RBI's past digital-onboarding and credit-card embargoes on major private banks for IT/DR lapses: for an Indian bank CEO, under-spending on cyber resilience risks a direct regulatory freeze on loan and deposit growth.",
+                "watchpoints": "Track quarterly BFSI order-book disclosures ahead of the 13 May 2027 DPDP compliance milestone and co-operative bank onboarding onto MuleHunter.AI and SECaaS clouds."
+              }
+            },
+            {
+              "id": "indian-banks-cyber-beneficiaries",
+              "cardNumber": "17/18",
+              "category": "8. Indian Banks Cyber Infra",
+              "tag": "Section 8B · Listed Indian Bank Cyber Beneficiaries",
+              "titleBlue": "Who Wins From Banks:",
+              "titleDark": "eMudhra, Dynacons, NPST, iValue, ESDS, OFSS & Valiant",
+              "mcap": "12 Listed Indian Winners + Global OEM Stack (TheWrap MCP).",
+              "subtitle": "iValue notes a single RBI/DPDP mandate needs ~13 curated tools—creating direct revenue visibility across PKI, PSU-bank SOC integrators, eFRM switches & VADs.",
+              "kpis": [
+                {
+                  "value": "80+ FIs",
+                  "label": "eMudhra BFSI clients (PKI/IAM/PQC)"
+                },
+                {
+                  "value": "14.8x P/E",
+                  "label": "Dynacons (RBI, NPCI & CBI SOC wins)"
+                },
+                {
+                  "value": "+87.1% Sales",
+                  "label": "NPST growth (UPI + eFRM anti-mule)"
+                },
+                {
+                  "value": "474 BFSI Clients",
+                  "label": "iValue Info (16.9x P/E, 13-OEM stack)"
+                }
+              ],
+              "barsTitle": "Key Listed Indian Bank Cyber Beneficiaries — TTM Sales Growth",
+              "bars": [
+                {
+                  "label": "TechD (Co-op/BFSI SOC)",
+                  "valueText": "+106.2%",
+                  "pct": 100,
+                  "highlight": false
+                },
+                {
+                  "label": "NPST (UPI + eFRM Fraud)",
+                  "valueText": "+87.1%",
+                  "pct": 82,
+                  "highlight": true
+                },
+                {
+                  "label": "Valiant (BFSI/Grid PQC HW)",
+                  "valueText": "+52.3%",
+                  "pct": 49,
+                  "highlight": true
+                },
+                {
+                  "label": "Coforge (BFSI Identity SI)",
+                  "valueText": "+41.2%",
+                  "pct": 39,
+                  "highlight": false
+                },
+                {
+                  "label": "eMudhra (80+ FIs PKI/IAM)",
+                  "valueText": "+28.6%",
+                  "pct": 27,
+                  "highlight": true
+                },
+                {
+                  "label": "Dynacons (RBI/NPCI/CBI SI)",
+                  "valueText": "+21.7%",
+                  "pct": 21,
+                  "highlight": true
+                }
+              ],
+              "rows": [
+                {
+                  "label": "1. PKI, Certs & PQC",
+                  "text": "eMudhra (EMUDHRA ₹4,888 Cr, 80+ FIs, CertiNext 47-day CLM, SecurePass PAM, PrivaTrust DPDP & bank PQC); Protean (400+ banks + Dec 17 '26 CERT-In empanelment); Valiant Comm (Dec 24 '26 Quantum-Safe Key Exchange).",
+                  "highlight": true
+                },
+                {
+                  "label": "2. Bank SOC & Cloud SIs",
+                  "text": "Dynacons (DSSL ₹1,363 Cr, 14.8x P/E, 39.5% ROCE — RBI, NPCI & Central Bank of India wins across 1,500+ sites); ESDS (₹11,932 Cr, co-op/commercial bank sovereign cloud SIEM); Tata Comm (Vayu Cloud + BFSI UEBA SOC); Black Box; Unified Data (13.1x P/E, 53.6% ROCE)."
+                },
+                {
+                  "label": "3. Anti-Mule & Core AML",
+                  "text": "NPST (₹3,565 Cr, +87% sales, real-time eFRM payment fraud engine + Sahakar Sarathi co-op bank win); Oracle Fin Serv (OFSS ₹79,668 Cr, 22.3x P/E, 51.6% OPM Flexcube + FCCM AML); TCS, Infosys & Coforge (Dec 23 '26 identity-security tie-up)."
+                },
+                {
+                  "label": "4. VADs, VAPT & HSMs",
+                  "text": "iValue Info (IVALUE ₹1,738 Cr, 16.9x P/E, 474 BFSI clients buying 13-tool RBI/DPDP stacks); CERT-In VAPT/SOC specialists TechD (Dec 18 '26 co-op bank/NBFC orders), Kratikal, Sattrix, TAC, Quick Heal & AAA Tech; plus global OEMs Thales (payShield HSMs), PANW/CyberArk, FTNT & RBRK."
+                }
+              ],
+              "footer": "Verified from H1/Q2 FY27 decks & Dec 2026 NSE/BSE filings via TheWrap MCP.",
+              "deepDive": {
+                "whyItMatters": "While Tier-1 private banks (HDFC, ICICI, Axis) buy global OEM licenses (Thales payShield HSMs, PANW/CyberArk, CrowdStrike, Rubrik) fulfilled through iValue/Redington and TCS/HCLTech, PSU and Co-operative banks rely heavily on domestic turnkey integrators and sovereign platforms—making eMudhra, Dynacons (14.8x P/E), NPST, iValue (16.9x P/E), and ESDS prime direct beneficiaries.",
+                "watchpoints": "Read Section 8 in 'Full Primer Report' mode (top-right button) for the complete 6-bucket Indian Bank Cybersecurity Architecture & 12-stock Beneficiary Valuation Table."
+              }
+            },
+            {
               "id": "equity-regime-valuation-risks",
-              "cardNumber": "16/16",
-              "category": "7. AI Labs & Stock Matrix",
+              "cardNumber": "18/18",
+              "category": "9. Stock Matrix & Risks",
               "tag": "Institutional Playbook · US & India",
               "titleBlue": "Stock Playbook:",
               "titleDark": "Stage-2 US leaders, Indian RS outliers & Top 5 Risks",
@@ -1381,7 +1564,7 @@
               "footer": "Script-verified US & India Market Regimes (29 Dec 2026) + TheWrap MCP. Not investment advice.",
               "deepDive": {
                 "whyItMatters": "Pairing high-growth R&D/Platform winners (FTNT, PANW, CRWD, RBRK) with GARP cash-flow compounders and integrators/AI-cloud owners (GOOGL 15.1x P/E, QLYS 28.9x Fwd P/E, BAH 16.3x P/E, EMUDHRA, IVALUE 16.9x P/E) captures the 12%–22% secular cyber tailwind without over-concentrating in 45x P/S multiples.",
-                "watchpoints": "Click 'Full Primer Report' in the top-right toggle bar to read all 10 graduate-level chapters, full US & India valuation matrices, and the complete Sources & Evidence Ledger."
+                "watchpoints": "Click 'Full Primer Report' in the top-right toggle bar to read all 9 graduate-level chapters (including Section 8 on Indian Banks), full US & India valuation matrices, and the complete Sources & Evidence Ledger."
               }
             }
           ],
@@ -1688,8 +1871,167 @@
               ]
             },
             {
+              "shortTitle": "Indian Banks Beneficiaries",
+              "kicker": "SECTION 8 · INDIAN BANKS CYBER INFRASTRUCTURE OVERHAUL",
+              "heading": "Indian Banks Implementing Cybersecurity Infra Updates: Regulatory Triggers & Listed Beneficiaries",
+              "analogy": "An Indian bank today is like a high-speed train station processing thousands of instant UPI, IMPS, mobile-lending, and Account Aggregator passengers every second—while connected to legacy mainframe tracks and thousands of rural branches. Under RBI's binding July 2026 Directions, if a bank's cyber signaling fails, RBI doesn't just levy a fine—it can halt the bank from onboarding new digital customers or issuing cards altogether.",
+              "paragraphs": [
+                "Why Indian Banks Face a Non-Discretionary Cyber Capex Supercycle (2026–2028): Effective July 31, 2026, the Reserve Bank of India (Commercial Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (followed by Payment System Operator Directions in Nov 2026) replaced advisory circulars with strict statutory law. CISOs must report independently of the Head of IT; material breaches must be reported to RBI's DAKSH portal and CERT-In within 6 hours (explaining why CSB Bank, Bank of India, Karur Vysya Bank, Punjab & Sind Bank, and SBI Life all filed cyber disclosures within 6 days in Dec 2026); customer-facing apps require 6-monthly VAPT and annual red-teaming; and third-party fintech vendors face mandatory concentration audits.",
+                "Simultaneously, three technological upgrades are hitting every bank CISO's desk at once: (1) Real-time Anti-Mule & Payment Fraud engines integrating RBI Innovation Hub's MuleHunter.AI (already live across 30+ banks), I4C's Suspect Registry, and Enterprise Fraud Risk Management (eFRM); (2) Automated Certificate Lifecycle Management (CLM) and DPDP consent architectures ahead of the 13 May 2027 DPDP compliance deadline (₹250 Cr penalties), RBI's exclusive .bank.in domain migration, and shrinking 47-day TLS certificate lifespans; and (3) Post-Quantum Cryptography (PQC) & AI Defense—vividly confirmed by Bank of India's Q2 FY27 investor presentation (Slide 47, 23 Oct 2026), which explicitly disclosed live deployment of MuleHunter.AI + AMLOCK, AI-Enabled Red Teaming, a Quantum-Safe PQC Bank Policy, and an action plan against 'Mythos-class' AI-generated cyber attacks.",
+                "As iValue Infosolutions management highlighted on its Q3 FY26 earnings call, 'a single RBI / DPDP / SEBI compliance mandate requires a curated stack of ~13 different solutions.' Below are the exact 6 vendor buckets and listed companies capturing Indian banks' cybersecurity rupee spend:"
+              ],
+              "bullets": [
+                {
+                  "lead": "1. Cryptographic Identity, 47-Day Certs (CLM), Zero-Trust IAM & Bank PQC:",
+                  "text": "eMudhra (EMUDHRA, ₹4,888 Cr Mcap, 39.9x P/E, 23.4% OPM) already serves 80+ Indian financial institutions (Dec 2, 2026 Investor Day p. 11–12) and is cross-selling CertiNext (47-day TLS automation), SecurePass (PAM/SSO), PrivaTrust (DPDP), and Post-Quantum Readiness Assessments to large banks. Protean eGov (PROTEAN, ₹2,957 Cr) powers e-KYC/e-Sign across 400+ banks and won CERT-In Empanelment on 17 Dec 2026. Valiant Communications (VALIANT, ₹2,145 Cr, 39.4% OPM) serves BFSI critical networks and added Quantum-Safe Key Exchange on 24 Dec 2026."
+                },
+                {
+                  "lead": "2. PSU & Co-op Bank System Integrators, Sovereign Cloud & Managed C-SOC:",
+                  "text": "Dynacons Systems & Solutions (DSSL, ₹1,363 Cr Mcap, 14.8x P/E, 0.85x P/S, 39.5% ROCE) holds marquee wins directly from RBI, NPCI, and Central Bank of India, running SIEM/SOAR & IAM/PAM Managed SOCs across 1,500+ sites. ESDS Software (ESDS, ₹11,932 Cr, 49.6% FY26 OPM) hosts co-operative and commercial banks on its RBI-localized BFSI Sovereign Cloud + Managed SIEM SOC. Tata Communications (Vayu Sovereign Cloud + BFSI UEBA/SOAR SOCs, e.g., Kotak AMC), Black Box (+80.4% 1Y, 24x7 BFSI XDR SOC), and Unified Data Tech (13.1x P/E, 53.6% ROCE) wire Tier-1/2 bank data centers."
+                },
+                {
+                  "lead": "3. Real-Time Payment Switch Fraud (eFRM) & Core-Banking AML Hardening:",
+                  "text": "NPST (₹3,565 Cr Mcap, +87.1% sales growth, 23.9% OPM) powers bank UPI switches (Dec 9, 2026 Sahakar Sarathi co-op bank order) and sells its AI-led Enterprise Fraud Risk Management (eFRM) engine to catch real-time mule accounts. Oracle Financial Services (OFSS, ₹79,668 Cr, 22.3x P/E, 51.6% OPM, 65% ROCE) anchors Flexcube core banking & FCCM anti-money-laundering upgrades, alongside TCS (BaNCS), Infosys (Finacle), Coforge (Dec 23, 2026 identity-security partnership), and Persistent (+35.1% FY26 BFSI growth)."
+                },
+                {
+                  "lead": "4. Value-Added Distributors (The 13-Tool Compliance Stack Aggregators):",
+                  "text": "iValue Infosolutions (IVALUE, ₹1,738 Cr Mcap, 16.9x P/E, 22.0% ROCE, +44.8% 3M) serves 474 enterprise BFSI clients—its largest vertical—bundling multi-OEM global security stacks alongside Redington (11.5x P/E) and Rashi Peripherals (10.6x P/E)."
+                },
+                {
+                  "lead": "5. CERT-In Bi-Annual VAPT, AI Red-Teaming, IS Audits & Co-op Bank MSSPs:",
+                  "text": "TechD Cybersecurity (TECHD, ₹559 Cr, +106.2% sales, Dec 18, 2026 co-op bank/NBFC/broker order wins), Kratikal Tech (+76.1% FY26 sales, VAPT & Threatcop phishing defense), Sattrix (24/7 SOC), TAC Infosec (BFSI AppSec), Quick Heal (Seqrite enterprise BFSI wins), and AAA Technologies (PSU bank IS Audits)."
+                },
+                {
+                  "lead": "6. Global OEM Software & Payment HSM Hardware Leaders:",
+                  "text": "~40%–55% of Tier-1 Indian bank security capex buys Thales payShield/Luna HSMs (encrypting UPI/RuPay/ATM PIN blocks), Palo Alto + CyberArk PAM, Fortinet branch SD-WAN firewalls, CrowdStrike EDR, Cisco/Splunk SIEM, and Rubrik immutable core-banking clean rooms."
+                }
+              ],
+              "table": {
+                "caption": "Section 8 Scorecard: Top Listed Beneficiaries of Indian Bank Cybersecurity Upgrades (TheWrap MCP · 28 Dec 2026)",
+                "headers": [
+                  "Company (Ticker)",
+                  "Indian Bank Cyber Role",
+                  "Mcap (₹ Cr)",
+                  "Sales / PAT Growth",
+                  "OPM · ROCE",
+                  "Valuation",
+                  "Verified BFSI Filing Proof"
+                ],
+                "rows": [
+                  [
+                    "eMudhra (EMUDHRA)",
+                    "PKI, 47-day TLS CLM, PAM/SSO, DPDP & Bank PQC",
+                    "₹4,888 Cr",
+                    "+28.6% / +29.0%",
+                    "23.4% · 15.8%",
+                    "39.9x P/E · 6.3x P/S",
+                    "Dec 2 '26 Deck: 80+ Indian FIs; PQC for large banks"
+                  ],
+                  [
+                    "Dynacons (DSSL)",
+                    "PSU Bank SI & Managed C-SOC (SIEM/SOAR/PAM)",
+                    "₹1,363 Cr",
+                    "+21.7% / +16.8%",
+                    "10.7% · 39.5%",
+                    "14.8x P/E · 0.85x P/S",
+                    "H1 FY27 Deck: RBI, NPCI & Central Bank of India wins"
+                  ],
+                  [
+                    "NPST (NPST)",
+                    "UPI Switch & Real-Time eFRM Anti-Mule Engine",
+                    "₹3,565 Cr",
+                    "+87.1% / +71.4%",
+                    "23.9% · 14.6%",
+                    "74.4x P/E · 15.0x P/S",
+                    "FY26 AR eFRM + Dec 9 '26 Sahakar Sarathi co-op order"
+                  ],
+                  [
+                    "iValue Info (IVALUE)",
+                    "Cyber VAD ('13-OEM Stack' per RBI/DPDP project)",
+                    "₹1,738 Cr",
+                    "+9.8% / +17.9% 3Y",
+                    "14.8% · 22.0%",
+                    "16.9x P/E · 2.0x P/S",
+                    "H1 FY27 Deck: 474 BFSI enterprise clients (#1 vertical)"
+                  ],
+                  [
+                    "ESDS Software (ESDS)",
+                    "RBI-Localized BFSI Sovereign Cloud + SIEM SOC",
+                    "₹11,932 Cr",
+                    "+30.7% / +116.1%",
+                    "49.6% · 25.2% ROE",
+                    "98.6x P/E · 25.3x P/S",
+                    "RHP & Q2 FY27 Deck: Co-op/commercial bank SECaaS"
+                  ],
+                  [
+                    "Oracle Fin (OFSS)",
+                    "Flexcube Core Banking + FCCM AML/Fraud Suite",
+                    "₹79,668 Cr",
+                    "+28.1% / +50.4%",
+                    "51.6% · 65.0%",
+                    "22.3x P/E · 8.8x P/S",
+                    "Core banking & financial-crime engine across major banks"
+                  ],
+                  [
+                    "Protean eGov (PROTEAN)",
+                    "e-KYC/e-Sign/AA across 400+ banks + CERT-In Audit",
+                    "₹2,957 Cr",
+                    "+19.5% / -17.5%",
+                    "10.1% · 10.0%",
+                    "37.0x P/E · 2.8x P/S",
+                    "400+ banks wired + Dec 17 '26 CERT-In empanelment"
+                  ],
+                  [
+                    "Valiant Comm (VALIANT)",
+                    "BFSI/Grid Cyber Hardware & Quantum-Safe Keys",
+                    "₹2,145 Cr",
+                    "+52.3% / +114.1%",
+                    "39.4% · 39.6%",
+                    "73.2x P/E · 22.4x P/S",
+                    "FY26 AR BFSI vertical + Dec 24 '26 PQC Key Exchange"
+                  ],
+                  [
+                    "Unified Data (UNIFIED)",
+                    "BFSI Data-Center, Firewall & Endpoint Security SI",
+                    "₹679 Cr",
+                    "+37.4% / +75.8%",
+                    "15.1% · 53.6%",
+                    "13.1x P/E · 1.9x P/S",
+                    "FY26 AR: BFSI major revenue anchor, debt-free"
+                  ],
+                  [
+                    "Tata Comm (TATACOMM)",
+                    "Vayu Sovereign Cloud, DDoS & BFSI UEBA/SOAR SOC",
+                    "₹49,126 Cr",
+                    "+9.1% / -33.1%",
+                    "19.9% · 15.6%",
+                    "37.7x P/E · 1.9x P/S",
+                    "FY26 AR p. 20: Kotak AMC proactive BFSI SOC transformation"
+                  ],
+                  [
+                    "TechD Cyber (TECHD)",
+                    "CERT-In VAPT & Managed SOC for Co-op Banks/NBFCs",
+                    "₹559 Cr",
+                    "+106.2% / +66.6%",
+                    "30.9% · 32.2%",
+                    "31.8x P/E · 7.7x P/S",
+                    "Dec 18 '26 Filing: Co-op banks, NBFCs, brokers & AMCs"
+                  ],
+                  [
+                    "Coforge (COFORGE)",
+                    "BFSI Engineering & Identity-Security Integration",
+                    "₹98,430 Cr",
+                    "+41.2% / +68.3%",
+                    "19.1% · 15.7%",
+                    "43.2x P/E · 4.8x P/S",
+                    "Dec 23 '26 Filing: Strategic identity-security partnership"
+                  ]
+                ]
+              }
+            },
+            {
               "shortTitle": "US & India Stock Matrix",
-              "kicker": "CHAPTER 8 · INSTITUTIONAL EQUITY BENCHMARKING & RISKS",
+              "kicker": "CHAPTER 9 · INSTITUTIONAL EQUITY BENCHMARKING & RISKS",
               "heading": "US & India Listed Equity Benchmarks, Market Regime & Top 5 Risks (As of 29 Dec 2026)",
               "paragraphs": [
                 "Deterministic stock-analysis market_environment.py diagnostics on 29 Dec 2026 confirm a Selective / Narrow-Leadership US regime where Software (IGV: 73.4 score, +9.7% 21D) is a top-3 momentum sector and US cyber leaders sit firmly in Stage-2 uptrends (RS 88–100). In India's broader Hard-Money regime (EM/XP = 5.9, Nifty 50 -1.3% 21D), pure-play cybersecurity, PKI, quantum-safe hardware, and cyber VAD stocks exhibit standout relative strength: eMudhra (+77.5% 21D RS Alpha, +67.8% 1M), Valiant Communications (+114.7% 1Y), TechD (+49.7% 1M), and iValue Infosolutions (+37.9% 1M).",

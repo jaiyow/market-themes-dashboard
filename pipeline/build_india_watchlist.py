@@ -42,6 +42,7 @@ logger = logging.getLogger("build_india_watchlist")
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SEED_FILE = ROOT_DIR / "pipeline" / "india_watchlist_seed.json"
+TAXONOMY_IN_FILE = ROOT_DIR / "pipeline" / "taxonomy_in.json"
 OUTPUT_FILE = ROOT_DIR / "public" / "data" / "india_watchlist.json"
 
 CATEGORY_WEIGHTS: Dict[str, int] = {
@@ -274,6 +275,33 @@ def build_india_watchlist() -> Dict[str, Any]:
                 if not meta_map[t].get("filings") and item.get("filings"):
                     meta_map[t]["filings"] = item["filings"]
 
+    # Also include all NSE stocks from taxonomy_in.json so HVE / HV52W (6D) discovers volume breakouts across the full India universe on every refresh
+    if TAXONOMY_IN_FILE.exists():
+        try:
+            tax_in = json.loads(TAXONOMY_IN_FILE.read_text(encoding="utf-8"))
+            for th in tax_in.get("themes", []):
+                th_name = th.get("name") or "NSE Equities"
+                for sub in th.get("subthemes", []):
+                    sub_name = sub.get("name") or th_name
+                    for raw_t in sub.get("tickers", []):
+                        sym = raw_t[:-3].upper() if raw_t.upper().endswith(".NS") else raw_t.upper()
+                        if sym and sym not in meta_map:
+                            meta_map[sym] = {
+                                "ticker": sym,
+                                "company": sym,
+                                "industry": sub_name,
+                                "mcap_cr": 0.0,
+                                "stage": "S2",
+                                "rs": 75,
+                                "ret_1y": "--",
+                                "sales_growth": "--",
+                                "profit_growth": "--",
+                                "scans": [sub_name],
+                                "filings": [],
+                            }
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("[India Watchlist] Could not merge taxonomy_in.json: %s", exc)
+
     all_symbols = sorted(meta_map.keys())
     logger.info("[India Watchlist] Fetching 5Y OHLCV + NSE Live MCP overlay for %d unique stocks...", len(all_symbols))
 
@@ -339,9 +367,12 @@ def build_india_watchlist() -> Dict[str, Any]:
     )
     hve_entries = hve_entries[:30]
 
+    fund_candidates = [e for e in seed.get("fundamental", []) if e["ticker"] in ta_cache][:30]
+    tech_candidates = [e for e in seed.get("technical", []) if e["ticker"] in ta_cache][:30]
+
     # Fetch direct official NSE announcement PDF links ONLY for stocks appearing in final 3 watchlists
     final_symbols = sorted(
-        {e["ticker"] for e in seed.get("fundamental", [])[:30] + seed.get("technical", [])[:30] + hve_entries if e["ticker"] in ta_cache}
+        {e["ticker"] for e in fund_candidates + tech_candidates + hve_entries if e["ticker"] in ta_cache}
     )
     nse_anns_map = fetch_nse_corporate_announcements(final_symbols)
 
@@ -408,8 +439,8 @@ def build_india_watchlist() -> Dict[str, Any]:
             )
         return out
 
-    fund_list = format_watchlist(seed.get("fundamental", [])[:30])
-    tech_list = format_watchlist(seed.get("technical", [])[:30])
+    fund_list = format_watchlist(fund_candidates)
+    tech_list = format_watchlist(tech_candidates)
     hve_list = format_watchlist(hve_entries)
 
     dataset = {

@@ -4660,3 +4660,24 @@ html[data-theme="light"] .primer-table th {
   background: #f8fafc;
   color: #0f172a;
 }
+
+/* India Refresh All Toolbar & Status Layout */
+.india-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.iwl-subbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .india-top-actions {
+    width: 100%;
+    justify-content: center;
+  }
+}

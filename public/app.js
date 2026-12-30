@@ -115,7 +115,7 @@
     wlNamesCount: document.getElementById("wl-names-count"),
     wlLookupInput: document.getElementById("wl-lookup-input"),
     wlRows: document.getElementById("wl-rows"),
-    // India Watchlist
+    // India Watchlist & India Global Refresh Controls
     indiaWatchlistView: document.getElementById("india-watchlist-view"),
     iwlTabs: document.getElementById("iwl-tabs"),
     iwlSort: document.getElementById("iwl-sort"),
@@ -123,6 +123,13 @@
     iwlSubtitle: document.getElementById("iwl-subtitle"),
     iwlCount: document.getElementById("iwl-count"),
     iwlCards: document.getElementById("iwl-cards"),
+    iwlRefreshBtn: document.getElementById("iwl-refresh-btn"),
+    iwlGhConfigBtn: document.getElementById("iwl-gh-config-btn"),
+    iwlStatusMsg: document.getElementById("iwl-status-msg"),
+    indiaTopActions: document.getElementById("india-top-actions"),
+    indiaTopRefreshBtn: document.getElementById("india-top-refresh-btn"),
+    indiaTopGhBtn: document.getElementById("india-top-gh-btn"),
+    indiaTopStatus: document.getElementById("india-top-status"),
     // Theme & Mobile Scatter Toggle
     btnThemeToggle: document.getElementById("btn-theme-toggle"),
     themeToggleIcon: document.getElementById("theme-toggle-icon"),
@@ -320,12 +327,25 @@
     el.canvasLoading.textContent = `Loading ${marketCode.toUpperCase()} dataset...`;
 
     try {
-      const res = await fetch(`./data/${marketCode}.json`, { cache: "no-cache" });
+      const res = await fetch(`./data/${marketCode}.json?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       state.cache[marketCode] = data;
       el.canvasLoading.classList.add("hidden");
       renderAll();
+      // Bypass GitHub Pages CDN cache lag if raw.githubusercontent.com holds a newer commit
+      if (window.location.hostname.endsWith("github.io")) {
+        fetchFreshJson(`data/${marketCode}.json`, true)
+          .then((rawData) => {
+            const locTs = data?.meta?.generated_at_utc || "";
+            const rawTs = rawData?.meta?.generated_at_utc || "";
+            if (rawTs && rawTs > locTs) {
+              state.cache[marketCode] = rawData;
+              if (state.market === marketCode) renderAll();
+            }
+          })
+          .catch(() => {});
+      }
     } catch (err) {
       el.canvasLoading.textContent = `Failed to load data/${marketCode}.json (${err.message}). Run pipeline/build_datasets.py.`;
       console.error(err);
@@ -384,6 +404,14 @@
     if (el.sbIndiaTools && el.sbUsTools) {
       el.sbIndiaTools.classList.toggle("hidden", state.region !== "india");
       el.sbUsTools.classList.toggle("hidden", state.region !== "us");
+    }
+    const onIndiaTab = state.market === "india" || state.market === "india-watchlist";
+    if (el.indiaTopActions) {
+      // Show topbar Refresh All on India Themes (India Watchlist already has its own inline Refresh All in .iwl-controls, or keep topbar visible on India Themes)
+      el.indiaTopActions.classList.toggle("hidden", state.market !== "india");
+    }
+    if (el.indiaTopStatus && !onIndiaTab) {
+      el.indiaTopStatus.classList.add("hidden");
     }
 
     // 2. Active nav item highlights
@@ -1317,6 +1345,7 @@
 
   const GH_REPO = "jaiyow/market-themes-dashboard";
   const GH_WORKFLOW = "us_watchlist_refresh.yml";
+  const GH_INDIA_WORKFLOW = "india_daily_update.yml";
   const GH_PAT_KEY = "gmt_gh_pat";
 
   function getGhPat() {
@@ -1324,9 +1353,13 @@
   }
 
   function syncGhDot() {
+    const connected = Boolean(getGhPat());
     if (el.wlGearDot) {
-      el.wlGearDot.classList.toggle("connected", Boolean(getGhPat()));
+      el.wlGearDot.classList.toggle("connected", connected);
     }
+    document.querySelectorAll("[data-gh-dot]").forEach((dot) => {
+      dot.classList.toggle("connected", connected);
+    });
   }
 
   function openGhModal() {
@@ -1608,7 +1641,8 @@
     }
     syncGhDot();
     closeGhModal();
-    el.wlStatusMsg.textContent = "GitHub token saved in browser. Click Refresh to run Finviz on GitHub.";
+    el.wlStatusMsg.textContent = "GitHub token saved. Click Refresh to trigger live updates.";
+    setIndiaRefreshStatus("GitHub token saved. Click Refresh All to run live NSE updates.");
   });
   el.ghTokenClear.addEventListener("click", () => {
     localStorage.removeItem(GH_PAT_KEY);
@@ -1616,6 +1650,7 @@
     syncGhDot();
     closeGhModal();
     el.wlStatusMsg.textContent = "GitHub token cleared.";
+    setIndiaRefreshStatus("GitHub token cleared.");
   });
   syncGhDot();
   el.wlNewsOnlyBtn.addEventListener("click", () => {
@@ -1632,8 +1667,209 @@
   });
 
   // =========================================================================
-  // India Watchlist Tab (TheWrap Scanners + Filings + NSE MCP 3-Pane TA Cards)
+  // India Watchlist Tab & Unified "Refresh All India Data" Engine
   // =========================================================================
+
+  function setIndiaRefreshStatus(htmlOrText, isHtml = false) {
+    [el.iwlStatusMsg, el.indiaTopStatus].forEach((node) => {
+      if (!node) return;
+      if (!htmlOrText) {
+        node.textContent = "";
+        if (node === el.indiaTopStatus) node.classList.add("hidden");
+        return;
+      }
+      if (node === el.indiaTopStatus && (state.market === "india" || state.market === "india-watchlist")) {
+        node.classList.remove("hidden");
+      }
+      if (isHtml) node.innerHTML = htmlOrText;
+      else node.textContent = htmlOrText;
+    });
+  }
+
+  function setIndiaRefreshSpinning(isRunning) {
+    [el.iwlRefreshBtn, el.indiaTopRefreshBtn].forEach((btn) => {
+      if (!btn) return;
+      btn.disabled = isRunning;
+      btn.classList.toggle("spinning", isRunning);
+    });
+    document.querySelectorAll(".india-refresh-label").forEach((lbl) => {
+      lbl.textContent = isRunning ? "Refreshing..." : "Refresh All";
+    });
+  }
+
+  async function fetchFreshJson(relPath, preferRaw = false) {
+    const bust = `t=${Date.now()}`;
+    if (preferRaw) {
+      try {
+        const rawRes = await fetch(
+          `https://raw.githubusercontent.com/${GH_REPO}/main/public/${relPath}?${bust}`,
+          { cache: "no-store" }
+        );
+        if (rawRes.ok) return await rawRes.json();
+      } catch (_e) {
+        // fallback to relative URL
+      }
+    }
+    const localRes = await fetch(`./${relPath}?${bust}`, { cache: "no-store" });
+    if (!localRes.ok) throw new Error(`HTTP ${localRes.status}`);
+    return await localRes.json();
+  }
+
+  async function reloadAllIndiaDatasets(preferRaw = true) {
+    const [indiaThemes, indiaWl, kbJson, usThemes, usWl] = await Promise.all([
+      fetchFreshJson("data/india.json", preferRaw).catch(() => null),
+      fetchFreshJson("data/india_watchlist.json", preferRaw).catch(() => null),
+      fetchFreshJson("data/knowledge_base.json", preferRaw).catch(() => null),
+      fetchFreshJson("data/us.json", preferRaw).catch(() => null),
+      fetchFreshJson("data/us_watchlist.json", preferRaw).catch(() => null),
+    ]);
+    if (indiaThemes) state.cache.india = indiaThemes;
+    if (indiaWl) state.indiaWatchlistData = indiaWl;
+    if (usThemes) state.cache.us = usThemes;
+    if (usWl) state.watchlistData = usWl;
+    if (kbJson) {
+      state.kbData = kbJson;
+      syncSidebarKbTabs();
+    }
+    if ((state.market === "india" || state.market === "us") && state.cache[state.market]) {
+      renderAll();
+    } else if (state.market === "india-watchlist" && state.indiaWatchlistData) {
+      renderIndiaWatchlist();
+    } else if (state.market === "watchlist" && state.watchlistData) {
+      renderWatchlist();
+    } else if (state.market === "knowledge-base" && state.kbData) {
+      renderKnowledgeBase();
+    }
+  }
+
+  async function refreshAllIndiaDataLive() {
+    setIndiaRefreshSpinning(true);
+    setIndiaRefreshStatus("Checking for live refresh runner...");
+
+    try {
+      // 1. Local server.py fast-path (if running locally on localhost/127.0.0.1)
+      const isLocal =
+        window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+      if (isLocal) {
+        setIndiaRefreshStatus("Running live NSE MCP Themes + 3 Watchlists ETL locally...");
+        try {
+          const localApi = await fetch("/api/refresh-india", { method: "POST" });
+          if (localApi.ok) {
+            const payload = await localApi.json();
+            if (payload.india) state.cache.india = payload.india;
+            if (payload.india_watchlist) state.indiaWatchlistData = payload.india_watchlist;
+            await reloadAllIndiaDatasets(false);
+            setIndiaRefreshStatus("Refreshed all India Themes & Watchlists live ✓");
+            return;
+          }
+        } catch (_e) {
+          // Static dev server without /api/refresh-india -> fall through to GitHub Actions
+        }
+      }
+
+      // 2. GitHub Pages live workflow_dispatch path
+      const pat = getGhPat();
+      if (!pat) {
+        await reloadAllIndiaDatasets(true);
+        setIndiaRefreshStatus(
+          "Reloaded latest GitHub snapshot · Connect token (⚙ GitHub) to trigger live NSE runs."
+        );
+        openGhModal();
+        return;
+      }
+
+      setIndiaRefreshStatus("Triggering India Themes + Watchlists workflow on GitHub Actions...");
+      const ghHeaders = {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${pat}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+      };
+
+      const dispatchTime = Date.now();
+      const dispRes = await fetch(
+        `https://api.github.com/repos/${GH_REPO}/actions/workflows/${GH_INDIA_WORKFLOW}/dispatches`,
+        {
+          method: "POST",
+          headers: { ...ghHeaders, "Content-Type": "application/json" },
+          body: JSON.stringify({ ref: "main" }),
+        }
+      );
+
+      if (dispRes.status === 401 || dispRes.status === 403) {
+        let ghMsg = "";
+        try {
+          const errJson = await dispRes.json();
+          ghMsg = errJson.message ? ` (${errJson.message})` : "";
+        } catch (_e) {}
+        await reloadAllIndiaDatasets(true);
+        setIndiaRefreshStatus(
+          `Token rejected${escapeHtml(ghMsg)} — needs <strong>Actions: Read &amp; Write</strong>. Reloaded latest snapshot · <a href="https://github.com/${GH_REPO}/actions/workflows/${GH_INDIA_WORKFLOW}" target="_blank" rel="noopener noreferrer" style="color:#10d876;text-decoration:underline;">Run on GitHub ↗</a>`,
+          true
+        );
+        return;
+      }
+      if (!dispRes.ok) {
+        throw new Error(`GitHub dispatch failed (HTTP ${dispRes.status})`);
+      }
+
+      setIndiaRefreshStatus("NSE MCP + Watchlists workflow queued (~60-110s)...");
+
+      let runId = null;
+      let runUrl = `https://github.com/${GH_REPO}/actions/workflows/${GH_INDIA_WORKFLOW}`;
+      let completed = false;
+
+      for (let attempt = 0; attempt < 48; attempt++) {
+        await sleep(5000);
+        const runsRes = await fetch(
+          `https://api.github.com/repos/${GH_REPO}/actions/workflows/${GH_INDIA_WORKFLOW}/runs?event=workflow_dispatch&per_page=3`,
+          { headers: ghHeaders, cache: "no-store" }
+        );
+        if (!runsRes.ok) continue;
+        const runsJson = await runsRes.json();
+        const runs = runsJson.workflow_runs || [];
+        const match =
+          (runId && runs.find((r) => r.id === runId)) ||
+          runs.find((r) => new Date(r.created_at).getTime() >= dispatchTime - 15000);
+
+        if (match) {
+          runId = match.id;
+          runUrl = match.html_url;
+          if (match.status === "completed") {
+            if (match.conclusion !== "success") {
+              throw new Error(`GitHub Action ended with '${match.conclusion}'. Check Actions log.`);
+            }
+            completed = true;
+            break;
+          }
+          setIndiaRefreshStatus(
+            `NSE Refresh: <strong>${escapeHtml(match.status)}</strong> · <a href="${escapeHtml(runUrl)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;">View Run ↗</a>`,
+            true
+          );
+        }
+      }
+
+      if (!completed) {
+        setIndiaRefreshStatus(
+          `Still running on GitHub · <a href="${escapeHtml(runUrl)}" target="_blank" rel="noopener noreferrer" style="color:#10d876;text-decoration:underline;">Open Run ↗</a>`,
+          true
+        );
+        return;
+      }
+
+      setIndiaRefreshStatus("Workflow complete! Loading fresh India Themes & 3 Watchlists...");
+      await reloadAllIndiaDatasets(true);
+      setIndiaRefreshStatus("Refreshed all India Themes & Watchlists live ✓");
+    } catch (err) {
+      setIndiaRefreshStatus(`Refresh error: ${err.message}`);
+    } finally {
+      setIndiaRefreshSpinning(false);
+    }
+  }
+
+  if (el.iwlRefreshBtn) el.iwlRefreshBtn.addEventListener("click", refreshAllIndiaDataLive);
+  if (el.indiaTopRefreshBtn) el.indiaTopRefreshBtn.addEventListener("click", refreshAllIndiaDataLive);
+  if (el.iwlGhConfigBtn) el.iwlGhConfigBtn.addEventListener("click", openGhModal);
+  if (el.indiaTopGhBtn) el.indiaTopGhBtn.addEventListener("click", openGhModal);
 
   async function loadIndiaWatchlist(forceFetch = false) {
     if (state.indiaWatchlistData && !forceFetch) {
@@ -1642,10 +1878,22 @@
     }
     el.iwlCards.innerHTML = `<div class="wl-empty">Loading India Watchlist (TheWrap + NSE MCP)...</div>`;
     try {
-      const res = await fetch(`./data/india_watchlist.json?t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      state.indiaWatchlistData = await res.json();
+      const localData = await fetchFreshJson("data/india_watchlist.json", forceFetch);
+      // If GitHub Pages CDN served an older cached copy than raw.githubusercontent.com, transparently upgrade to fresher raw snapshot
+      state.indiaWatchlistData = localData;
       renderIndiaWatchlist();
+      if (!forceFetch && window.location.hostname.endsWith("github.io")) {
+        fetchFreshJson("data/india_watchlist.json", true)
+          .then((rawData) => {
+            const locTs = localData?.meta?.generated_at_utc || "";
+            const rawTs = rawData?.meta?.generated_at_utc || "";
+            if (rawTs && rawTs > locTs) {
+              state.indiaWatchlistData = rawData;
+              if (state.market === "india-watchlist") renderIndiaWatchlist();
+            }
+          })
+          .catch(() => {});
+      }
     } catch (err) {
       el.iwlCards.innerHTML = `<div class="wl-empty">Could not load data/india_watchlist.json (${escapeHtml(err.message)}).</div>`;
     }
@@ -1847,7 +2095,7 @@
 
     const iwlTime = formatRefreshStamp(data.meta.generated_at_utc) || data.meta.display_time;
     setTabTimestamp(`INDIA WATCHLIST · ${iwlTime}`, `Refreshed: ${iwlTime}`);
-    el.footerCoverage.textContent = `TheWrap Top 20 Fundamental & Top 20 Technical · NSE MCP + Delivered Volume`;
+    el.footerCoverage.textContent = `India Watchlists (${data.meta.fundamental_count || 30} Fund · ${data.meta.technical_count || 30} Tech · ${data.meta.hve_count || 0} HVE/HV52W) · NSE MCP + Delivered Vol`;
 
     // Render Fundamental / Technical tabs
     el.iwlTabs.innerHTML = data.watchlists

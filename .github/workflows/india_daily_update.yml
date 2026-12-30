@@ -2,11 +2,16 @@ name: India Twice-Daily Market Themes Update (NSE MCP)
 
 on:
   schedule:
-    # Morning: 30 min after NSE open (09:15 IST + 30m = 09:45 IST = 04:15 UTC, Mon-Fri)
-    - cron: "15 4 * * 1-5"
-    # Evening / Pre-Close: 30 min before NSE close (15:30 IST - 30m = 15:00 IST = 09:30 UTC, Mon-Fri)
-    - cron: "30 9 * * 1-5"
-  workflow_dispatch: # Allow manual on-demand refresh from GitHub Actions UI
+    # Off-quarter-hour UTC minutes avoid GitHub Actions cron queue drops:
+    # 1) Morning: ~38 min after NSE open (09:53 IST = 04:23 UTC, Mon-Fri)
+    - cron: "23 4 * * 1-5"
+    # 2) Mid-Session: (12:47 IST = 07:17 UTC, Mon-Fri)
+    - cron: "17 7 * * 1-5"
+    # 3) Pre-Close: ~23 min before NSE close (15:07 IST = 09:37 UTC, Mon-Fri)
+    - cron: "37 9 * * 1-5"
+    # 4) Post-Close Settlement & Deliverable Bhavcopy: (17:23 IST = 11:53 UTC, Mon-Fri)
+    - cron: "53 11 * * 1-5"
+  workflow_dispatch: # Triggered on-demand or via dashboard 'Refresh All' button
 
 permissions:
   contents: write
@@ -40,12 +45,16 @@ jobs:
         id: session
         run: |
           HOUR_UTC=$(date -u +"%H")
-          if [ "$GITHUB_EVENT_SCHEDULE" = "15 4 * * 1-5" ] || [ "$HOUR_UTC" -lt 7 ]; then
-            echo "tag=Morning 09:45 IST" >> "$GITHUB_OUTPUT"
-          elif [ "$GITHUB_EVENT_SCHEDULE" = "30 9 * * 1-5" ] || [ "$HOUR_UTC" -lt 12 ]; then
-            echo "tag=Pre-Close 15:00 IST" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "tag=Live Refresh" >> "$GITHUB_OUTPUT"
+          elif [ "$HOUR_UTC" -lt 6 ]; then
+            echo "tag=Morning 09:53 IST" >> "$GITHUB_OUTPUT"
+          elif [ "$HOUR_UTC" -lt 9 ]; then
+            echo "tag=Mid-Session 12:47 IST" >> "$GITHUB_OUTPUT"
+          elif [ "$HOUR_UTC" -lt 11 ]; then
+            echo "tag=Pre-Close 15:07 IST" >> "$GITHUB_OUTPUT"
           else
-            echo "tag=Manual Refresh" >> "$GITHUB_OUTPUT"
+            echo "tag=Post-Close EOD" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Run India ETL with NSE Live MCP Overlay

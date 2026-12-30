@@ -11,6 +11,8 @@ on:
     - cron: "37 9 * * 1-5"
     # 4) Post-Close Settlement & Deliverable Bhavcopy: (17:23 IST = 11:53 UTC, Mon-Fri)
     - cron: "53 11 * * 1-5"
+    # 5) Weekly Sunday Relative Strength & Watchlist Refresh: (11:30 IST / 10:00 Asia/Dubai = 06:00 UTC, Sun)
+    - cron: "0 6 * * 0"
   workflow_dispatch: # Triggered on-demand or via dashboard 'Refresh All' button
 
 permissions:
@@ -45,8 +47,11 @@ jobs:
         id: session
         run: |
           HOUR_UTC=$(date -u +"%H")
+          DOW_UTC=$(date -u +"%u")
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             echo "tag=Live Refresh" >> "$GITHUB_OUTPUT"
+          elif [ "$DOW_UTC" = "7" ]; then
+            echo "tag=Sunday RS Refresh" >> "$GITHUB_OUTPUT"
           elif [ "$HOUR_UTC" -lt 6 ]; then
             echo "tag=Morning 09:53 IST" >> "$GITHUB_OUTPUT"
           elif [ "$HOUR_UTC" -lt 9 ]; then
@@ -60,7 +65,7 @@ jobs:
       - name: Run India ETL with NSE Live MCP Overlay
         run: python pipeline/build_datasets.py --markets india --session-tag "${{ steps.session.outputs.tag }}"
 
-      - name: Refresh India Watchlists (Top 30 Fundamental, Top 30 Technical, HVE/HV52W 6D)
+      - name: Refresh India Watchlists (Fundamental, Technical, HVE/HV52W 6D & Relative Strength vs Nifty 500)
         run: python pipeline/build_india_watchlist.py
 
       - name: Validate India JSON datasets
@@ -76,7 +81,18 @@ jobs:
               w = json.load(f)
           assert w['meta']['fundamental_count'] >= 20, 'Fundamental watchlist too small'
           assert w['meta']['technical_count'] >= 20, 'Technical watchlist too small'
-          print(f\"INDIA WATCHLIST OK: Fund={w['meta']['fundamental_count']} | Tech={w['meta']['technical_count']} | HVE/HV52W(6D)={w['meta']['hve_count']}\")
+          rs_wl = next((x for x in w['watchlists'] if x['id'] == 'relative-strength'), None)
+          assert rs_wl is not None, 'Relative Strength watchlist missing'
+          secs = rs_wl['rs_summary']['sections']
+          assert len(secs) == 3, 'Expected 3 RS sections (weekly, monthly, ytd)'
+          seen = set()
+          for s in secs:
+              assert len(s['items']) <= 20, f\"{s['id']} exceeds top 20\"
+              for it in s['items']:
+                  assert it['ticker'] not in seen, f\"Duplicate ticker {it['ticker']} across RS sections\"
+                  seen.add(it['ticker'])
+                  assert it['alpha_vs_nifty500_pct'] > 5.0, f\"{it['ticker']} alpha <= 5%\"
+          print(f\"INDIA WATCHLIST OK: Fund={w['meta']['fundamental_count']} | Tech={w['meta']['technical_count']} | HVE/HV52W(6D)={w['meta']['hve_count']} | RS={len(seen)}\")
           "
 
       - name: Commit updated India datasets if changed

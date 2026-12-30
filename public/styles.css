@@ -4681,3 +4681,639 @@ html[data-theme="light"] .primer-table th {
     justify-content: center;
   }
 }
+
+
+/* ==========================================================================
+   India Watchlist — Relative Strength Tab (Attached Dashboard Format + 3-Pane Cards)
+   ========================================================================== */
+
+.iwl-rs-overview {
+  margin-bottom: 6px;
+}
+
+.rs-dash-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rs-dash-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: #141c2b;
+  border: 1px solid #2b384e;
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.rs-dash-title {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.rs-dash-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+
+.rs-sunday-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.rs-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.rs-metric-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 18px 14px;
+  text-align: center;
+}
+
+.rs-metric-val {
+  font-family: var(--font-mono);
+  font-size: 27px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  line-height: 1.15;
+}
+
+.rs-metric-lbl {
+  font-size: 12px;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+.rs-metric-lbl span {
+  font-size: 10.5px;
+  color: #64748b;
+}
+
+.rs-blue { color: #3b82f6; }
+.rs-green { color: #10b981; }
+.rs-orange { color: #f59e0b; }
+.rs-purple { color: #8b5cf6; }
+
+.rs-bottom-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+}
+
+.rs-box {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.rs-box-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.rs-chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.rs-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rs-leg-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+.rs-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.rs-insights-box ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rs-insights-box li {
+  position: relative;
+  padding-left: 16px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.rs-insights-box li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #a855f7;
+  font-weight: 700;
+}
+
+/* Summary Table & Interactive Filters (Attached Format) */
+.rs-table-hdr {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.rs-table-hint {
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.rs-filter-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.rs-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rs-filter-btn {
+  appearance: none;
+  background: #0f172a;
+  color: #94a3b8;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rs-filter-btn:hover,
+.rs-filter-btn.active {
+  background: #3b82f6;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+
+.rs-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  max-height: 520px;
+  overflow-y: auto;
+  border: 1px solid #334155;
+  border-radius: 8px;
+}
+
+.rs-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 980px;
+}
+
+.rs-summary-table th,
+.rs-summary-table td {
+  padding: 10px 10px;
+  text-align: left;
+  border-bottom: 1px solid #334155;
+  vertical-align: top;
+}
+
+.rs-summary-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #0f172a;
+  color: #94a3b8;
+  font-weight: 700;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.rs-jump-row {
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.rs-jump-row:hover td {
+  background: #263348;
+}
+
+.rs-num-col {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rs-sub-metric {
+  display: block;
+  font-size: 10.5px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.rs-tbl-stock strong {
+  color: #f8fafc;
+  display: block;
+  font-size: 12.5px;
+}
+
+.rs-tbl-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.rs-tbl-quals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.rs-sec-mini {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.rs-sec-weekly { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+.rs-sec-monthly { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+.rs-sec-ytd { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
+
+.rs-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rs-tag-capacity { background: #1e3a5f; color: #93c5fd; }
+.rs-tag-order { background: #064e3b; color: #6ee7b7; }
+.rs-tag-policy { background: #4c1d95; color: #c4b5fd; }
+.rs-tag-upgrade { background: #713f12; color: #fcd34d; }
+.rs-tag-turnaround { background: #4a1d35; color: #f9a8d4; }
+
+.rs-qual-mini,
+.rs-qual-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  color: #fde68a;
+  white-space: nowrap;
+}
+
+.rs-reason-cell {
+  color: #cbd5e1;
+  font-size: 11.5px;
+  line-height: 1.4;
+  min-width: 220px;
+  max-width: 310px;
+}
+
+/* 3 Section Banners & RS Card Enhancements */
+.rs-cards-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.rs-section-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: linear-gradient(90deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+  border: 1px solid #334155;
+  border-left: 4px solid var(--sec-accent, #38bdf8);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+.rs-section-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rs-section-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.rs-section-title {
+  margin: 0 0 3px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.rs-section-meta {
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.rs-section-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.rs-section-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rs-card-flash {
+  outline: 2px solid #f59e0b;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28);
+}
+
+.rs-card-banner {
+  background: #0f172a;
+  border-bottom: 1px solid #242d3d;
+  padding: 9px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rs-card-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rs-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.rs-rank-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  background: #3b82f6;
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+
+.rs-perf-pill {
+  font-size: 11.5px;
+  color: #e2e8f0;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+
+.rs-horizon-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.rs-card-reason {
+  font-size: 12px;
+  color: #e2e8f0;
+  line-height: 1.4;
+}
+
+.rs-reason-kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-right: 6px;
+}
+
+/* Quarterly Financials Box inside Stock Card */
+.rs-qfin-box {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid #283548;
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+
+.rs-qfin-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #93c5fd;
+  margin-bottom: 5px;
+}
+
+.rs-qfin-table {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rs-qfin-row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto auto;
+  gap: 6px;
+  align-items: center;
+  font-size: 11px;
+  padding-top: 3px;
+  border-top: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.rs-qfin-k {
+  color: #94a3b8;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rs-qfin-val {
+  color: #f8fafc;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.rs-qfin-chg {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Light Mode Overrides for Relative Strength Dashboard */
+html[data-theme="light"] .rs-dash-hdr,
+html[data-theme="light"] .rs-metric-card,
+html[data-theme="light"] .rs-box,
+html[data-theme="light"] .rs-section-banner {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="light"] .rs-dash-title,
+html[data-theme="light"] .rs-box-title,
+html[data-theme="light"] .rs-section-title,
+html[data-theme="light"] .rs-tbl-stock strong,
+html[data-theme="light"] .rs-qfin-val {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .rs-dash-sub,
+html[data-theme="light"] .rs-metric-lbl,
+html[data-theme="light"] .rs-insights-box li,
+html[data-theme="light"] .rs-reason-cell,
+html[data-theme="light"] .rs-chart-legend,
+html[data-theme="light"] .rs-card-reason {
+  color: #334155;
+}
+
+html[data-theme="light"] .rs-sunday-pill {
+  color: #6d28d9;
+  background: rgba(139, 92, 246, 0.1);
+}
+
+html[data-theme="light"] .rs-filter-btn {
+  background: #f8fafc;
+  color: #334155;
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+html[data-theme="light"] .rs-filter-btn.active,
+html[data-theme="light"] .rs-filter-btn:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+html[data-theme="light"] .rs-table-scroll {
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="light"] .rs-summary-table th {
+  background: #f1f5f9;
+  color: #334155;
+  border-bottom-color: rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="light"] .rs-summary-table td {
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .rs-jump-row:hover td {
+  background: #eff6ff;
+}
+
+html[data-theme="light"] .rs-card-banner {
+  background: #f1f5f9;
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .rs-perf-pill {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .rs-qual-mini,
+html[data-theme="light"] .rs-qual-tag {
+  color: #92400e;
+  background: rgba(245, 158, 11, 0.16);
+}
+
+html[data-theme="light"] .rs-qfin-box {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .rs-qfin-hdr,
+html[data-theme="light"] .rs-reason-kicker {
+  color: #0369a1;
+}
+
+html[data-theme="light"] .rs-section-count {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.07);
+}
+
+@media (max-width: 960px) {
+  .rs-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rs-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .rs-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  .rs-qfin-row {
+    grid-template-columns: 78px minmax(0, 1fr) auto auto;
+    font-size: 10px;
+  }
+}

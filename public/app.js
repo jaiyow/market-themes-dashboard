@@ -39,6 +39,9 @@
     activeIndiaWlId: "fundamental",
     iwlSort: "rs",
     iwlSearch: "",
+    rsSectionFilter: "all", // "all" | "weekly" | "monthly" | "ytd"
+    rsTriggerFilter: "all", // "all" | "order" | "capacity" | "turnaround" | "earnings" | "strategic"
+    rsTableOpen: true,
     // Sidebar & Knowledge Base
     region: localStorage.getItem("gmt_region") || "india", // "india" | "us"
     lastThemesMarket: localStorage.getItem("gmt_last_themes_market") || "india",
@@ -122,6 +125,7 @@
     iwlSearch: document.getElementById("iwl-search"),
     iwlSubtitle: document.getElementById("iwl-subtitle"),
     iwlCount: document.getElementById("iwl-count"),
+    iwlRsOverview: document.getElementById("iwl-rs-overview"),
     iwlCards: document.getElementById("iwl-cards"),
     iwlRefreshBtn: document.getElementById("iwl-refresh-btn"),
     iwlGhConfigBtn: document.getElementById("iwl-gh-config-btn"),
@@ -2086,6 +2090,330 @@
     }
   }
 
+  function fmtSignedNumPct(val, digits = 1) {
+    if (val === null || val === undefined || Number.isNaN(Number(val))) return "--";
+    const num = Number(val);
+    return `${num > 0 ? "+" : ""}${num.toFixed(digits)}%`;
+  }
+
+  function rsTriggerTagClass(cat) {
+    if (cat === "order") return "rs-tag-order";
+    if (cat === "capacity") return "rs-tag-capacity";
+    if (cat === "turnaround") return "rs-tag-turnaround";
+    if (cat === "strategic") return "rs-tag-policy";
+    return "rs-tag-upgrade";
+  }
+
+  function deltaColorClass(strVal) {
+    if (!strVal || strVal === "--") return "muted";
+    const s = String(strVal);
+    if (s.startsWith("+") || s.includes("Turned Profit") || s.includes("Narrowed")) return "pos";
+    if (s.startsWith("-") || s.includes("Turned Loss") || s.includes("Widened")) return "neg";
+    return "";
+  }
+
+  function buildRsTriggerChartSvg(triggerChart) {
+    if (!triggerChart || !triggerChart.length) return "";
+    const light = isLightMode();
+    const gridStroke = light ? "#cbd5e1" : "#334155";
+    const axisStroke = light ? "#94a3b8" : "#475569";
+    const axisText = light ? "#475569" : "#94a3b8";
+    const labelText = light ? "#1e293b" : "#cbd5e1";
+    const countValFill = light ? "#1d4ed8" : "#93c5fd";
+    const retValFill = light ? "#047857" : "#6ee7b7";
+
+    const groups = triggerChart.slice(0, 5);
+    const maxCountRaw = Math.max(10, ...groups.map((g) => g.count || 0));
+    const maxCount = Math.ceil(maxCountRaw / 5) * 5;
+    const maxRetRaw = Math.max(40, ...groups.map((g) => Math.max(0, g.median_return_pct || 0)));
+    const maxRet = Math.ceil(maxRetRaw / 40) * 40;
+
+    const yTop = 22;
+    const yBot = 182;
+    const chartH = yBot - yTop;
+    const xLeft = 56;
+    const xRight = 514;
+    const slotW = (xRight - xLeft) / groups.length;
+
+    let gridSvg = "";
+    for (let step = 0; step <= 4; step++) {
+      const frac = step / 4;
+      const y = yBot - frac * chartH;
+      const cTick = Math.round(frac * maxCount);
+      const rTick = Math.round(frac * maxRet);
+      const sw = step === 0 ? 1.5 : 1;
+      const st = step === 0 ? axisStroke : gridStroke;
+      gridSvg += `
+        <line x1="${xLeft}" y1="${y}" x2="${xRight}" y2="${y}" stroke="${st}" stroke-width="${sw}"/>
+        <text x="${xLeft - 8}" y="${y + 4}" fill="${axisText}" font-size="11" text-anchor="end">${cTick}</text>
+        <text x="${xRight + 8}" y="${y + 4}" fill="${axisText}" font-size="11" text-anchor="start">${rTick}%</text>
+      `;
+    }
+
+    let barsSvg = "";
+    groups.forEach((g, i) => {
+      const cx = xLeft + slotW * (i + 0.5);
+      const bw = Math.min(28, Math.floor(slotW * 0.28));
+      const cH = Math.max(3, ((g.count || 0) / maxCount) * chartH);
+      const rVal = Math.max(0, g.median_return_pct || 0);
+      const rH = Math.max(3, (rVal / maxRet) * chartH);
+      const cY = yBot - cH;
+      const rY = yBot - rH;
+      const parts = String(g.label || "").split(" / ");
+      const line1 = parts[0] || g.label;
+      const line2 = parts[1] ? `/ ${parts[1]}` : "";
+
+      barsSvg += `
+        <rect x="${cx - bw - 2}" y="${cY}" width="${bw}" height="${cH}" rx="4" fill="#3b82f6"/>
+        <text x="${cx - bw / 2 - 2}" y="${cY - 5}" fill="${countValFill}" font-size="10" font-weight="700" text-anchor="middle">${g.count}</text>
+        <rect x="${cx + 2}" y="${rY}" width="${bw}" height="${rH}" rx="4" fill="#10b981"/>
+        <text x="${cx + bw / 2 + 2}" y="${rY - 5}" fill="${retValFill}" font-size="10" font-weight="700" text-anchor="middle">${rVal.toFixed(0)}%</text>
+        <text x="${cx}" y="200" fill="${labelText}" font-size="10.5" text-anchor="middle">${escapeHtml(line1)}</text>
+        ${line2 ? `<text x="${cx}" y="213" fill="${labelText}" font-size="10.5" text-anchor="middle">${escapeHtml(line2)}</text>` : ""}
+      `;
+    });
+
+    return `
+      <svg viewBox="0 0 575 232" width="100%" height="225" role="img" aria-label="Bar chart comparing stock counts and median returns across outperformance triggers">
+        ${gridSvg}
+        <text x="15" y="102" fill="${axisText}" font-size="11" text-anchor="middle" transform="rotate(-90 15 102)">Number of Stocks</text>
+        <text x="562" y="102" fill="${axisText}" font-size="11" text-anchor="middle" transform="rotate(90 562 102)">Median Return (%)</text>
+        ${barsSvg}
+      </svg>
+    `;
+  }
+
+  function buildIndiaStockCardHtml(it, canvasIdx, isRsTab = false) {
+    const ta = it.ta;
+    const chgSign = ta.chg_1d_pct >= 0 ? "+" : "";
+    const chgCls = ta.chg_1d_pct >= 0 ? "pos" : "neg";
+    const tvUrl = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(it.tv_symbol)}`;
+    const fib618 = (ta.fib_levels || []).find((f) => Math.abs(f.ratio - 0.618) < 0.01);
+    const fib382 = (ta.fib_levels || []).find((f) => Math.abs(f.ratio - 0.382) < 0.01);
+
+    const scansHtml = (it.scans || [])
+      .map((s) => `<span class="fv-scan-pill">${escapeHtml(s)}</span>`)
+      .join("");
+
+    const nseUrl = it.nse_url || `https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(it.ticker)}`;
+    const wrapUrl = it.thewrap_url || `https://thewrap.in/india-data/company/${encodeURIComponent(it.ticker)}`;
+
+    const filingsHtml = (it.filings && it.filings.length > 0)
+      ? it.filings.slice(0, 3).map((f) => {
+          const fUrl = f.url || nseUrl;
+          const isPdf = fUrl.toLowerCase().endsWith(".pdf");
+          return `
+          <div class="fv-filing-row">
+            <span class="fv-filing-date">${escapeHtml(f.date)}</span>
+            <span class="wl-impact-pill">Impact ${f.impact}</span>
+            <span class="wl-cat-pill">${escapeHtml(f.category)}</span>
+            <a class="fv-filing-headline" href="${escapeHtml(fUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(f.headline)}${f.value_cr ? ` (₹${escapeHtml(f.value_cr)} Cr)` : ""}${isPdf ? " [NSE PDF ↗]" : " [NSE ↗]"}</a>
+            ${f.summary ? `<span class="fv-filing-summary">— ${escapeHtml(f.summary.slice(0, 140))}${f.summary.length > 140 ? "..." : ""}</span>` : ""}
+          </div>
+        `;
+        }).join("")
+      : `<div class="fv-filing-row"><a class="fv-filing-headline" href="${escapeHtml(nseUrl)}" target="_blank" rel="noopener noreferrer">View corporate filings on NSE India ↗</a></div>`;
+
+    let rsBannerHtml = "";
+    let rsQfinHtml = "";
+    if (isRsTab) {
+      const alsoTagsHtml = (it.also_qualified_tags || [])
+        .map((tg) => `<span class="rs-qual-tag">★ ${escapeHtml(tg)}</span>`)
+        .join("");
+      const trigCls = rsTriggerTagClass(it.trigger_category);
+      rsBannerHtml = `
+        <div class="rs-card-banner">
+          <div class="rs-card-banner-top">
+            <div class="rs-card-badges">
+              <span class="rs-rank-pill">#${it.rs_rank_in_section} ${escapeHtml(it.rs_section_label || "")}</span>
+              <span class="rs-perf-pill mono">
+                Stock <strong>${fmtSignedNumPct(it.period_return_pct, 2)}</strong> vs Nifty 500 ${fmtSignedNumPct(it.benchmark_return_pct, 2)}
+                · <span class="pos">Alpha ${fmtSignedNumPct(it.alpha_vs_nifty500_pct, 2)}</span>
+              </span>
+              <span class="rs-tag ${trigCls}">${escapeHtml(it.trigger_label || "Outperformer")}</span>
+              ${alsoTagsHtml}
+            </div>
+            <div class="rs-horizon-mini mono">
+              <span>7D: <strong class="${signClass(it.ret_7d_pct)}">${fmtSignedNumPct(it.ret_7d_pct, 1)}</strong></span>
+              <span>·</span>
+              <span>30D: <strong class="${signClass(it.ret_30d_pct)}">${fmtSignedNumPct(it.ret_30d_pct, 1)}</strong></span>
+              <span>·</span>
+              <span>200D: <strong class="${signClass(it.ret_200d_pct)}">${fmtSignedNumPct(it.ret_200d_pct, 1)}</strong></span>
+            </div>
+          </div>
+          ${it.outperformance_reason ? `
+            <div class="rs-card-reason">
+              <span class="rs-reason-kicker">WHY OUTPERFORMING:</span>
+              <span>${escapeHtml(it.outperformance_reason)}</span>
+            </div>
+          ` : ""}
+        </div>
+      `;
+
+      const fin = it.financials || {};
+      const revLabel = fin.is_lender ? "Total Inc" : "Revenue";
+      const opmLabel = fin.is_lender ? "PBT Margin%" : "EBITDA Margin%";
+      const revVal = fin.rev_cr !== null && fin.rev_cr !== undefined ? `₹${Number(fin.rev_cr).toLocaleString()} Cr` : "--";
+      const opmVal = fin.ebitda_margin_pct !== null && fin.ebitda_margin_pct !== undefined ? `${Number(fin.ebitda_margin_pct).toFixed(1)}%` : "--";
+      const epsVal = fin.eps !== null && fin.eps !== undefined ? `₹${Number(fin.eps).toFixed(2)}` : "--";
+
+      rsQfinHtml = `
+        <div class="rs-qfin-box">
+          <div class="rs-qfin-hdr">
+            <span>QUARTERLY FINANCIALS (${escapeHtml(fin.quarter || "Latest Qtr")})</span>
+            <span class="mono muted">QoQ · YoY</span>
+          </div>
+          <div class="rs-qfin-table">
+            <div class="rs-qfin-row">
+              <span class="rs-qfin-k">${revLabel}</span>
+              <span class="rs-qfin-val mono">${escapeHtml(revVal)}</span>
+              <span class="rs-qfin-chg mono ${deltaColorClass(fin.rev_qoq_str)}" title="Quarter-on-Quarter">QoQ ${escapeHtml(fin.rev_qoq_str || "--")}</span>
+              <span class="rs-qfin-chg mono ${deltaColorClass(fin.rev_yoy_str)}" title="Year-on-Year">YoY ${escapeHtml(fin.rev_yoy_str || "--")}</span>
+            </div>
+            <div class="rs-qfin-row">
+              <span class="rs-qfin-k">${opmLabel}</span>
+              <span class="rs-qfin-val mono">${escapeHtml(opmVal)}</span>
+              <span class="rs-qfin-chg mono ${deltaColorClass(fin.ebitda_margin_qoq_str)}" title="QoQ Margin Change">QoQ ${escapeHtml(fin.ebitda_margin_qoq_str || "--")}</span>
+              <span class="rs-qfin-chg mono ${deltaColorClass(fin.ebitda_margin_yoy_str)}" title="YoY Margin Change">YoY ${escapeHtml(fin.ebitda_margin_yoy_str || "--")}</span>
+            </div>
+            <div class="rs-qfin-row">
+              <span class="rs-qfin-k">EPS</span>
+              <span class="rs-qfin-val mono">${escapeHtml(epsVal)}</span>
+              <span class="rs-qfin-chg mono ${deltaColorClass(fin.eps_qoq_str)}" title="Quarter-on-Quarter EPS">QoQ ${escapeHtml(fin.eps_qoq_str || "--")}</span>
+              <span class="rs-qfin-chg mono ${deltaColorClass(fin.eps_yoy_str)}" title="Year-on-Year EPS">YoY ${escapeHtml(fin.eps_yoy_str || "--")}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const peDisplay = it.pe !== null && it.pe !== undefined ? `${Number(it.pe).toFixed(1)}x` : "--";
+
+    return `
+      <article class="fv-card ${isRsTab ? "rs-fv-card" : ""}" ${isRsTab ? `id="rs-card-${escapeHtml(it.ticker)}"` : ""}>
+        ${rsBannerHtml}
+        <div class="fv-top-grid">
+          <div class="fv-chart-wrap">
+            <div class="fv-chart-header">
+              <div class="fv-chart-title">
+                <a class="fv-ticker-big" href="${tvUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(it.ticker)}</a>
+                <span class="fv-ohlc-bar">${escapeHtml(ta.as_of)} · LTP ₹${ta.ltp.toLocaleString()}</span>
+                <span class="mono ${chgCls}" style="font-weight:700;">${chgSign}${ta.chg_1d_pct.toFixed(2)}%</span>
+              </div>
+              <div class="fv-ohlc-bar">
+                <span style="color:#38bdf8">8E:${ta.ema_8}</span> ·
+                <span style="color:#f59e0b">21E:${ta.ema_21}</span> ·
+                <span style="color:#ec4899">50S:${ta.sma_50 ?? "--"}</span> ·
+                <span style="color:#e2e8f0">200S:${ta.sma_200 ?? "--"}</span>
+              </div>
+            </div>
+            <button type="button" class="fv-mobile-toggle" data-toggle-idx="${canvasIdx}" aria-expanded="false">📈 Show 3-Pane TA Chart</button>
+            <div class="fv-canvas-box mobile-collapsed" id="fv-box-${canvasIdx}">
+              <canvas class="fv-canvas" data-iwl-idx="${canvasIdx}"></canvas>
+            </div>
+          </div>
+
+          <div class="fv-stats-panel">
+            <div class="fv-company-hdr">
+              <div class="fv-company-row">
+                <a class="fv-company-name" href="${escapeHtml(nseUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(it.company)} (NSE India)">${escapeHtml(it.company)}</a>
+                <span style="display:inline-flex;gap:5px;flex-shrink:0;">
+                  <a class="tv-link" href="${escapeHtml(wrapUrl)}" target="_blank" rel="noopener noreferrer" title="Open on TheWrap">Wrap ↗</a>
+                  <a class="tv-link" href="${tvUrl}" target="_blank" rel="noopener noreferrer">TV ↗</a>
+                </span>
+              </div>
+              <div class="fv-industry">${escapeHtml(it.industry)} · Stage ${escapeHtml(it.stage)}</div>
+              <div class="fv-scan-pills">${scansHtml}</div>
+            </div>
+
+            ${rsQfinHtml}
+
+            <div class="fv-kv-grid">
+              <div class="fv-kv-row"><span class="fv-k">Market Cap</span><span class="fv-v">₹${Number(it.mcap_cr).toLocaleString()} Cr</span></div>
+              <div class="fv-kv-row"><span class="fv-k">RS Rating</span><span class="fv-v pos">${it.rs}</span></div>
+              ${isRsTab ? `<div class="fv-kv-row"><span class="fv-k">P/E Ratio</span><span class="fv-v">${escapeHtml(peDisplay)}</span></div>` : ""}
+              <div class="fv-kv-row"><span class="fv-k">20D ADR%</span><span class="fv-v">${ta.adr_20_pct !== null ? ta.adr_20_pct.toFixed(2) + "%" : "--"}</span></div>
+              <div class="fv-kv-row"><span class="fv-k">14D ATR%</span><span class="fv-v">${ta.atr_14_pct !== null ? ta.atr_14_pct.toFixed(2) + "%" : "--"}</span></div>
+              <div class="fv-kv-row"><span class="fv-k">1Y Return</span><span class="fv-v">${escapeHtml(it.ret_1y)}</span></div>
+              ${!isRsTab ? `
+                <div class="fv-kv-row"><span class="fv-k">Sales Gr (4Q)</span><span class="fv-v">${escapeHtml(it.sales_growth)}</span></div>
+                <div class="fv-kv-row"><span class="fv-k">Profit Gr (4Q)</span><span class="fv-v">${escapeHtml(it.profit_growth)}</span></div>
+              ` : `
+                <div class="fv-kv-row"><span class="fv-k">Nifty500 Alpha</span><span class="fv-v pos">${fmtSignedNumPct(it.alpha_vs_nifty500_pct, 1)}</span></div>
+              `}
+              <div class="fv-kv-row"><span class="fv-k">Delivery %</span><span class="fv-v" style="color:#38bdf8">${ta.latest_deliv_pct !== null ? ta.latest_deliv_pct.toFixed(1) + "%" : "--"}</span></div>
+              <div class="fv-kv-row"><span class="fv-k">20D Avg Deliv</span><span class="fv-v">${ta.avg_deliv_pct_20 !== null ? ta.avg_deliv_pct_20.toFixed(1) + "%" : "--"}</span></div>
+              <div class="fv-kv-row"><span class="fv-k">Traded Vol</span><span class="fv-v">${(ta.latest_volume / 1000).toFixed(0)}K</span></div>
+              <div class="fv-kv-row"><span class="fv-k">Fib 38.2%</span><span class="fv-v">₹${fib382 ? fib382.price : "--"}</span></div>
+              <div class="fv-kv-row"><span class="fv-k">Fib 61.8%</span><span class="fv-v">₹${fib618 ? fib618.price : "--"}</span></div>
+              <div class="fv-kv-row"><span class="fv-k">52W Low</span><span class="fv-v">₹${ta.low_52w}</span></div>
+              <div class="fv-kv-row"><span class="fv-k">52W High</span><span class="fv-v">₹${ta.high_52w}</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="fv-filings">${filingsHtml}</div>
+      </article>
+    `;
+  }
+
+  function sortIndiaItems(list, isRsTab) {
+    const arr = [...list];
+    arr.sort((a, b) => {
+      if (state.iwlSort === "perf" && isRsTab) {
+        return ((b.period_return_pct ?? -999) - (a.period_return_pct ?? -999));
+      }
+      if (state.iwlSort === "impact") return ((b.latest_filing?.impact ?? 0) - (a.latest_filing?.impact ?? 0));
+      if (state.iwlSort === "chg_1d") return ((b.ta?.chg_1d_pct ?? -999) - (a.ta?.chg_1d_pct ?? -999));
+      if (state.iwlSort === "adr") return ((b.ta?.adr_20_pct ?? 0) - (a.ta?.adr_20_pct ?? 0));
+      if (state.iwlSort === "deliv") return ((b.ta?.latest_deliv_pct ?? 0) - (a.ta?.latest_deliv_pct ?? 0));
+      if (state.iwlSort === "mcap") return ((b.mcap_cr ?? 0) - (a.mcap_cr ?? 0));
+      if (isRsTab && state.iwlSort === "perf") {
+        return ((b.period_return_pct ?? -999) - (a.period_return_pct ?? -999));
+      }
+      return (b.rs - a.rs) || (b.mcap_cr - a.mcap_cr);
+    });
+    return arr;
+  }
+
+  function itemMatchesIndiaSearch(it, q) {
+    if (!q) return true;
+    const inTicker = it.ticker.toLowerCase().includes(q) || (it.company || "").toLowerCase().includes(q);
+    const inInd = (it.industry || "").toLowerCase().includes(q);
+    const inReason = (it.outperformance_reason || "").toLowerCase().includes(q) || (it.trigger_label || "").toLowerCase().includes(q);
+    const inQual = (it.also_qualified_tags || []).some((t) => t.toLowerCase().includes(q));
+    const inFil = (it.filings || []).some((f) => (f.headline || "").toLowerCase().includes(q) || (f.category || "").toLowerCase().includes(q));
+    return inTicker || inInd || inReason || inQual || inFil;
+  }
+
+  function bindIndiaCardCanvases(renderedItems) {
+    if (!isMobileViewport()) {
+      requestAnimationFrame(() => {
+        el.iwlCards.querySelectorAll("canvas[data-iwl-idx]").forEach((cv) => {
+          const idx = Number(cv.dataset.iwlIdx);
+          if (renderedItems[idx]) drawIndiaStockCardCanvas(cv, renderedItems[idx]);
+        });
+      });
+    }
+
+    el.iwlCards.querySelectorAll(".fv-mobile-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.toggleIdx);
+        const box = document.getElementById(`fv-box-${idx}`);
+        if (!box) return;
+        const willOpen = box.classList.contains("mobile-collapsed");
+        box.classList.toggle("mobile-collapsed", !willOpen);
+        btn.setAttribute("aria-expanded", String(willOpen));
+        btn.textContent = willOpen ? "▲ Hide 3-Pane TA Chart" : "📈 Show 3-Pane TA Chart";
+        if (willOpen) {
+          const cv = box.querySelector("canvas");
+          if (cv && renderedItems[idx]) {
+            requestAnimationFrame(() => drawIndiaStockCardCanvas(cv, renderedItems[idx]));
+          }
+        }
+      });
+    });
+  }
+
   function renderIndiaWatchlist() {
     const data = state.indiaWatchlistData;
     if (!data || !data.watchlists?.length) {
@@ -2095,9 +2423,9 @@
 
     const iwlTime = formatRefreshStamp(data.meta.generated_at_utc) || data.meta.display_time;
     setTabTimestamp(`INDIA WATCHLIST · ${iwlTime}`, `Refreshed: ${iwlTime}`);
-    el.footerCoverage.textContent = `India Watchlists (${data.meta.fundamental_count || 30} Fund · ${data.meta.technical_count || 30} Tech · ${data.meta.hve_count || 0} HVE/HV52W) · NSE MCP + Delivered Vol`;
+    el.footerCoverage.textContent = `India Watchlists (${data.meta.fundamental_count || 30} Fund · ${data.meta.technical_count || 30} Tech · ${data.meta.hve_count || 0} HVE/HV52W · ${data.meta.rs_count || 0} Relative Strength) · NSE MCP + TheWrap`;
 
-    // Render Fundamental / Technical tabs
+    // Render Watchlist Tabs (Fundamental / Technical / HVE-HV52W / Relative Strength)
     el.iwlTabs.innerHTML = data.watchlists
       .map((wl) => {
         const isActive = wl.id === state.activeIndiaWlId;
@@ -2117,31 +2445,308 @@
 
     el.iwlTabs.querySelectorAll(".iwl-tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.activeIndiaWlId = btn.dataset.iwlId;
+        const nextId = btn.dataset.iwlId;
+        if (nextId !== state.activeIndiaWlId) {
+          state.activeIndiaWlId = nextId;
+          if (nextId === "relative-strength") {
+            state.iwlSort = "perf";
+          } else if (state.iwlSort === "perf") {
+            state.iwlSort = "rs";
+          }
+          if (el.iwlSort) el.iwlSort.value = state.iwlSort;
+        }
         renderIndiaWatchlist();
       });
     });
 
     const active = data.watchlists.find((w) => w.id === state.activeIndiaWlId) || data.watchlists[0];
     el.iwlSubtitle.textContent = active.subtitle;
-
     const q = state.iwlSearch.trim().toLowerCase();
-    let items = [...(active.items || [])].filter((it) => {
-      if (!q) return true;
-      const inTicker = it.ticker.toLowerCase().includes(q) || (it.company || "").toLowerCase().includes(q);
-      const inInd = (it.industry || "").toLowerCase().includes(q);
-      const inFil = (it.filings || []).some((f) => (f.headline || "").toLowerCase().includes(q) || (f.category || "").toLowerCase().includes(q));
-      return inTicker || inInd || inFil;
-    });
 
-    items.sort((a, b) => {
-      if (state.iwlSort === "impact") return ((b.latest_filing?.impact ?? 0) - (a.latest_filing?.impact ?? 0));
-      if (state.iwlSort === "chg_1d") return ((b.ta?.chg_1d_pct ?? -999) - (a.ta?.chg_1d_pct ?? -999));
-      if (state.iwlSort === "adr") return ((b.ta?.adr_20_pct ?? 0) - (a.ta?.adr_20_pct ?? 0));
-      if (state.iwlSort === "deliv") return ((b.ta?.latest_deliv_pct ?? 0) - (a.ta?.latest_deliv_pct ?? 0));
-      if (state.iwlSort === "mcap") return ((b.mcap_cr ?? 0) - (a.mcap_cr ?? 0));
-      return (b.rs - a.rs) || (b.mcap_cr - a.mcap_cr);
-    });
+    // =====================================================================
+    // Relative Strength Tab (3 Sections + Attached Summary Dashboard Format)
+    // =====================================================================
+    if (active.id === "relative-strength" && active.rs_summary) {
+      const rs = active.rs_summary;
+      const n500 = rs.nifty500 || {};
+      const kpis = rs.kpis || {};
+      const sectionsRaw = rs.sections || [];
+
+      if (el.iwlRsOverview) {
+        el.iwlRsOverview.classList.remove("hidden");
+
+        // Filter items across sections for table & cards
+        const filteredSections = sectionsRaw
+          .filter((sec) => state.rsSectionFilter === "all" || sec.id === state.rsSectionFilter)
+          .map((sec) => {
+            const secItems = sortIndiaItems(
+              (sec.items || []).filter((it) => {
+                if (state.rsTriggerFilter !== "all" && it.trigger_category !== state.rsTriggerFilter) return false;
+                return itemMatchesIndiaSearch(it, q);
+              }),
+              true
+            );
+            return { ...sec, filteredItems: secItems };
+          });
+
+        const flatTableItems = filteredSections.flatMap((s) => s.filteredItems);
+        el.iwlCount.textContent = `${flatTableItems.length} stocks`;
+
+        const trigCounts = { all: (active.items || []).length };
+        (active.items || []).forEach((it) => {
+          const k = it.trigger_category || "earnings";
+          trigCounts[k] = (trigCounts[k] || 0) + 1;
+        });
+
+        const tableRowsHtml = flatTableItems.length
+          ? flatTableItems
+              .map((it) => {
+                const fin = it.financials || {};
+                const trigCls = rsTriggerTagClass(it.trigger_category);
+                const peTxt = it.pe !== null && it.pe !== undefined ? `${Number(it.pe).toFixed(1)}x` : "--";
+                const revTxt = fin.rev_cr !== null && fin.rev_cr !== undefined ? `₹${Number(fin.rev_cr).toLocaleString()} Cr` : "--";
+                const opmTxt = fin.ebitda_margin_pct !== null && fin.ebitda_margin_pct !== undefined ? `${Number(fin.ebitda_margin_pct).toFixed(1)}%` : "--";
+                const epsTxt = fin.eps !== null && fin.eps !== undefined ? `₹${Number(fin.eps).toFixed(2)}` : "--";
+                const qualBadges = (it.also_qualified_tags || [])
+                  .map((tg) => `<span class="rs-qual-mini">★ ${escapeHtml(tg)}</span>`)
+                  .join("");
+
+                return `
+                  <tr class="rs-jump-row" data-jump-ticker="${escapeHtml(it.ticker)}" title="Click to jump to ${escapeHtml(it.ticker)} 3-Pane TA Chart">
+                    <td>
+                      <div class="rs-tbl-stock">
+                        <strong>#${it.rs_rank_in_section} ${escapeHtml(it.company)}</strong>
+                        <span class="rs-tbl-sub">
+                          <span class="mono">NSE: ${escapeHtml(it.ticker)}</span>
+                          <span class="rs-sec-mini rs-sec-${escapeHtml(it.rs_section)}">${escapeHtml(it.rs_section_label)}</span>
+                        </span>
+                        ${qualBadges ? `<div class="rs-tbl-quals">${qualBadges}</div>` : ""}
+                      </div>
+                    </td>
+                    <td><span class="rs-tag ${trigCls}">${escapeHtml(it.trigger_label || "Momentum")}</span></td>
+                    <td class="rs-num-col mono">
+                      <strong class="${signClass(it.period_return_pct)}">${fmtSignedNumPct(it.period_return_pct, 1)}</strong>
+                      <span class="rs-sub-metric pos">Alpha ${fmtSignedNumPct(it.alpha_vs_nifty500_pct, 1)}</span>
+                    </td>
+                    <td class="rs-num-col mono">
+                      <strong>₹${Number(it.ta?.ltp || 0).toLocaleString()}</strong>
+                      <span class="rs-sub-metric">P/E ${escapeHtml(peTxt)}</span>
+                    </td>
+                    <td class="rs-num-col mono">
+                      <strong>${escapeHtml(revTxt)}</strong>
+                      <span class="rs-sub-metric">
+                        <span class="${deltaColorClass(fin.rev_qoq_str)}">Q:${escapeHtml(fin.rev_qoq_str || "--")}</span> ·
+                        <span class="${deltaColorClass(fin.rev_yoy_str)}">Y:${escapeHtml(fin.rev_yoy_str || "--")}</span>
+                      </span>
+                    </td>
+                    <td class="rs-num-col mono">
+                      <strong>${escapeHtml(opmTxt)}</strong>
+                      <span class="rs-sub-metric">
+                        <span class="${deltaColorClass(fin.ebitda_margin_qoq_str)}">Q:${escapeHtml(fin.ebitda_margin_qoq_str || "--")}</span> ·
+                        <span class="${deltaColorClass(fin.ebitda_margin_yoy_str)}">Y:${escapeHtml(fin.ebitda_margin_yoy_str || "--")}</span>
+                      </span>
+                    </td>
+                    <td class="rs-num-col mono">
+                      <strong>${escapeHtml(epsTxt)}</strong>
+                      <span class="rs-sub-metric">
+                        <span class="${deltaColorClass(fin.eps_qoq_str)}">Q:${escapeHtml(fin.eps_qoq_str || "--")}</span> ·
+                        <span class="${deltaColorClass(fin.eps_yoy_str)}">Y:${escapeHtml(fin.eps_yoy_str || "--")}</span>
+                      </span>
+                    </td>
+                    <td class="rs-reason-cell">${escapeHtml(it.outperformance_reason || "--")}</td>
+                  </tr>
+                `;
+              })
+              .join("")
+          : `<tr><td colspan="8" class="wl-empty">No stocks match active section/trigger filters.</td></tr>`;
+
+        el.iwlRsOverview.innerHTML = `
+          <div class="rs-dash-wrap">
+            <div class="rs-dash-hdr">
+              <div>
+                <h3 class="rs-dash-title">Relative Strength vs Nifty 500 Dashboard</h3>
+                <p class="rs-dash-sub">
+                  Shortlisting Top 20 NSE stocks outperforming Nifty 500 by &gt;5% across Weekly (7D), Monthly (30D) &amp; Year Till Date (200D) ·
+                  Priority: <strong>Yearly &gt; Monthly &gt; Weekly</strong>
+                </p>
+              </div>
+              <div class="rs-sunday-pill mono" title="Automatically refreshed every Sunday">
+                <span>⟳ Auto-Refresh: ${escapeHtml(rs.auto_refresh_schedule || "Every Sunday")}</span>
+              </div>
+            </div>
+
+            <div class="rs-metrics-grid">
+              <div class="rs-metric-card">
+                <div class="rs-metric-val rs-blue">${kpis.shortlisted_total || 60}</div>
+                <div class="rs-metric-lbl">Shortlisted Top 20 × 3<br/><span class="mono">Universe &gt;+5%: 7D(${kpis.universe_beating_7d}) · 30D(${kpis.universe_beating_30d}) · 200D(${kpis.universe_beating_200d})</span></div>
+              </div>
+              <div class="rs-metric-card">
+                <div class="rs-metric-val rs-green">+${Number(kpis.ytd_median_return_pct || 0).toFixed(1)}%</div>
+                <div class="rs-metric-lbl">YTD (200D) Median Return<br/><span class="mono">All-Section Median Alpha +${Number(kpis.all_median_alpha_pct || 0).toFixed(1)}%</span></div>
+              </div>
+              <div class="rs-metric-card">
+                <div class="rs-metric-val rs-orange">${kpis.median_pe ? kpis.median_pe + "x" : "--"}</div>
+                <div class="rs-metric-lbl">Median P/E Ratio<br/><span class="mono">Nifty 500: 7D ${fmtSignedNumPct(n500.ret_7d, 1)} · 30D ${fmtSignedNumPct(n500.ret_30d, 1)} · 200D ${fmtSignedNumPct(n500.ret_200d, 1)}</span></div>
+              </div>
+              <div class="rs-metric-card">
+                <div class="rs-metric-val rs-purple">${kpis.profit_growth_or_turnaround_count || 0}/${kpis.shortlisted_total || 60}</div>
+                <div class="rs-metric-lbl">Profit Growth / Turnaround<br/><span class="mono">${kpis.multi_horizon_count || 0} stocks qualified across multiple horizons</span></div>
+              </div>
+            </div>
+
+            <div class="rs-bottom-grid">
+              <div class="rs-box">
+                <div class="rs-box-title">Top Outperformance Triggers (TheWrap MCP)</div>
+                <div class="rs-chart-legend">
+                  <span class="rs-leg-item"><span class="rs-leg-swatch" style="background:#3b82f6"></span>Count of Stocks</span>
+                  <span class="rs-leg-item"><span class="rs-leg-swatch" style="background:#10b981"></span>Median Section Return %</span>
+                </div>
+                <div class="rs-svg-wrap">${buildRsTriggerChartSvg(rs.trigger_chart)}</div>
+              </div>
+
+              <div class="rs-box rs-insights-box">
+                <div class="rs-box-title">Key Insights &amp; Priority Rules</div>
+                <ul>
+                  ${(rs.insights || []).map((line) => `<li>${escapeHtml(line)}</li>`).join("")}
+                </ul>
+              </div>
+            </div>
+
+            <div class="rs-box rs-table-box">
+              <div class="rs-table-hdr">
+                <div>
+                  <div class="rs-box-title" style="margin-bottom:4px;">Shortlisted Relative Strength Leaders — Triggers &amp; Quarterly Financials</div>
+                  <div class="rs-table-hint">Click any row to jump directly to its 3-Pane NSE TA Chart, Delivery % &amp; Exchange Filings below</div>
+                </div>
+                <button type="button" class="icon-btn" id="rs-toggle-table-btn">${state.rsTableOpen ? "Hide Summary Table ▲" : "Show Summary Table ▾"}</button>
+              </div>
+
+              <div class="rs-filter-toolbar">
+                <div class="rs-filter-group" role="group" aria-label="Filter by Horizon Section">
+                  <button type="button" class="rs-filter-btn ${state.rsSectionFilter === "all" ? "active" : ""}" data-rs-sec="all">All 3 Sections (${active.count})</button>
+                  ${sectionsRaw
+                    .map(
+                      (s) => `
+                    <button type="button" class="rs-filter-btn ${state.rsSectionFilter === s.id ? "active" : ""}" data-rs-sec="${escapeHtml(s.id)}">
+                      ${escapeHtml(s.short_label)} (${s.count})
+                    </button>
+                  `
+                    )
+                    .join("")}
+                </div>
+                <div class="rs-filter-group" role="group" aria-label="Filter by Trigger">
+                  <button type="button" class="rs-filter-btn ${state.rsTriggerFilter === "all" ? "active" : ""}" data-rs-trig="all">All Triggers (${trigCounts.all || 0})</button>
+                  <button type="button" class="rs-filter-btn ${state.rsTriggerFilter === "order" ? "active" : ""}" data-rs-trig="order">Order Win (${trigCounts.order || 0})</button>
+                  <button type="button" class="rs-filter-btn ${state.rsTriggerFilter === "capacity" ? "active" : ""}" data-rs-trig="capacity">Capacity (${trigCounts.capacity || 0})</button>
+                  <button type="button" class="rs-filter-btn ${state.rsTriggerFilter === "turnaround" ? "active" : ""}" data-rs-trig="turnaround">Turnaround (${trigCounts.turnaround || 0})</button>
+                  <button type="button" class="rs-filter-btn ${state.rsTriggerFilter === "earnings" ? "active" : ""}" data-rs-trig="earnings">Earnings (${trigCounts.earnings || 0})</button>
+                  <button type="button" class="rs-filter-btn ${state.rsTriggerFilter === "strategic" ? "active" : ""}" data-rs-trig="strategic">Strategic (${trigCounts.strategic || 0})</button>
+                </div>
+              </div>
+
+              <div class="rs-table-scroll ${state.rsTableOpen ? "" : "hidden"}">
+                <table class="rs-summary-table">
+                  <thead>
+                    <tr>
+                      <th>Stock &amp; Horizon</th>
+                      <th>Main Trigger</th>
+                      <th class="rs-num-col">Return vs Nifty 500</th>
+                      <th class="rs-num-col">Price / P/E</th>
+                      <th class="rs-num-col">Revenue (QoQ · YoY)</th>
+                      <th class="rs-num-col">EBITDA Margin% (QoQ · YoY)</th>
+                      <th class="rs-num-col">EPS (QoQ · YoY)</th>
+                      <th>Reason for Outperformance (TheWrap)</th>
+                    </tr>
+                  </thead>
+                  <tbody>${tableRowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+
+        el.iwlRsOverview.querySelectorAll("[data-rs-sec]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.rsSectionFilter = btn.dataset.rsSec;
+            renderIndiaWatchlist();
+          });
+        });
+        el.iwlRsOverview.querySelectorAll("[data-rs-trig]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.rsTriggerFilter = btn.dataset.rsTrig;
+            renderIndiaWatchlist();
+          });
+        });
+        const toggleTblBtn = document.getElementById("rs-toggle-table-btn");
+        if (toggleTblBtn) {
+          toggleTblBtn.addEventListener("click", () => {
+            state.rsTableOpen = !state.rsTableOpen;
+            renderIndiaWatchlist();
+          });
+        }
+        el.iwlRsOverview.querySelectorAll(".rs-jump-row").forEach((row) => {
+          row.addEventListener("click", () => {
+            const tk = row.dataset.jumpTicker;
+            const target = document.getElementById(`rs-card-${tk}`);
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+              target.classList.add("rs-card-flash");
+              setTimeout(() => target.classList.remove("rs-card-flash"), 1600);
+            }
+          });
+        });
+
+        // Render the 3 Distinct Sections (Weekly 7D, Monthly 30D, Year Till Date 200D) with 3-Pane TA Stock Cards
+        const renderedCardItems = [];
+        let sectionsCardsHtml = "";
+
+        filteredSections.forEach((sec) => {
+          if (!sec.filteredItems.length) return;
+          const cardsHtml = sec.filteredItems
+            .map((it) => {
+              const cIdx = renderedCardItems.length;
+              renderedCardItems.push(it);
+              return buildIndiaStockCardHtml(it, cIdx, true);
+            })
+            .join("");
+
+          sectionsCardsHtml += `
+            <div class="rs-cards-section" id="rs-sec-block-${escapeHtml(sec.id)}">
+              <div class="rs-section-banner" style="--sec-accent:${escapeHtml(sec.color || "#38bdf8")}">
+                <div class="rs-section-banner-left">
+                  <span class="rs-section-dot" style="background:${escapeHtml(sec.color || "#38bdf8")}"></span>
+                  <div>
+                    <h3 class="rs-section-title">${escapeHtml(sec.name)}</h3>
+                    <div class="rs-section-meta mono">
+                      Window: ${escapeHtml(sec.window)} · Nifty 500 Return: <strong>${fmtSignedNumPct(sec.benchmark_return_pct, 2)}</strong> ·
+                      Qualification Hurdle (&gt;+5% vs Nifty 500): <strong>&gt;${fmtSignedNumPct(sec.threshold_return_pct, 2)}</strong> ·
+                      Universe Qualifiers: ${sec.total_qualified_in_universe}
+                    </div>
+                  </div>
+                </div>
+                <span class="rs-section-count mono">Showing ${sec.filteredItems.length} / Top ${sec.count}</span>
+              </div>
+              <div class="rs-section-cards-list">${cardsHtml}</div>
+            </div>
+          `;
+        });
+
+        el.iwlCards.innerHTML = sectionsCardsHtml || `<div class="wl-empty">No Relative Strength cards match your filter.</div>`;
+        bindIndiaCardCanvases(renderedCardItems);
+        return;
+      }
+    }
+
+    // Standard India Watchlist Tabs (Fundamental, Technical, HVE/HV52W)
+    if (el.iwlRsOverview) {
+      el.iwlRsOverview.classList.add("hidden");
+      el.iwlRsOverview.innerHTML = "";
+    }
+
+    let items = sortIndiaItems(
+      (active.items || []).filter((it) => itemMatchesIndiaSearch(it, q)),
+      false
+    );
 
     el.iwlCount.textContent = `${items.length} stocks`;
 
@@ -2150,120 +2755,8 @@
       return;
     }
 
-    el.iwlCards.innerHTML = items
-      .map((it, idx) => {
-        const ta = it.ta;
-        const chgSign = ta.chg_1d_pct >= 0 ? "+" : "";
-        const chgCls = ta.chg_1d_pct >= 0 ? "pos" : "neg";
-        const tvUrl = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(it.tv_symbol)}`;
-        const fib618 = (ta.fib_levels || []).find((f) => Math.abs(f.ratio - 0.618) < 0.01);
-        const fib382 = (ta.fib_levels || []).find((f) => Math.abs(f.ratio - 0.382) < 0.01);
-
-        const scansHtml = (it.scans || [])
-          .map((s) => `<span class="fv-scan-pill">${escapeHtml(s)}</span>`)
-          .join("");
-
-        const nseUrl = it.nse_url || `https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(it.ticker)}`;
-        const filingsHtml = (it.filings && it.filings.length > 0)
-          ? it.filings.slice(0, 3).map((f) => {
-              const fUrl = f.url || nseUrl;
-              const isPdf = fUrl.toLowerCase().endsWith(".pdf");
-              return `
-              <div class="fv-filing-row">
-                <span class="fv-filing-date">${escapeHtml(f.date)}</span>
-                <span class="wl-impact-pill">Impact ${f.impact}</span>
-                <span class="wl-cat-pill">${escapeHtml(f.category)}</span>
-                <a class="fv-filing-headline" href="${escapeHtml(fUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(f.headline)}${f.value_cr ? ` (₹${escapeHtml(f.value_cr)} Cr)` : ""}${isPdf ? " [NSE PDF ↗]" : " [NSE ↗]"}</a>
-                ${f.summary ? `<span class="fv-filing-summary">— ${escapeHtml(f.summary.slice(0, 140))}${f.summary.length > 140 ? "..." : ""}</span>` : ""}
-              </div>
-            `;
-            }).join("")
-          : `<div class="fv-filing-row"><a class="fv-filing-headline" href="${escapeHtml(nseUrl)}" target="_blank" rel="noopener noreferrer">View corporate filings on NSE India ↗</a></div>`;
-
-        return `
-          <article class="fv-card">
-            <div class="fv-top-grid">
-              <div class="fv-chart-wrap">
-                <div class="fv-chart-header">
-                  <div class="fv-chart-title">
-                    <a class="fv-ticker-big" href="${tvUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(it.ticker)}</a>
-                    <span class="fv-ohlc-bar">${escapeHtml(ta.as_of)} · LTP ₹${ta.ltp.toLocaleString()}</span>
-                    <span class="mono ${chgCls}" style="font-weight:700;">${chgSign}${ta.chg_1d_pct.toFixed(2)}%</span>
-                  </div>
-                  <div class="fv-ohlc-bar">
-                    <span style="color:#38bdf8">8E:${ta.ema_8}</span> ·
-                    <span style="color:#f59e0b">21E:${ta.ema_21}</span> ·
-                    <span style="color:#ec4899">50S:${ta.sma_50 ?? "--"}</span> ·
-                    <span style="color:#e2e8f0">200S:${ta.sma_200 ?? "--"}</span>
-                  </div>
-                </div>
-                <button type="button" class="fv-mobile-toggle" data-toggle-idx="${idx}" aria-expanded="false">📈 Show 3-Pane TA Chart</button>
-                <div class="fv-canvas-box mobile-collapsed" id="fv-box-${idx}">
-                  <canvas class="fv-canvas" data-iwl-idx="${idx}"></canvas>
-                </div>
-              </div>
-
-              <div class="fv-stats-panel">
-                <div class="fv-company-hdr">
-                  <div class="fv-company-row">
-                    <a class="fv-company-name" href="${escapeHtml(nseUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(it.company)} (NSE India)">${escapeHtml(it.company)}</a>
-                    <a class="tv-link" href="${tvUrl}" target="_blank" rel="noopener noreferrer">TV ↗</a>
-                  </div>
-                  <div class="fv-industry">${escapeHtml(it.industry)} · Stage ${escapeHtml(it.stage)}</div>
-                  <div class="fv-scan-pills">${scansHtml}</div>
-                </div>
-
-                <div class="fv-kv-grid">
-                  <div class="fv-kv-row"><span class="fv-k">Market Cap</span><span class="fv-v">₹${Number(it.mcap_cr).toLocaleString()} Cr</span></div>
-                  <div class="fv-kv-row"><span class="fv-k">RS Rating</span><span class="fv-v pos">${it.rs}</span></div>
-                  <div class="fv-kv-row"><span class="fv-k">20D ADR%</span><span class="fv-v">${ta.adr_20_pct !== null ? ta.adr_20_pct.toFixed(2) + "%" : "--"}</span></div>
-                  <div class="fv-kv-row"><span class="fv-k">14D ATR%</span><span class="fv-v">${ta.atr_14_pct !== null ? ta.atr_14_pct.toFixed(2) + "%" : "--"}</span></div>
-                  <div class="fv-kv-row"><span class="fv-k">1Y Return</span><span class="fv-v">${escapeHtml(it.ret_1y)}</span></div>
-                  <div class="fv-kv-row"><span class="fv-k">Sales Gr (4Q)</span><span class="fv-v">${escapeHtml(it.sales_growth)}</span></div>
-                  <div class="fv-kv-row"><span class="fv-k">Profit Gr (4Q)</span><span class="fv-v">${escapeHtml(it.profit_growth)}</span></div>
-                  <div class="fv-kv-row"><span class="fv-k">Delivery %</span><span class="fv-v" style="color:#38bdf8">${ta.latest_deliv_pct !== null ? ta.latest_deliv_pct.toFixed(1) + "%" : "--"}</span></div>
-                  <div class="fv-kv-row"><span class="fv-k">20D Avg Deliv</span><span class="fv-v">${ta.avg_deliv_pct_20 !== null ? ta.avg_deliv_pct_20.toFixed(1) + "%" : "--"}</span></div>
-                  <div class="fv-kv-row"><span class="fv-k">Traded Vol</span><span class="fv-v">${(ta.latest_volume / 1000).toFixed(0)}K</span></div>
-                  <div class="fv-kv-row"><span class="fv-k">Fib 38.2%</span><span class="fv-v">₹${fib382 ? fib382.price : "--"}</span></div>
-                  <div class="fv-kv-row"><span class="fv-k">Fib 61.8%</span><span class="fv-v">₹${fib618 ? fib618.price : "--"}</span></div>
-                  <div class="fv-kv-row"><span class="fv-k">52W Low</span><span class="fv-v">₹${ta.low_52w}</span></div>
-                  <div class="fv-kv-row"><span class="fv-k">52W High</span><span class="fv-v">₹${ta.high_52w}</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="fv-filings">${filingsHtml}</div>
-          </article>
-        `;
-      })
-      .join("");
-
-    // On desktop render all canvases immediately; on mobile render lazily when user clicks "Show 3-Pane TA Chart"
-    if (!isMobileViewport()) {
-      requestAnimationFrame(() => {
-        el.iwlCards.querySelectorAll("canvas[data-iwl-idx]").forEach((cv) => {
-          const idx = Number(cv.dataset.iwlIdx);
-          if (items[idx]) drawIndiaStockCardCanvas(cv, items[idx]);
-        });
-      });
-    }
-
-    el.iwlCards.querySelectorAll(".fv-mobile-toggle").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.toggleIdx);
-        const box = document.getElementById(`fv-box-${idx}`);
-        if (!box) return;
-        const willOpen = box.classList.contains("mobile-collapsed");
-        box.classList.toggle("mobile-collapsed", !willOpen);
-        btn.setAttribute("aria-expanded", String(willOpen));
-        btn.textContent = willOpen ? "▲ Hide 3-Pane TA Chart" : "📈 Show 3-Pane TA Chart";
-        if (willOpen) {
-          const cv = box.querySelector("canvas");
-          if (cv && items[idx]) {
-            requestAnimationFrame(() => drawIndiaStockCardCanvas(cv, items[idx]));
-          }
-        }
-      });
-    });
+    el.iwlCards.innerHTML = items.map((it, idx) => buildIndiaStockCardHtml(it, idx, false)).join("");
+    bindIndiaCardCanvases(items);
   }
 
   el.iwlSort.addEventListener("change", (e) => {

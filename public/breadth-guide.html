@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novice Trader Guide — 4-Quadrant Market Breadth &amp; Cash Rules</title>
+  <meta name="description" content="Plain-English beginner guide to the 4-Quadrant Market Breadth Indicator: Bias, Trend, Swing, Momentum, EM/XP, Position Sizing, and when to stay in cash." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=20261231c" />
+</head>
+<body class="deck-page-body">
+  <header class="deck-topbar">
+    <div class="deck-topbar-inner">
+      <div class="deck-topbar-left">
+        <a class="deck-back-link" id="bg-back-link" href="./?tab=india-summary" title="Return to Market Summary">← Back to Market Summary</a>
+        <span class="deck-sep" aria-hidden="true">/</span>
+        <span class="deck-cat-crumb">Beginner's Market Breadth &amp; Cash Guide</span>
+        <span class="deck-meta-badge mono" id="bg-asof-badge">Loading live data...</span>
+      </div>
+      <div class="deck-topbar-right">
+        <div class="segmented-control" role="group" aria-label="Select Market Live Reading">
+          <button type="button" class="seg-btn active" id="bg-mkt-india" data-bg-mkt="india">₹ India Live</button>
+          <button type="button" class="seg-btn" id="bg-mkt-us" data-bg-mkt="us">$ US Live</button>
+        </div>
+        <button type="button" class="icon-btn" id="bg-theme-toggle" title="Toggle Day/Night mode">☀ Day</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="deck-shell bg-guide-shell">
+    <!-- Hero Overview -->
+    <section class="deck-hero">
+      <div class="kb-kicker">PLAIN-ENGLISH NOVICE TRADER HANDBOOK · 4-QUADRANT MARKET BREADTH</div>
+      <h1 class="deck-title">Should You Take Risk Today — Or Stay in Cash?</h1>
+      <p class="deck-lead">
+        Most new traders lose money not because they pick bad companies, but because they buy breakouts when the overall market tide is pulling stocks down.
+        This guide explains every metric in the <strong>Market Summary</strong> header in simple language so you know in 30 seconds whether to press the gas, trade tiny, or sit safely in cash.
+      </p>
+
+      <!-- Jump Anchor Pills -->
+      <nav class="bg-toc-pills" aria-label="Jump to Metric Explanation">
+        <a href="#risk-stance" class="bg-toc-pill">1. Risk-On vs Risk-Off</a>
+        <a href="#bias" class="bg-toc-pill">2. Bias (200-DMA)</a>
+        <a href="#trend" class="bg-toc-pill">3. Trend (50-DMA &amp; NNH)</a>
+        <a href="#swing" class="bg-toc-pill">4. Swing (10D/20D &amp; MBI)</a>
+        <a href="#momentum" class="bg-toc-pill">5. Momentum (MSWING)</a>
+        <a href="#emxp" class="bg-toc-pill">6. EM/XP Breakout Score</a>
+        <a href="#sizing" class="bg-toc-pill">7. Sizing &amp; Cash %</a>
+        <a href="#vix-sectors" class="bg-toc-pill">8. VIX &amp; Leading Sectors</a>
+      </nav>
+    </section>
+
+    <!-- Live Market Verdict & Interactive Cash Calculator for Novices -->
+    <section class="bg-live-panel" id="bg-live-panel">
+      <div class="wl-empty">Loading live market breadth reading...</div>
+    </section>
+
+    <!-- 4-Regime Cheat Sheet Table -->
+    <section class="bg-card" id="regime-matrix">
+      <div class="bg-card-kicker">MASTER CHEAT SHEET</div>
+      <h2 class="bg-card-title">The 4 Market Regimes — When to Trade vs. When to Sit in Cash</h2>
+      <p class="bg-card-p">
+        Count how many of the 4 quadrants (<strong>Bias, Trend, Swing, Momentum</strong>) are green, and check whether <strong>EM/XP</strong> is at least <code>9.0/20</code>:
+      </p>
+      <div class="rs-table-scroll">
+        <table class="rs-summary-table bg-regime-table">
+          <thead>
+            <tr>
+              <th>Badge / Regime</th>
+              <th>What the Market Looks Like</th>
+              <th>Should a Novice Take Risk?</th>
+              <th>Suggested Cash %</th>
+              <th>Risk Per Trade (Stop-Loss)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="msum-risk-badge msum-risk-on">● RISK-ON</span><br/><span class="muted">3–4 Green &amp; EM/XP ≥ 9</span></td>
+              <td>Rising tide lifts most boats. Breakouts hold and continue higher for weeks.</td>
+              <td><strong class="pos">Yes — Normal Risk.</strong> Best window for standard swing &amp; breakout setups.</td>
+              <td class="mono"><strong>0% – 20% Cash</strong><br/><span class="muted">(80%–100% invested)</span></td>
+              <td class="mono"><strong>1.00x</strong><br/><span class="muted">(~1.0% of account at risk)</span></td>
+            </tr>
+            <tr>
+              <td><span class="msum-risk-badge msum-risk-selective">● SELECTIVE RISK-ON</span><br/><span class="muted">2 Green Quadrants</span></td>
+              <td>Mixed market. Only the Top 3 leading themes move cleanly; weak sectors chop sideways.</td>
+              <td><strong>Yes, Selectively.</strong> Cut trade size in half and buy only leading themes.</td>
+              <td class="mono"><strong>40% – 60% Cash</strong><br/><span class="muted">(40%–60% invested)</span></td>
+              <td class="mono"><strong>0.50x – 0.75x</strong><br/><span class="muted">(0.50%–0.75% account risk)</span></td>
+            </tr>
+            <tr>
+              <td><span class="msum-risk-badge msum-risk-caution">● CAUTION · HARD-MONEY</span><br/><span class="muted">1 Green or EM/XP &lt; 9</span></td>
+              <td>Choppy "whipsaw" tape. Breakouts pop for 1 day and reverse, stopping out late buyers.</td>
+              <td><strong style="color:#f59e0b;">Beginners: Mostly Sit Out.</strong> Experienced traders use tiny 1/4-size pilots only.</td>
+              <td class="mono"><strong>70% – 100% Cash</strong><br/><span class="muted">(0%–30% invested)</span></td>
+              <td class="mono"><strong>0.25x – 0.35x</strong><br/><span class="muted">(0.25%–0.35% or 0%)</span></td>
+            </tr>
+            <tr>
+              <td><span class="msum-risk-badge msum-risk-off">● RISK-OFF</span><br/><span class="muted">0/4 Green &amp; EM/XP &lt; 7</span></td>
+              <td>Broad selling pressure. Even good news gets sold into; most stocks sit below key averages.</td>
+              <td><strong class="neg">No — Protect Capital in Cash.</strong> Build your watchlist and wait patiently for Swing to turn green.</td>
+              <td class="mono"><strong>85% – 100% Cash</strong><br/><span class="muted">(0%–15% max)</span></td>
+              <td class="mono"><strong>0.00x – 0.15x</strong><br/><span class="muted">(Cash preservation)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Detailed Metric-by-Metric Cards (Populated with Live Readings by breadth-guide.js) -->
+    <section id="bg-metrics-list" class="bg-metrics-grid"></section>
+
+    <div class="kb-disclaimer-box">
+      <span class="kb-disclaimer-tag">EDUCATIONAL DISCLAIMER</span>
+      <span>For education and risk-management learning only — not personalized investment or financial advice. All breadth percentages, quadrant states, and position-sizing examples are descriptive framework rules derived from historical price and volume data.</span>
+    </div>
+  </main>
+
+  <script src="./breadth-guide.js?v=20261231c" defer></script>
+</body>
+</html>

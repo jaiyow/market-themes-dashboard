@@ -5928,3 +5928,556 @@ html[data-theme="light"] .msum-also-chip { color: #92400e; }
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   Novice Trader Summary, Clickable Metric Decoder & Standalone Breadth Guide
+   ========================================================================== */
+
+.msum-clickable-pill {
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease, box-shadow 0.12s ease;
+}
+
+.msum-clickable-pill:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+}
+
+.msum-inline-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.45);
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+
+.msum-inline-link:hover {
+  color: #38bdf8;
+  border-bottom-color: #38bdf8;
+}
+
+.msum-guide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.13);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  padding: 4px 11px;
+  border-radius: 6px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.msum-guide-btn:hover {
+  background: #38bdf8;
+  color: #04121d;
+}
+
+/* Inline Novice Trader Verdict & Decoder Box */
+.msum-novice-box {
+  margin-top: 4px;
+  padding: 11px 13px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.msum-novice-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.msum-novice-pills {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.msum-novice-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.msum-nov-verdict {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+.msum-nov-green {
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
+}
+
+.msum-nov-blue {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+}
+
+.msum-nov-amber {
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fcd34d;
+}
+
+.msum-nov-red {
+  background: rgba(244, 63, 94, 0.18);
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  color: #fda4af;
+}
+
+.msum-nov-cash {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  padding: 2px 9px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+.msum-nov-verdict:hover,
+.msum-nov-cash:hover {
+  filter: brightness(1.08);
+}
+
+.msum-novice-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #e2e8f0;
+}
+
+.msum-decoder-hdr {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+  padding-top: 4px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.msum-decoder-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.msum-decoder-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 9px;
+  background: #0b111c;
+  border: 1px solid #223044;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: border-color 0.14s ease, transform 0.14s ease, background 0.14s ease;
+}
+
+.msum-decoder-chip:hover {
+  border-color: #38bdf8;
+  background: #101929;
+  transform: translateY(-1px);
+}
+
+.msum-decoder-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #f8fafc;
+}
+
+.msum-decoder-ext {
+  font-size: 10px;
+  font-weight: 700;
+  color: #38bdf8;
+  white-space: nowrap;
+}
+
+.msum-decoder-desc {
+  font-size: 10.8px;
+  line-height: 1.35;
+  color: #94a3b8;
+}
+
+/* Standalone breadth-guide.html Page */
+.bg-guide-shell {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 20px 20px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bg-toc-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.bg-toc-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid #2b394f;
+  padding: 5px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.14s ease;
+}
+
+.bg-toc-pill:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.bg-live-panel,
+.bg-card {
+  background: #121a28;
+  border: 1px solid #263246;
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-margin-top: 74px;
+}
+
+.bg-card-kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #38bdf8;
+}
+
+.bg-live-title {
+  margin: 4px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bg-verdict-banner {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid #2b394f;
+  border-radius: 9px;
+  padding: 13px 15px;
+}
+
+.bg-verdict-q {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 3px;
+}
+
+.bg-verdict-a {
+  font-size: 16px;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-bottom: 6px;
+}
+
+.warn-txt {
+  color: #f59e0b !important;
+}
+
+.bg-verdict-p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #e2e8f0;
+}
+
+.bg-calc-box {
+  background: #0c121e;
+  border: 1px solid #223044;
+  border-radius: 9px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bg-calc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bg-calc-lbl {
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.bg-preset-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bg-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.bg-calc-stat {
+  background: #121a28;
+  border: 1px solid #263246;
+  border-radius: 7px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bg-calc-k {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.bg-calc-v {
+  font-size: 15px;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.bg-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.bg-metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bg-metric-num {
+  font-size: 12px;
+  font-weight: 800;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+
+.bg-card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.bg-card-p {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.bg-analogy {
+  font-size: 12.5px;
+  color: #bae6fd;
+  background: rgba(56, 189, 248, 0.1);
+  border-left: 3px solid #38bdf8;
+  padding: 8px 11px;
+  border-radius: 5px;
+}
+
+.bg-rules-box {
+  background: #0c121e;
+  border: 1px solid #223044;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.bg-rules-hdr {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.bg-rules-box ul {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+
+.bg-trap-box {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  padding: 8px 11px;
+  border-radius: 6px;
+}
+
+/* Light Mode Overrides — Novice Summary & Breadth Guide */
+html[data-theme="light"] .msum-novice-box {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .msum-novice-text {
+  color: #1e293b;
+}
+
+html[data-theme="light"] .msum-novice-kicker {
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.1);
+}
+
+html[data-theme="light"] .msum-nov-green { color: #065f46; background: rgba(16, 185, 129, 0.14); }
+html[data-theme="light"] .msum-nov-blue { color: #0369a1; background: rgba(2, 132, 199, 0.12); }
+html[data-theme="light"] .msum-nov-amber { color: #92400e; background: rgba(245, 158, 11, 0.15); }
+html[data-theme="light"] .msum-nov-red { color: #9f1239; background: rgba(244, 63, 94, 0.12); }
+html[data-theme="light"] .msum-nov-cash { color: #92400e; background: rgba(245, 158, 11, 0.14); }
+
+html[data-theme="light"] .msum-guide-btn {
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.1);
+  border-color: rgba(2, 132, 199, 0.35);
+}
+
+html[data-theme="light"] .msum-guide-btn:hover {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .msum-decoder-chip {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.13);
+}
+
+html[data-theme="light"] .msum-decoder-chip:hover {
+  background: #eff6ff;
+  border-color: #0284c7;
+}
+
+html[data-theme="light"] .msum-decoder-top {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .msum-decoder-ext,
+html[data-theme="light"] .msum-inline-link:hover {
+  color: #0284c7;
+}
+
+html[data-theme="light"] .msum-decoder-desc {
+  color: #475569;
+}
+
+html[data-theme="light"] .bg-live-panel,
+html[data-theme="light"] .bg-card,
+html[data-theme="light"] .bg-calc-stat,
+html[data-theme="light"] .bg-toc-pill {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #0f172a;
+}
+
+html[data-theme="light"] .bg-verdict-banner,
+html[data-theme="light"] .bg-calc-box,
+html[data-theme="light"] .bg-rules-box {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .bg-card-title,
+html[data-theme="light"] .bg-live-title,
+html[data-theme="light"] .bg-calc-v,
+html[data-theme="light"] .bg-verdict-a {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .bg-card-p,
+html[data-theme="light"] .bg-verdict-p,
+html[data-theme="light"] .bg-rules-box ul,
+html[data-theme="light"] .bg-calc-lbl {
+  color: #334155;
+}
+
+html[data-theme="light"] .bg-analogy {
+  color: #0c4a6e;
+  background: #e0f2fe;
+  border-left-color: #0284c7;
+}
+
+html[data-theme="light"] .bg-trap-box {
+  color: #78350f;
+  background: #fef3c7;
+  border-color: #f59e0b;
+}
+
+@media (max-width: 1024px) {
+  .msum-decoder-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bg-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .msum-decoder-grid,
+  .bg-calc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bg-regime-table td:first-child {
+  background: #121a28;
+}

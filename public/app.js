@@ -2895,6 +2895,99 @@
     }
   }
 
+  function buildNoviceBreadthSummaryHtml(b, marketKey) {
+    const guideBase = `./breadth-guide.html?market=${encodeURIComponent(marketKey)}`;
+    const quads = {};
+    (b.quadrants || []).forEach((q) => {
+      quads[q.key] = q;
+    });
+    const qBias = quads.bias || {};
+    const qTrend = quads.trend || {};
+    const qSwing = quads.swing || {};
+    const qMom = quads.momentum || {};
+    const emxp = Number(b.em_xp_score ?? 0);
+    const gCnt = Number(b.green_quadrants ?? 0);
+    const mktName = marketKey === "india" ? "Indian (NSE)" : "US (NYSE/NASDAQ)";
+    const sampleCap = marketKey === "india" ? "₹1,00,000" : "$10,000";
+
+    let decisionBadge = "";
+    let decisionCls = "";
+    let cashPill = "";
+    let depictingText = "";
+    let actionText = "";
+
+    if (b.risk_tone === "on") {
+      decisionBadge = "YES — Normal Swing Risk Allowed";
+      decisionCls = "msum-nov-green";
+      cashPill = "Hold 0%–20% Cash (Up to 80%–100% Invested)";
+      depictingText = `Broad ${mktName} health is strong (${gCnt}/4 green signals, EM/XP ${emxp.toFixed(1)}/20 ≥ 9.0): a majority of stocks are trending above long- and short-term averages (${qBias.metric || ""}, ${qSwing.metric || ""}) and breakouts are holding gains.`;
+      actionText = `Favorable conditions for beginners to trade leading themes at normal position risk (max ~1% of ${sampleCap} capital at risk per trade stop-loss).`;
+    } else if (b.risk_tone === "selective") {
+      decisionBadge = "SELECTIVE — Half-Size Risk Only";
+      decisionCls = "msum-nov-blue";
+      cashPill = "Hold 40%–60% Cash (40%–60% Max Invested)";
+      depictingText = `The ${mktName} market is mixed (${gCnt}/4 green signals, EM/XP ${emxp.toFixed(1)}/20): institutional money is rotating into a few leading themes while weaker sectors lag (${qBias.metric || ""}, ${qSwing.metric || ""}).`;
+      actionText = `Keep roughly half your account (${sampleCap} example → 40%–60%) in cash, cut per-trade risk in half (0.50%–0.75%), and focus strictly on the Top 3 leading sub-themes below.`;
+    } else if (b.risk_tone === "caution") {
+      decisionBadge = "CAUTION — Sit Mostly in Cash (Skip Breakouts)";
+      decisionCls = "msum-nov-amber";
+      cashPill = "Hold 70%–100% Cash (0%–30% Pilot Exposure Max)";
+      depictingText = `This depicts a choppy "hard-money" ${mktName} tape (${gCnt}/4 green signals): even if short-term momentum bounces (${qMom.metric || ""}), broad stock participation is weak (${qBias.metric || ""}, ${qSwing.metric || ""}) and breakout follow-through is low (EM/XP ${emxp.toFixed(1)}/20, below the 9.0 safety mark).`;
+      actionText = `Beginners should stay 70%–100% in cash and avoid chasing breakouts (most fizzle out). If taking a test trade in a #1 theme, use 1/4 normal risk (0.25x) and book profits fast.`;
+    } else {
+      decisionBadge = "NO — Protect Capital in Cash (Do Not Chase)";
+      decisionCls = "msum-nov-red";
+      cashPill = "Hold 85%–100% Cash (0%–15% Max Exposure)";
+      depictingText = `This depicts a defensive Risk-Off ${mktName} market (${gCnt}/4 green signals): fewer than half of stocks hold above their 200-day and 50-day averages (${qBias.metric || ""}, ${qTrend.metric || ""}), short-term breadth is weak (${qSwing.metric || ""}), and breakouts are failing (EM/XP ${emxp.toFixed(1)}/20 vs 9.0 needed).`;
+      actionText = `Novice guidance: stay 85%–100% in cash. Cash protects you from choppy losses — use the sub-themes and watchlists below purely as a stalking list until Swing & EM/XP turn back green.`;
+    }
+
+    const decoderItems = [
+      { anchor: "risk-stance", label: "Risk Stance", summary: "Traffic light (0–4 green) showing if overall market tide helps or traps buyers." },
+      { anchor: "bias", label: "Bias (200+)", summary: "Long-term tide: % of stocks above 200-day avg (<50% = Bear, >50% sustained = Bull)." },
+      { anchor: "trend", label: "Trend (50+ / NNH)", summary: "Medium-term wave: % above 50-day avg + whether 52W highs beat 52W lows." },
+      { anchor: "swing", label: "Swing (10+/20+)", summary: "1–2 week pulse: % above 10 & 20-day avgs; <50% means short-term pullback active." },
+      { anchor: "momentum", label: "Momentum (MSWING)", summary: "Buyer speed (0–100, 50 midline): >50 & rising = accelerating; <50 = sellers lead." },
+      { anchor: "emxp", label: "EM/XP (/20)", summary: "Breakout truth meter: do breakouts hold 5 days later? Below 9.0, most breakouts fail." },
+      { anchor: "sizing", label: "Sizing & Cash %", summary: "Risk dial (0.00x–1.00x): cuts trade size & raises cash % automatically in weak breadth." },
+      { anchor: "vix-sectors", label: `${b.vix_label || "VIX"} & Sectors`, summary: "Market volatility/fear gauge + resilient sectors holding up best for the next turn." },
+    ];
+
+    const decoderHtml = decoderItems
+      .map(
+        (d) => `
+        <a class="msum-decoder-chip" href="${guideBase}#${d.anchor}" target="_blank" rel="noopener noreferrer" title="Open full ${escapeHtml(d.label)} explanation in new tab">
+          <div class="msum-decoder-top">
+            <strong>${escapeHtml(d.label)}</strong>
+            <span class="msum-decoder-ext mono">Explain ↗</span>
+          </div>
+          <div class="msum-decoder-desc">${escapeHtml(d.summary)}</div>
+        </a>
+      `
+      )
+      .join("");
+
+    return `
+      <div class="msum-novice-box">
+        <div class="msum-novice-top">
+          <div class="msum-novice-pills">
+            <span class="msum-novice-kicker mono">NOVICE TRADER GUIDE</span>
+            <a class="msum-nov-verdict ${decisionCls}" href="${guideBase}#regime-matrix" target="_blank" rel="noopener noreferrer">${escapeHtml(decisionBadge)} ↗</a>
+            <a class="msum-nov-cash mono" href="${guideBase}#sizing" target="_blank" rel="noopener noreferrer">💰 ${escapeHtml(cashPill)} ↗</a>
+          </div>
+        </div>
+        <p class="msum-novice-text">
+          <strong>What This Is Depicting:</strong> ${escapeHtml(depictingText)}
+          <strong>What To Do:</strong> ${escapeHtml(actionText)}
+        </p>
+        <div class="msum-decoder-hdr">
+          <span>WHAT EACH METRIC MEANS (CLICK ANY METRIC TO OPEN DETAILED EXPLANATION IN NEW TAB ↗)</span>
+        </div>
+        <div class="msum-decoder-grid">${decoderHtml}</div>
+      </div>
+    `;
+  }
+
   function renderMarketSummary(marketKey) {
     if (!el.marketSummaryView) return;
     const allSum = state.marketSummaryData;
@@ -2919,15 +3012,17 @@
         ? "msum-risk-caution"
         : "msum-risk-off";
 
+    const guideUrl = `./breadth-guide.html?market=${encodeURIComponent(marketKey)}`;
     const quadPillsHtml = (b.quadrants || [])
       .map((q) => {
         const qCls = q.is_green ? "msum-q-green" : "msum-q-red";
+        const anchor = q.key || "bias";
         return `
-          <span class="msum-q-pill ${qCls}" title="${escapeHtml(q.detail || "")}">
+          <a class="msum-q-pill msum-clickable-pill ${qCls}" href="${guideUrl}#${escapeHtml(anchor)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(q.detail || "")} — Click to open explanation in new tab">
             <span class="msum-q-lbl">${escapeHtml(q.name)}:</span>
             <strong>${escapeHtml(q.state)}</strong>
-            <span class="msum-q-num mono">(${escapeHtml(q.metric)})</span>
-          </span>
+            <span class="msum-q-num mono">(${escapeHtml(q.metric)}) ↗</span>
+          </a>
         `;
       })
       .join("");
@@ -3073,31 +3168,34 @@
       })
       .join("");
 
+    const noviceHtml = buildNoviceBreadthSummaryHtml(b, marketKey);
+
     el.marketSummaryView.innerHTML = `
-      <!-- Line 1 & Line 2: Compact 4-Quadrant Market Breadth & Risk-On / Risk-Off Indicator -->
+      <!-- Line 1, Line 2 & Novice Trader Summary + Clickable Metric Decoder -->
       <div class="msum-breadth-bar">
         <div class="msum-breadth-line1">
           <div class="msum-breadth-left">
-            <span class="msum-risk-badge ${toneCls}">● ${escapeHtml(b.risk_stance || "SELECTIVE")}</span>
+            <a class="msum-risk-badge msum-clickable-pill ${toneCls}" href="${guideUrl}#risk-stance" target="_blank" rel="noopener noreferrer" title="Click to open Risk-On vs Risk-Off explanation in new tab">● ${escapeHtml(b.risk_stance || "SELECTIVE")} ↗</a>
             ${quadPillsHtml}
-            <span class="msum-emxp-pill mono" title="Breakout Follow-Through Proxy (0-20 scale; < 9.0 = breakouts prone to failure)">
-              EM/XP: <strong>${b.em_xp_score ?? "--"}</strong>/20
-            </span>
+            <a class="msum-emxp-pill msum-clickable-pill mono" href="${guideUrl}#emxp" target="_blank" rel="noopener noreferrer" title="Breakout Follow-Through Score (0-20; < 9.0 = breakouts prone to failure) — Click to open explanation in new tab">
+              EM/XP: <strong>${b.em_xp_score ?? "--"}</strong>/20 ↗
+            </a>
           </div>
           <div class="msum-breadth-right">
-            <span class="msum-sched-pill mono" title="Automatic Pre-Open Schedule">⟳ ${escapeHtml(mData.schedule_label)}</span>
+            <a class="msum-guide-btn" href="${guideUrl}" target="_blank" rel="noopener noreferrer" title="Open full Novice Trader Market Breadth & Cash Guide in a new tab">📖 Full Beginner Guide ↗</a>
             ${marketKey === "us" ? `<button type="button" class="wl-refresh-btn" id="msum-us-refresh-btn"><span class="wl-refresh-icon">⟳</span><span>Refresh US</span></button>` : ""}
           </div>
         </div>
         <div class="msum-breadth-line2">
-          <span><strong>Regime:</strong> ${escapeHtml(b.environment_label || "--")} (${b.green_quadrants ?? 0}/4 Green)</span>
+          <a class="msum-inline-link" href="${guideUrl}#regime-matrix" target="_blank" rel="noopener noreferrer"><strong>Regime:</strong> ${escapeHtml(b.environment_label || "--")} (${b.green_quadrants ?? 0}/4 Green)</a>
           <span class="msum-sep">·</span>
-          <span><strong>Sizing:</strong> <span class="mono">${escapeHtml(b.risk_factor || "--")}</span> (${escapeHtml(b.max_exposure || "--")})</span>
+          <a class="msum-inline-link" href="${guideUrl}#sizing" target="_blank" rel="noopener noreferrer"><strong>Sizing:</strong> <span class="mono">${escapeHtml(b.risk_factor || "--")}</span> (${escapeHtml(b.max_exposure || "--")})</a>
           <span class="msum-sep">·</span>
           <span>${benchInlineHtml}</span>
-          ${b.vix !== null && b.vix !== undefined ? `<span class="msum-sep">·</span><span class="mono"><strong>${escapeHtml(b.vix_label)}:</strong> ${b.vix}</span>` : ""}
-          ${leadSectorsTxt ? `<span class="msum-sep">·</span><span><strong>Leading:</strong> ${escapeHtml(leadSectorsTxt)}</span>` : ""}
+          ${b.vix !== null && b.vix !== undefined ? `<span class="msum-sep">·</span><a class="msum-inline-link mono" href="${guideUrl}#vix-sectors" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(b.vix_label)}:</strong> ${b.vix}</a>` : ""}
+          ${leadSectorsTxt ? `<span class="msum-sep">·</span><a class="msum-inline-link" href="${guideUrl}#vix-sectors" target="_blank" rel="noopener noreferrer"><strong>Leading:</strong> ${escapeHtml(leadSectorsTxt)}</a>` : ""}
         </div>
+        ${noviceHtml}
       </div>
 
       <!-- Part 2: Top 3 Highest Sub-Themes + Top 2 Component Stocks -->

@@ -2,8 +2,8 @@ name: US Watchlist Finviz Refresh
 
 on:
   schedule:
-    # Pre-market refresh Mon-Fri at 13:00 UTC (08:00 AM EST / 09:00 AM EDT)
-    - cron: "0 13 * * 1-5"
+    # Daily US Pre-Open Market Summary & Finviz Watchlist Refresh: 06:00 PM Asia/Dubai (14:00 UTC / 09:00 AM EST, Mon-Fri)
+    - cron: "0 14 * * 1-5"
   workflow_dispatch: # Triggered on-demand or via Refresh button
 
 permissions:
@@ -34,16 +34,32 @@ jobs:
       - name: Install pipeline dependencies
         run: pip install -r pipeline/requirements.txt
 
+      - name: Refresh US Market Themes Dataset
+        run: python pipeline/build_datasets.py --markets us
+
       - name: Run Finviz Elite Watchlist ETL
         env:
           FINVIZ_API_TOKEN: ${{ secrets.FINVIZ_API_TOKEN }}
         run: python pipeline/fetch_finviz_watchlist.py
 
-      - name: Commit updated US watchlist if changed
+      - name: Refresh US 5-Minute Pre-Open Market Summary (4-Quadrant Breadth + Top 3 Sub-Themes + Watchlists)
+        run: python pipeline/build_market_summary.py --markets us
+
+      - name: Validate US Summary & Watchlist
+        run: |
+          python -c "
+          import json
+          with open('public/data/market_summary.json', encoding='utf-8') as f:
+              ms = json.load(f)
+          assert 'us' in ms and len(ms['us']['breadth']['quadrants']) == 4, 'US Market Summary missing 4 quadrants'
+          print(f\"US SUMMARY OK: {ms['us']['breadth']['risk_stance']} | Top Subthemes={len(ms['us']['top_subthemes_by_horizon']['1m'])}\")
+          "
+
+      - name: Commit updated US watchlist & summary if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/us_watchlist.json
+          git add public/data/us.json public/data/us_watchlist.json public/data/market_summary.json
           if git diff --staged --quiet; then
             echo "No US watchlist changes to commit."
           else

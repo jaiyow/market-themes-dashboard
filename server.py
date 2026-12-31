@@ -14,6 +14,7 @@ sys.path.insert(0, str(PIPELINE_DIR))
 
 from build_datasets import build_market_dataset  # noqa: E402
 from build_india_watchlist import build_india_watchlist  # noqa: E402
+from build_market_summary import build_market_summaries  # noqa: E402
 from config import MARKETS  # noqa: E402
 from fetch_finviz_watchlist import build_us_watchlist  # noqa: E402
 
@@ -26,6 +27,7 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         if self.path.split("?")[0] == "/api/refresh-watchlist":
             try:
                 dataset = build_us_watchlist()
+                build_market_summaries(["us"])
                 body = json.dumps(dataset).encode("utf-8")
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -51,7 +53,8 @@ class DashboardHandler(SimpleHTTPRequestHandler):
                     encoding="utf-8",
                 )
                 india_wl = build_india_watchlist()
-                body = json.dumps({"india": india_themes, "india_watchlist": india_wl}).encode("utf-8")
+                summary = build_market_summaries(["india"])
+                body = json.dumps({"india": india_themes, "india_watchlist": india_wl, "market_summary": summary}).encode("utf-8")
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
                 self.send_header("Content-Length", str(len(body)))

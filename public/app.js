@@ -45,6 +45,9 @@
     // Sidebar & Knowledge Base
     region: localStorage.getItem("gmt_region") || "india", // "india" | "us"
     lastThemesMarket: localStorage.getItem("gmt_last_themes_market") || "india",
+    marketSummaryData: null,
+    summaryHorizon: "1m", // "1w" | "1m" | "3m"
+    summaryShowBenchTable: false,
     kbData: null,
     activeKbTabId: localStorage.getItem("gmt_kb_tab") || "industry-primers",
     kbSearch: "",
@@ -96,6 +99,7 @@
     drawerColRet: document.getElementById("drawer-col-ret"),
     drawerStocksBody: document.getElementById("drawer-stocks-body"),
     // Views & US Watchlist
+    marketSummaryView: document.getElementById("market-summary-view"),
     themesDashboardView: document.getElementById("themes-dashboard-view"),
     watchlistView: document.getElementById("watchlist-view"),
     wlActiveTitle: document.getElementById("wl-active-title"),
@@ -184,6 +188,9 @@
     if (state.market === "india-watchlist" && state.indiaWatchlistData) {
       renderIndiaWatchlist();
     }
+    if ((state.market === "india-summary" || state.market === "us-summary") && state.marketSummaryData) {
+      renderMarketSummary(state.market === "india-summary" ? "india" : "us");
+    }
   }
 
   const ctx = el.canvas.getContext("2d");
@@ -253,12 +260,18 @@
 
   function updateStageHeader(marketCode) {
     if (!el.stageTitle || !el.stageSubtitle) return;
-    if (marketCode === "knowledge-base") {
+    if (marketCode === "india-summary") {
+      el.stageTitle.textContent = "India Market Summary";
+      el.stageSubtitle.textContent = "5-Min Pre-Open Brief · 4-Quadrant Breadth, Top 3 Sub-Themes & Watchlist Leaders · Auto-Refreshed 7:30 AM Dubai";
+    } else if (marketCode === "us-summary") {
+      el.stageTitle.textContent = "US Market Summary";
+      el.stageSubtitle.textContent = "5-Min Pre-Open Brief · 4-Quadrant Breadth, Top 3 Sub-Themes & Finviz Leaders · Auto-Refreshed 6:00 PM Dubai";
+    } else if (marketCode === "knowledge-base") {
       el.stageTitle.textContent = "Knowledge Base";
       el.stageSubtitle.textContent = "Industry Primers, Corporate Filing Digests & Research Decks · TheWrap MCP";
     } else if (marketCode === "india-watchlist") {
       el.stageTitle.textContent = "India Watchlist";
-      el.stageSubtitle.textContent = "TheWrap Fundamental & Technical Scanners · NSE MCP 3-Pane TA";
+      el.stageSubtitle.textContent = "TheWrap Fundamental, Technical, HVE & Relative Strength Scanners · NSE MCP 3-Pane TA";
     } else if (marketCode === "watchlist") {
       el.stageTitle.textContent = "US Watchlist";
       el.stageSubtitle.textContent = "Finviz Screeners · Pre-Market Movers & Last 48h News";
@@ -275,10 +288,10 @@
   async function loadMarket(marketCode) {
     state.market = marketCode;
     localStorage.setItem("gmt_market", marketCode);
-    if (marketCode === "india" || marketCode === "india-watchlist") {
+    if (marketCode === "india" || marketCode === "india-watchlist" || marketCode === "india-summary") {
       state.region = "india";
       localStorage.setItem("gmt_region", "india");
-    } else if (marketCode === "us" || marketCode === "watchlist") {
+    } else if (marketCode === "us" || marketCode === "watchlist" || marketCode === "us-summary") {
       state.region = "us";
       localStorage.setItem("gmt_region", "us");
     }
@@ -289,6 +302,18 @@
     closeMobileSidebar();
     updateStageHeader(marketCode);
     syncToggleButtons();
+
+    if (marketCode === "india-summary" || marketCode === "us-summary") {
+      el.themesDashboardView.classList.add("hidden");
+      el.watchlistView.classList.add("hidden");
+      el.indiaWatchlistView.classList.add("hidden");
+      el.knowledgeBaseView.classList.add("hidden");
+      if (el.marketSummaryView) el.marketSummaryView.classList.remove("hidden");
+      await loadMarketSummary(marketCode === "india-summary" ? "india" : "us", false);
+      return;
+    }
+
+    if (el.marketSummaryView) el.marketSummaryView.classList.add("hidden");
 
     if (marketCode === "knowledge-base") {
       el.themesDashboardView.classList.add("hidden");
@@ -409,10 +434,9 @@
       el.sbIndiaTools.classList.toggle("hidden", state.region !== "india");
       el.sbUsTools.classList.toggle("hidden", state.region !== "us");
     }
-    const onIndiaTab = state.market === "india" || state.market === "india-watchlist";
+    const onIndiaTab = state.market === "india" || state.market === "india-watchlist" || state.market === "india-summary";
     if (el.indiaTopActions) {
-      // Show topbar Refresh All on India Themes (India Watchlist already has its own inline Refresh All in .iwl-controls, or keep topbar visible on India Themes)
-      el.indiaTopActions.classList.toggle("hidden", state.market !== "india");
+      el.indiaTopActions.classList.toggle("hidden", !(state.market === "india" || state.market === "india-summary"));
     }
     if (el.indiaTopStatus && !onIndiaTab) {
       el.indiaTopStatus.classList.add("hidden");
@@ -1159,8 +1183,12 @@
         localStorage.setItem("gmt_region", targetRegion);
         state.selectedThemeId = null;
         closeDrawer();
-        // Switch active view cleanly to the matching country tool if currently on Themes or Watchlist
-        if (state.market === "us" && targetRegion === "india") {
+        // Switch active view cleanly to the matching country tool if currently on Summary, Themes, or Watchlist
+        if (state.market === "us-summary" && targetRegion === "india") {
+          loadMarket("india-summary");
+        } else if (state.market === "india-summary" && targetRegion === "us") {
+          loadMarket("us-summary");
+        } else if (state.market === "us" && targetRegion === "india") {
           loadMarket("india");
         } else if (state.market === "india" && targetRegion === "us") {
           loadMarket("us");
@@ -1471,11 +1499,14 @@
 
       // Fetch directly from raw.githubusercontent.com first to bypass GitHub Pages CDN cache lag
       el.wlStatusMsg.textContent = "Workflow complete! Loading fresh Finviz snapshot...";
-      const rawRes = await fetch(
-        `https://raw.githubusercontent.com/${GH_REPO}/main/public/data/us_watchlist.json?t=${Date.now()}`,
-        { cache: "no-store" }
-      );
-      if (rawRes.ok) {
+      const [rawRes, rawUsThemes, rawMktSum] = await Promise.all([
+        fetch(`https://raw.githubusercontent.com/${GH_REPO}/main/public/data/us_watchlist.json?t=${Date.now()}`, { cache: "no-store" }).catch(() => null),
+        fetchFreshJson("data/us.json", true).catch(() => null),
+        fetchFreshJson("data/market_summary.json", true).catch(() => null),
+      ]);
+      if (rawUsThemes) state.cache.us = rawUsThemes;
+      if (rawMktSum) state.marketSummaryData = rawMktSum;
+      if (rawRes && rawRes.ok) {
         state.watchlistData = await rawRes.json();
         if (!state.activeScreenerId && state.watchlistData.screeners?.length) {
           state.activeScreenerId = state.watchlistData.screeners[0].id;
@@ -1483,6 +1514,9 @@
         renderWatchlist();
       } else {
         await loadWatchlist(true);
+      }
+      if (state.market === "us-summary" && state.marketSummaryData) {
+        renderMarketSummary("us");
       }
       el.wlStatusMsg.textContent = "Refreshed live from GitHub Actions ✓";
     } catch (err) {
@@ -1720,23 +1754,27 @@
   }
 
   async function reloadAllIndiaDatasets(preferRaw = true) {
-    const [indiaThemes, indiaWl, kbJson, usThemes, usWl] = await Promise.all([
+    const [indiaThemes, indiaWl, kbJson, usThemes, usWl, mktSum] = await Promise.all([
       fetchFreshJson("data/india.json", preferRaw).catch(() => null),
       fetchFreshJson("data/india_watchlist.json", preferRaw).catch(() => null),
       fetchFreshJson("data/knowledge_base.json", preferRaw).catch(() => null),
       fetchFreshJson("data/us.json", preferRaw).catch(() => null),
       fetchFreshJson("data/us_watchlist.json", preferRaw).catch(() => null),
+      fetchFreshJson("data/market_summary.json", preferRaw).catch(() => null),
     ]);
     if (indiaThemes) state.cache.india = indiaThemes;
     if (indiaWl) state.indiaWatchlistData = indiaWl;
     if (usThemes) state.cache.us = usThemes;
     if (usWl) state.watchlistData = usWl;
+    if (mktSum) state.marketSummaryData = mktSum;
     if (kbJson) {
       state.kbData = kbJson;
       syncSidebarKbTabs();
     }
     if ((state.market === "india" || state.market === "us") && state.cache[state.market]) {
       renderAll();
+    } else if ((state.market === "india-summary" || state.market === "us-summary") && state.marketSummaryData) {
+      renderMarketSummary(state.market === "india-summary" ? "india" : "us");
     } else if (state.market === "india-watchlist" && state.indiaWatchlistData) {
       renderIndiaWatchlist();
     } else if (state.market === "watchlist" && state.watchlistData) {
@@ -2090,6 +2128,41 @@
     }
   }
 
+  function formatFilingValueSuffix(valRaw, headline) {
+    if (!valRaw) return "";
+    const s = String(valRaw).trim();
+    if (!s || s === "-" || s === "—") return "";
+    const hlLower = String(headline || "").toLowerCase();
+    // Avoid duplicating value if headline already contains the exact value text
+    const digitsOnly = s.replace(/[^\d]/g, "");
+    if (digitsOnly.length >= 2 && hlLower.replace(/,/g, "").includes(digitsOnly)) {
+      return "";
+    }
+    if (s.includes("₹") || /\b(cr|usd|eur|mn|million|billion)\b/i.test(s)) {
+      return ` (${escapeHtml(s)})`;
+    }
+    const num = Number(s.replace(/,/g, ""));
+    if (!Number.isNaN(num) && num > 0) {
+      const scaled = num >= 1e7 ? num / 1e7 : num;
+      return ` (₹${scaled.toLocaleString("en-IN", { maximumFractionDigits: scaled >= 100 ? 0 : 1 })} Cr)`;
+    }
+    return ` (${escapeHtml(s)})`;
+  }
+
+  function formatCleanCr(val) {
+    if (val === null || val === undefined || Number.isNaN(Number(val))) return "--";
+    let num = Number(val);
+    if (num > 500000) num = num / 1e7;
+    return `₹${num.toLocaleString("en-IN", { maximumFractionDigits: num >= 100 ? 0 : 1 })} Cr`;
+  }
+
+  function formatCleanEps(val) {
+    if (val === null || val === undefined || Number.isNaN(Number(val))) return "--";
+    let num = Number(val);
+    if (Math.abs(num) > 5000) num = num / 1e7;
+    return `₹${num.toFixed(2)}`;
+  }
+
   function fmtSignedNumPct(val, digits = 1) {
     if (val === null || val === undefined || Number.isNaN(Number(val))) return "--";
     const num = Number(val);
@@ -2207,7 +2280,7 @@
             <span class="fv-filing-date">${escapeHtml(f.date)}</span>
             <span class="wl-impact-pill">Impact ${f.impact}</span>
             <span class="wl-cat-pill">${escapeHtml(f.category)}</span>
-            <a class="fv-filing-headline" href="${escapeHtml(fUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(f.headline)}${f.value_cr ? ` (₹${escapeHtml(f.value_cr)} Cr)` : ""}${isPdf ? " [NSE PDF ↗]" : " [NSE ↗]"}</a>
+            <a class="fv-filing-headline" href="${escapeHtml(fUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(f.headline)}${formatFilingValueSuffix(f.value_cr, f.headline)}${isPdf ? " [NSE PDF ↗]" : " [NSE ↗]"}</a>
             ${f.summary ? `<span class="fv-filing-summary">— ${escapeHtml(f.summary.slice(0, 140))}${f.summary.length > 140 ? "..." : ""}</span>` : ""}
           </div>
         `;
@@ -2253,9 +2326,9 @@
       const fin = it.financials || {};
       const revLabel = fin.is_lender ? "Total Inc" : "Revenue";
       const opmLabel = fin.is_lender ? "PBT Margin%" : "EBITDA Margin%";
-      const revVal = fin.rev_cr !== null && fin.rev_cr !== undefined ? `₹${Number(fin.rev_cr).toLocaleString()} Cr` : "--";
+      const revVal = fin.rev_cr !== null && fin.rev_cr !== undefined ? formatCleanCr(fin.rev_cr) : "--";
       const opmVal = fin.ebitda_margin_pct !== null && fin.ebitda_margin_pct !== undefined ? `${Number(fin.ebitda_margin_pct).toFixed(1)}%` : "--";
-      const epsVal = fin.eps !== null && fin.eps !== undefined ? `₹${Number(fin.eps).toFixed(2)}` : "--";
+      const epsVal = fin.eps !== null && fin.eps !== undefined ? formatCleanEps(fin.eps) : "--";
 
       rsQfinHtml = `
         <div class="rs-qfin-box">
@@ -2504,9 +2577,9 @@
                 const fin = it.financials || {};
                 const trigCls = rsTriggerTagClass(it.trigger_category);
                 const peTxt = it.pe !== null && it.pe !== undefined ? `${Number(it.pe).toFixed(1)}x` : "--";
-                const revTxt = fin.rev_cr !== null && fin.rev_cr !== undefined ? `₹${Number(fin.rev_cr).toLocaleString()} Cr` : "--";
+                const revTxt = fin.rev_cr !== null && fin.rev_cr !== undefined ? formatCleanCr(fin.rev_cr) : "--";
                 const opmTxt = fin.ebitda_margin_pct !== null && fin.ebitda_margin_pct !== undefined ? `${Number(fin.ebitda_margin_pct).toFixed(1)}%` : "--";
-                const epsTxt = fin.eps !== null && fin.eps !== undefined ? `₹${Number(fin.eps).toFixed(2)}` : "--";
+                const epsTxt = fin.eps !== null && fin.eps !== undefined ? formatCleanEps(fin.eps) : "--";
                 const qualBadges = (it.also_qualified_tags || [])
                   .map((tg) => `<span class="rs-qual-mini">★ ${escapeHtml(tg)}</span>`)
                   .join("");
@@ -2789,6 +2862,318 @@
   }
 
   // =========================================================================
+  // 5-MINUTE PRE-OPEN MARKET SUMMARY TAB (INDIA & US SEPARATELY)
+  // =========================================================================
+
+  async function loadMarketSummary(marketKey, forceFetch = false) {
+    if (!el.marketSummaryView) return;
+    if (state.marketSummaryData && state.marketSummaryData[marketKey] && !forceFetch) {
+      renderMarketSummary(marketKey);
+      return;
+    }
+    el.marketSummaryView.innerHTML = `<div class="wl-empty">Loading ${marketKey.toUpperCase()} 5-Minute Pre-Open Market Summary...</div>`;
+    try {
+      const localData = await fetchFreshJson("data/market_summary.json", forceFetch);
+      state.marketSummaryData = localData;
+      renderMarketSummary(marketKey);
+      if (!forceFetch && window.location.hostname.endsWith("github.io")) {
+        fetchFreshJson("data/market_summary.json", true)
+          .then((rawData) => {
+            const locTs = localData?.meta?.updated_at_utc || "";
+            const rawTs = rawData?.meta?.updated_at_utc || "";
+            if (rawTs && rawTs > locTs) {
+              state.marketSummaryData = rawData;
+              if (state.market === "india-summary" || state.market === "us-summary") {
+                renderMarketSummary(state.market === "india-summary" ? "india" : "us");
+              }
+            }
+          })
+          .catch(() => {});
+      }
+    } catch (err) {
+      el.marketSummaryView.innerHTML = `<div class="wl-empty">Could not load data/market_summary.json (${escapeHtml(err.message)}).</div>`;
+    }
+  }
+
+  function renderMarketSummary(marketKey) {
+    if (!el.marketSummaryView) return;
+    const allSum = state.marketSummaryData;
+    const mData = allSum ? allSum[marketKey] : null;
+    if (!mData) {
+      el.marketSummaryView.innerHTML = `<div class="wl-empty">No ${marketKey.toUpperCase()} Market Summary available.</div>`;
+      return;
+    }
+
+    const sumTime = formatRefreshStamp(mData.generated_at_utc) || mData.display_time;
+    setTabTimestamp(`${marketKey.toUpperCase()} SUMMARY · ${sumTime}`, `Refreshed: ${sumTime} · ${mData.schedule_label}`);
+    el.footerCoverage.textContent = `${mData.title} · ${mData.schedule_label} · 4-Quadrant Breadth (${mData.breadth?.universe_size || "--"} stocks)`;
+
+    const b = mData.breadth || {};
+    const ccy = mData.currency_symbol || (marketKey === "india" ? "₹" : "$");
+    const toneCls =
+      b.risk_tone === "on"
+        ? "msum-risk-on"
+        : b.risk_tone === "selective"
+        ? "msum-risk-selective"
+        : b.risk_tone === "caution"
+        ? "msum-risk-caution"
+        : "msum-risk-off";
+
+    const quadPillsHtml = (b.quadrants || [])
+      .map((q) => {
+        const qCls = q.is_green ? "msum-q-green" : "msum-q-red";
+        return `
+          <span class="msum-q-pill ${qCls}" title="${escapeHtml(q.detail || "")}">
+            <span class="msum-q-lbl">${escapeHtml(q.name)}:</span>
+            <strong>${escapeHtml(q.state)}</strong>
+            <span class="msum-q-num mono">(${escapeHtml(q.metric)})</span>
+          </span>
+        `;
+      })
+      .join("");
+
+    const benchInlineHtml = (b.benchmarks || [])
+      .slice(0, 3)
+      .map((ix) => {
+        const rCls = ix.ret_5d_pct >= 0 ? "pos" : "neg";
+        return `<span class="mono">${escapeHtml(ix.name)} <strong>${Number(ix.close).toLocaleString()}</strong> (<span class="${rCls}">${fmtSignedNumPct(ix.ret_5d_pct, 1)} 1W</span>)</span>`;
+      })
+      .join(" · ");
+
+    const leadSectorsTxt = (b.leading_sectors || [])
+      .slice(0, 3)
+      .map((s) => `${s.sector} (${fmtSignedNumPct(s.ret_21d_pct, 1)})`)
+      .join(", ");
+
+    // Top 3 Sub-Themes + Top 2 Stocks per Sub-Theme
+    const hKey = state.summaryHorizon || "1m";
+    const hLabel = HORIZON_LABELS[hKey] || "1M";
+    const topSubthemes = (mData.top_subthemes_by_horizon || {})[hKey] || (mData.top_subthemes_by_horizon || {})["1m"] || [];
+
+    const subthemesHtml = topSubthemes
+      .map((st) => {
+        const stocksHtml = (st.top_stocks || [])
+          .map((stk) => {
+            const tvUrl = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(stk.tv_symbol || stk.ticker)}`;
+            const pxStr = stk.price !== null && stk.price !== undefined ? `${ccy}${Number(stk.price).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : "--";
+            return `
+              <div class="msum-sub-stock-row">
+                <div class="msum-sub-stock-left">
+                  <a class="msum-tk-link mono" href="${tvUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(stk.ticker)} ↗</a>
+                  <span class="msum-comp-trunc" title="${escapeHtml(stk.company || stk.ticker)}">${escapeHtml(stk.company || stk.ticker)}</span>
+                </div>
+                <div class="msum-sub-stock-right mono">
+                  <span class="msum-px">${escapeHtml(pxStr)}</span>
+                  <span class="${signClass(stk.ret_horizon)}" style="font-weight:700;">${fmtSignedNumPct(stk.ret_horizon, 1)}</span>
+                  <span class="msum-rs-chip ${rsClass(stk.rs_rating || 50)}">RS ${stk.rs_rating ?? "--"}</span>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        return `
+          <article class="msum-subtheme-card" style="--st-accent:${escapeHtml(st.color || "#38bdf8")}">
+            <div class="msum-st-top">
+              <div class="msum-st-title-wrap">
+                <span class="msum-rank-badge">#${st.rank}</span>
+                <div>
+                  <div class="msum-st-parent">
+                    <span class="msum-dot" style="background:${escapeHtml(st.color || "#38bdf8")}"></span>
+                    <span>${escapeHtml(st.theme_name || "Theme")}</span>
+                  </div>
+                  <h4 class="msum-st-name">${escapeHtml(st.name)}</h4>
+                </div>
+              </div>
+              <div class="msum-st-ret-box mono">
+                <div class="msum-st-ret ${signClass(st.return_pct)}">${fmtSignedNumPct(st.return_pct, 1)}</div>
+                <div class="msum-st-alpha ${signClass(st.alpha_pct)}">vs ${escapeHtml(mData.benchmark_label)} ${fmtSignedNumPct(st.alpha_pct, 1)}</div>
+              </div>
+            </div>
+
+            <div class="msum-st-stats mono">
+              <span>Avg RS: <strong>${st.avg_rs || "--"}</strong></span>
+              <span>&gt;50 SMA: <strong>${st.breadth_50sma !== null && st.breadth_50sma !== undefined ? st.breadth_50sma.toFixed(0) + "%" : "--"}</strong></span>
+              <span>20D ADR: <strong>${st.avg_adr20 !== null && st.avg_adr20 !== undefined ? st.avg_adr20.toFixed(1) + "%" : "--"}</strong></span>
+            </div>
+
+            <div class="msum-st-stocks-hdr">TOP 2 LEADING STOCKS (${hLabel})</div>
+            <div class="msum-st-stocks-list">${stocksHtml}</div>
+          </article>
+        `;
+      })
+      .join("");
+
+    // Top 2 Stocks from Each Watchlist
+    const wlHighlightsHtml = (mData.watchlist_highlights || [])
+      .map((grp) => {
+        const stocksHtml = (grp.stocks || [])
+          .map((stk) => {
+            const tvUrl = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(stk.tv_symbol || stk.ticker)}`;
+            const pxStr = stk.price !== null && stk.price !== undefined ? `${ccy}${Number(stk.price).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : "--";
+            const chgCls = (stk.chg_1d_pct ?? 0) >= 0 ? "pos" : "neg";
+            const alsoHtml = (stk.also_tags || [])
+              .map((tg) => `<span class="msum-also-chip">${escapeHtml(tg)}</span>`)
+              .join("");
+
+            return `
+              <div class="msum-wl-stock">
+                <div class="msum-wl-stock-top">
+                  <div class="msum-wl-stock-id">
+                    <a class="msum-tk-link mono" href="${tvUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(stk.ticker)} ↗</a>
+                    <span class="msum-wl-comp" title="${escapeHtml(stk.company)}">${escapeHtml(stk.company)}</span>
+                  </div>
+                  <div class="msum-wl-px-row mono">
+                    <span>${escapeHtml(pxStr)}</span>
+                    <span class="${chgCls}" style="font-weight:700;">${fmtSignedNumPct(stk.chg_1d_pct, 1)}</span>
+                  </div>
+                </div>
+
+                <div class="msum-wl-badges">
+                  <span class="msum-metric-chip mono">${escapeHtml(stk.headline_metric || "")}</span>
+                  ${stk.badge ? `<span class="msum-trig-chip">${escapeHtml(stk.badge)}</span>` : ""}
+                  ${alsoHtml}
+                </div>
+
+                ${stk.financial_line ? `<div class="msum-wl-fin mono">${escapeHtml(stk.financial_line)}</div>` : ""}
+
+                ${stk.catalyst ? `
+                  <div class="msum-wl-cat">
+                    ${stk.catalyst_url
+                      ? `<a href="${escapeHtml(stk.catalyst_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(stk.catalyst)} ↗</a>`
+                      : `<span>${escapeHtml(stk.catalyst)}</span>`
+                    }
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          })
+          .join("");
+
+        return `
+          <article class="msum-wl-card" style="--wl-accent:${escapeHtml(grp.color || "#10b981")}">
+            <div class="msum-wl-hdr">
+              <div>
+                <h4 class="msum-wl-title">${escapeHtml(grp.name)}</h4>
+                <span class="msum-wl-sub mono">${escapeHtml(grp.subtitle || "Top 2 Leaders")}</span>
+              </div>
+              <button
+                type="button"
+                class="msum-jump-wl-btn"
+                data-open-wl-market="${marketKey === "india" ? "india-watchlist" : "watchlist"}"
+                data-open-wl-tab="${escapeHtml(grp.watchlist_tab_id || "")}"
+                data-open-rs-sec="${escapeHtml(grp.rs_section_id || "")}"
+              >
+                View All →
+              </button>
+            </div>
+            <div class="msum-wl-stocks-wrap">${stocksHtml || `<div class="muted mono" style="font-size:11.5px;">No stocks in screener.</div>`}</div>
+          </article>
+        `;
+      })
+      .join("");
+
+    el.marketSummaryView.innerHTML = `
+      <!-- Line 1 & Line 2: Compact 4-Quadrant Market Breadth & Risk-On / Risk-Off Indicator -->
+      <div class="msum-breadth-bar">
+        <div class="msum-breadth-line1">
+          <div class="msum-breadth-left">
+            <span class="msum-risk-badge ${toneCls}">● ${escapeHtml(b.risk_stance || "SELECTIVE")}</span>
+            ${quadPillsHtml}
+            <span class="msum-emxp-pill mono" title="Breakout Follow-Through Proxy (0-20 scale; < 9.0 = breakouts prone to failure)">
+              EM/XP: <strong>${b.em_xp_score ?? "--"}</strong>/20
+            </span>
+          </div>
+          <div class="msum-breadth-right">
+            <span class="msum-sched-pill mono" title="Automatic Pre-Open Schedule">⟳ ${escapeHtml(mData.schedule_label)}</span>
+            ${marketKey === "us" ? `<button type="button" class="wl-refresh-btn" id="msum-us-refresh-btn"><span class="wl-refresh-icon">⟳</span><span>Refresh US</span></button>` : ""}
+          </div>
+        </div>
+        <div class="msum-breadth-line2">
+          <span><strong>Regime:</strong> ${escapeHtml(b.environment_label || "--")} (${b.green_quadrants ?? 0}/4 Green)</span>
+          <span class="msum-sep">·</span>
+          <span><strong>Sizing:</strong> <span class="mono">${escapeHtml(b.risk_factor || "--")}</span> (${escapeHtml(b.max_exposure || "--")})</span>
+          <span class="msum-sep">·</span>
+          <span>${benchInlineHtml}</span>
+          ${b.vix !== null && b.vix !== undefined ? `<span class="msum-sep">·</span><span class="mono"><strong>${escapeHtml(b.vix_label)}:</strong> ${b.vix}</span>` : ""}
+          ${leadSectorsTxt ? `<span class="msum-sep">·</span><span><strong>Leading:</strong> ${escapeHtml(leadSectorsTxt)}</span>` : ""}
+        </div>
+      </div>
+
+      <!-- Part 2: Top 3 Highest Sub-Themes + Top 2 Component Stocks -->
+      <div class="msum-section-block">
+        <div class="msum-sec-hdr">
+          <div>
+            <h3 class="msum-sec-title">Top 3 Leading Sub-Themes &amp; Their Top 2 Stocks</h3>
+            <span class="msum-sec-sub">Ranked by equal-weight sub-theme return against ${escapeHtml(mData.benchmark_label)}</span>
+          </div>
+          <div class="msum-sec-actions">
+            <div class="segmented-control" role="group" aria-label="Summary Sub-Theme Horizon">
+              <button type="button" class="seg-btn ${hKey === "1w" ? "active" : ""}" data-msum-h="1w">1W</button>
+              <button type="button" class="seg-btn ${hKey === "1m" ? "active" : ""}" data-msum-h="1m">1M</button>
+              <button type="button" class="seg-btn ${hKey === "3m" ? "active" : ""}" data-msum-h="3m">3M</button>
+            </div>
+            <button type="button" class="icon-btn" id="msum-open-themes-btn">Open Themes Scatter →</button>
+          </div>
+        </div>
+        <div class="msum-subthemes-grid">${subthemesHtml}</div>
+      </div>
+
+      <!-- Part 3: Top 2 Stocks from Each Watchlist -->
+      <div class="msum-section-block">
+        <div class="msum-sec-hdr">
+          <div>
+            <h3 class="msum-sec-title">Top 2 Stocks From Each ${marketKey === "india" ? "India" : "US"} Watchlist</h3>
+            <span class="msum-sec-sub">5-minute pre-open action list across every fundamental, technical, volume &amp; relative-strength scanner</span>
+          </div>
+        </div>
+        <div class="msum-watchlists-grid">${wlHighlightsHtml}</div>
+      </div>
+    `;
+
+    el.marketSummaryView.querySelectorAll("[data-msum-h]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.summaryHorizon = btn.dataset.msumH;
+        renderMarketSummary(marketKey);
+      });
+    });
+
+    const openThemesBtn = document.getElementById("msum-open-themes-btn");
+    if (openThemesBtn) {
+      openThemesBtn.addEventListener("click", () => {
+        loadMarket(marketKey === "india" ? "india" : "us");
+      });
+    }
+
+    const usRefBtn = document.getElementById("msum-us-refresh-btn");
+    if (usRefBtn) {
+      usRefBtn.addEventListener("click", async () => {
+        await refreshWatchlistLive();
+        await loadMarketSummary("us", true);
+      });
+    }
+
+    el.marketSummaryView.querySelectorAll("[data-open-wl-market]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetMkt = btn.dataset.openWlMarket;
+        const targetTab = btn.dataset.openWlTab;
+        const rsSec = btn.dataset.openRsSec;
+        if (targetMkt === "india-watchlist") {
+          if (targetTab) state.activeIndiaWlId = targetTab;
+          if (targetTab === "relative-strength") {
+            state.iwlSort = "perf";
+            state.rsSectionFilter = rsSec || "all";
+            if (el.iwlSort) el.iwlSort.value = "perf";
+          }
+        } else if (targetMkt === "watchlist" && targetTab) {
+          state.activeScreenerId = targetTab;
+        }
+        loadMarket(targetMkt);
+      });
+    });
+  }
+
+  // =========================================================================
   // KNOWLEDGE BASE HUB (Collapsed Primer & Weekly Filing Cards -> New Tab Deck)
   // =========================================================================
 
@@ -3002,7 +3387,7 @@
     state.activeKbTabId = paramKb;
     localStorage.setItem("gmt_kb_tab", paramKb);
   }
-  const validViews = ["us", "india", "india-watchlist", "watchlist", "knowledge-base"];
+  const validViews = ["us", "india", "india-summary", "us-summary", "india-watchlist", "watchlist", "knowledge-base"];
   const requestedView = validViews.includes(paramTab) ? paramTab : state.market;
   const initMarket = validViews.includes(requestedView) ? requestedView : "india";
   loadMarket(initMarket);

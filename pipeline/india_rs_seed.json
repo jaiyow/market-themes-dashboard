@@ -2,7 +2,7 @@
   "meta": {
     "as_of": "2026-12-30",
     "source": "TheWrap MCP (custom_scan, latest_results, company_financials, order_wins, capacity_expansion, filings_search)",
-    "stock_count": 206
+    "stock_count": 207
   },
   "nifty500_anchor_closes": [
     [
@@ -65,7 +65,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 3579800000.0,
+        "rev_cr": 358.0,
         "rev_qoq_pct": -22.2,
         "rev_qoq_str": "-22.2%",
         "rev_yoy_pct": 70.6,
@@ -75,7 +75,7 @@
         "ebitda_margin_qoq_str": "+2.3 pp",
         "ebitda_margin_yoy_pp": 9.1,
         "ebitda_margin_yoy_str": "+9.1 pp",
-        "eps": 60992862.26,
+        "eps": 6.1,
         "eps_qoq_pct": -16.8,
         "eps_qoq_str": "-16.8%",
         "eps_yoy_pct": -75.6,
@@ -143,7 +143,7 @@
         {
           "date": "2026-12-30",
           "category": "Mergers, Fund Raising, Open Offers or Takeovers",
-          "value_cr": "53,179.95 (equity)",
+          "value_cr": "₹53,180 Cr (equity)",
           "headline": "1. SMBC India branches to amalgamate with YES Bank 2. SMBC capital infusion into YES Bank 3. Mandatory open offer for YES Bank shares",
           "summary": "1. The board approved a composite scheme for the amalgamation of Sumitomo Mitsui Banking Corporation’s India branches into YES Bank, subject to shareholder, RBI and other approvals. 2. The board approved a cash capital infusion by Sumitomo Mitsui Banking Corporation through an issue of YES Bank equity shares at INR 22.10 each, subject to the scheme and required approvals. 3. SMBC is required to make a mandatory open offer to acquire up to 26% of YES Bank’s expanded voting share capital as part of the proposed transaction."
         },
@@ -164,7 +164,7 @@
         {
           "date": "2026-12-30",
           "category": "Fund Raising, Open Offers or Takeovers",
-          "value_cr": "53,179.95 (equity)",
+          "value_cr": "₹53,180 Cr (equity)",
           "headline": "1. SMBC capital infusion into YES Bank 2. Mandatory open offer for YES Bank shares",
           "summary": "1. The board approved a cash capital infusion by Sumitomo Mitsui Banking Corporation through an issue of YES Bank equity shares at INR 22.10 each, subject to the scheme and required approvals. 2. SMBC is required to make a mandatory open offer to acquire up to 26% of YES Bank’s expanded voting share capital as part of the proposed transaction."
         },
@@ -235,11 +235,11 @@
       "url": "https://thewrap.in/india-data/company/SCPL",
       "trigger_category": "earnings",
       "trigger_label": "Earnings / Growth",
-      "outperformance_reason": "Q2 FY27 Rev +16.8% YoY (₹653100000.0 Cr), EPS +102.6% YoY, OPM 12.8% · Convertible warrant adjustment",
+      "outperformance_reason": "Q2 FY27 Rev +16.8% YoY (₹65.3 Cr), EPS +102.6% YoY, OPM 12.8% · Convertible warrant adjustment",
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 653100000.0,
+        "rev_cr": 65.3,
         "rev_qoq_pct": -50.8,
         "rev_qoq_str": "-50.8%",
         "rev_yoy_pct": 16.8,
@@ -249,7 +249,7 @@
         "ebitda_margin_qoq_str": "+2.3 pp",
         "ebitda_margin_yoy_pp": 1.7,
         "ebitda_margin_yoy_str": "+1.7 pp",
-        "eps": 30855501.52,
+        "eps": 3.09,
         "eps_qoq_pct": -53.8,
         "eps_qoq_str": "-53.8%",
         "eps_yoy_pct": 102.6,
@@ -273,7 +273,7 @@
         {
           "date": "2026-11-12",
           "category": "Fund Raising",
-          "value_cr": "26.68 (equity)",
+          "value_cr": "₹26.7 Cr (equity)",
           "headline": "Convertible warrants adjusted for corporate actions",
           "summary": "The company adjusted the shares deliverable and exercise price for 8,40,000 outstanding convertible warrants to reflect the proposed split and bonus issue, with no change to aggregate consideration."
         }
@@ -297,7 +297,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 5201700000.0,
+        "rev_cr": 520.2,
         "rev_qoq_pct": 11.3,
         "rev_qoq_str": "+11.3%",
         "rev_yoy_pct": 7.3,
@@ -307,7 +307,7 @@
         "ebitda_margin_qoq_str": "+0.1 pp",
         "ebitda_margin_yoy_pp": 0.0,
         "ebitda_margin_yoy_str": "0.0 pp",
-        "eps": 19912572.9,
+        "eps": 1.99,
         "eps_qoq_pct": -70.0,
         "eps_qoq_str": "-70.0%",
         "eps_yoy_pct": null,
@@ -376,7 +376,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 1619600000.0,
+        "rev_cr": 162.0,
         "rev_qoq_pct": 59.7,
         "rev_qoq_str": "+59.7%",
         "rev_yoy_pct": 48.6,
@@ -386,7 +386,7 @@
         "ebitda_margin_qoq_str": "-8.3 pp",
         "ebitda_margin_yoy_pp": 1.0,
         "ebitda_margin_yoy_str": "+1.0 pp",
-        "eps": 27996607.72,
+        "eps": 2.8,
         "eps_qoq_pct": 4.8,
         "eps_qoq_str": "+4.8%",
         "eps_yoy_pct": 72.4,
@@ -427,7 +427,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 2247100000.0,
+        "rev_cr": 224.7,
         "rev_qoq_pct": 86.0,
         "rev_qoq_str": "+86.0%",
         "rev_yoy_pct": 54.9,
@@ -437,7 +437,7 @@
         "ebitda_margin_qoq_str": "-1.8 pp",
         "ebitda_margin_yoy_pp": -6.4,
         "ebitda_margin_yoy_str": "-6.4 pp",
-        "eps": 40976238.1,
+        "eps": 4.1,
         "eps_qoq_pct": 80.6,
         "eps_qoq_str": "+80.6%",
         "eps_yoy_pct": -11.6,
@@ -528,7 +528,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 17183400000.0,
+        "rev_cr": 1718.3,
         "rev_qoq_pct": 11.2,
         "rev_qoq_str": "+11.2%",
         "rev_yoy_pct": 34.2,
@@ -555,7 +555,7 @@
         {
           "date": "2026-11-04",
           "category": "Capacity Expansion or New Ventures",
-          "value_cr": "45.00",
+          "value_cr": "₹45 Cr",
           "headline": "New West India Clean Air plant",
           "summary": "Tenneco Clean Air India announced a new Clean Air manufacturing plant in West India with capital expenditure of approximately INR 450 million."
         }
@@ -615,7 +615,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 1587100000.0,
+        "rev_cr": 158.7,
         "rev_qoq_pct": 14.0,
         "rev_qoq_str": "+14.0%",
         "rev_yoy_pct": 32.0,
@@ -676,11 +676,11 @@
       "url": "https://thewrap.in/india-data/company/NRAIL",
       "trigger_category": "earnings",
       "trigger_label": "Earnings / Growth",
-      "outperformance_reason": "Q2 FY27 Rev +27.5% YoY (₹6688100000.0 Cr), EPS -- YoY, OPM 10.9%",
+      "outperformance_reason": "Q2 FY27 Rev +27.5% YoY (₹669 Cr), EPS -- YoY, OPM 10.9%",
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 6688100000.0,
+        "rev_cr": 668.8,
         "rev_qoq_pct": 3.4,
         "rev_qoq_str": "+3.4%",
         "rev_yoy_pct": 27.5,
@@ -788,7 +788,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 7312600000.0,
+        "rev_cr": 731.3,
         "rev_qoq_pct": 20.1,
         "rev_qoq_str": "+20.1%",
         "rev_yoy_pct": 45.7,
@@ -798,7 +798,7 @@
         "ebitda_margin_qoq_str": "-0.4 pp",
         "ebitda_margin_yoy_pp": -1.0,
         "ebitda_margin_yoy_str": "-1.0 pp",
-        "eps": 12155455.52,
+        "eps": 1.22,
         "eps_qoq_pct": 0.0,
         "eps_qoq_str": "0.0%",
         "eps_yoy_pct": 48.8,
@@ -822,28 +822,28 @@
         {
           "date": "2026-11-26",
           "category": "Capacity Expansion or New Ventures",
-          "value_cr": "0.06",
+          "value_cr": "₹0.06 Cr",
           "headline": "1. Incorporation of renewable energy subsidiary 2. Subscription for 60% stake in proposed subsidiary",
           "summary": "1. BMW Ventures approved incorporating BMW Sunkonnect Energy Private Limited, a proposed subsidiary focused on solar power generation and related activities. 2. BMW Ventures approved subscribing Rs. 6,00,000 for 60,000 shares, representing 60% of the share capital of the proposed BMW Sunkonnect Energy Private Limited."
         },
         {
           "date": "2026-11-26",
           "category": "Capacity Expansion or New Ventures",
-          "value_cr": "0.06",
+          "value_cr": "₹0.06 Cr",
           "headline": "1. Incorporation of proposed subsidiary 2. Subscription for subsidiary stake",
           "summary": "1. BMW Ventures approved incorporating BMW Sunkonnect Energy Private Limited in India, focused on solar power generation and related activities, and will hold 60% of its share capital. 2. BMW Ventures approved a cash subscription of Rs. 6,00,000 for 60,000 shares, representing 60% of the proposed subsidiary’s share capital."
         },
         {
           "date": "2026-11-19",
           "category": "Order Wins",
-          "value_cr": "9.07",
+          "value_cr": "₹9.07 Cr",
           "headline": "Purchase order from Neelachal Ispat Nigam",
           "summary": "BMW Ventures received a domestic work order worth Rs. 9,07,40,000 inclusive of GST and applicable cess for fabrication and supply of prefabricated pile cages for piling works."
         },
         {
           "date": "2026-09-20",
           "category": "Order Wins",
-          "value_cr": "98",
+          "value_cr": "₹98 Cr",
           "headline": "Secured new structural/steel orders aggregating ~₹98 Cr",
           "summary": "BMW Ventures received new domestic orders worth ~₹73 Cr and ~₹25 Cr."
         }
@@ -867,7 +867,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 915500000.0,
+        "rev_cr": 91.5,
         "rev_qoq_pct": 17.9,
         "rev_qoq_str": "+17.9%",
         "rev_yoy_pct": 19.1,
@@ -903,7 +903,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 1552100000.0,
+        "rev_cr": 155.2,
         "rev_qoq_pct": 29.0,
         "rev_qoq_str": "+29.0%",
         "rev_yoy_pct": -11.1,
@@ -913,7 +913,7 @@
         "ebitda_margin_qoq_str": "+3.1 pp",
         "ebitda_margin_yoy_pp": -10.2,
         "ebitda_margin_yoy_str": "-10.2 pp",
-        "eps": 37022138.9,
+        "eps": 3.7,
         "eps_qoq_pct": null,
         "eps_qoq_str": "--",
         "eps_yoy_pct": -63.8,
@@ -923,7 +923,7 @@
         {
           "date": "2026-12-30",
           "category": "Order Wins",
-          "value_cr": "9.75",
+          "value_cr": "₹9.75 Cr",
           "headline": "Domestic coal shed PEB order",
           "summary": "Bajaj Steel Industries received an approximately INR 9.75 Crores domestic order for design, supply, manufacturing, transportation and erection of pre-engineered building works for a coal shed project, with a six-month execution period."
         },
@@ -950,11 +950,11 @@
       "url": "https://thewrap.in/india-data/company/RENTOMOJO",
       "trigger_category": "earnings",
       "trigger_label": "Earnings / Growth",
-      "outperformance_reason": "Q2 FY27 Rev +52.8% YoY (₹1421100000.0 Cr), EPS -- YoY, OPM 40.2%",
+      "outperformance_reason": "Q2 FY27 Rev +52.8% YoY (₹142 Cr), EPS -- YoY, OPM 40.2%",
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 1421100000.0,
+        "rev_cr": 142.1,
         "rev_qoq_pct": 12.5,
         "rev_qoq_str": "+12.5%",
         "rev_yoy_pct": 52.8,
@@ -998,7 +998,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 2195200000.0,
+        "rev_cr": 219.5,
         "rev_qoq_pct": 19.7,
         "rev_qoq_str": "+19.7%",
         "rev_yoy_pct": 73.2,
@@ -1008,7 +1008,7 @@
         "ebitda_margin_qoq_str": "-0.6 pp",
         "ebitda_margin_yoy_pp": -2.9,
         "ebitda_margin_yoy_str": "-2.9 pp",
-        "eps": 65595503.09,
+        "eps": 6.56,
         "eps_qoq_pct": 5.0,
         "eps_qoq_str": "+5.0%",
         "eps_yoy_pct": 61.9,
@@ -1025,14 +1025,14 @@
         {
           "date": "2026-12-12",
           "category": "Fund Raising",
-          "value_cr": "61.03 (equity)",
+          "value_cr": "₹61.0 Cr (equity)",
           "headline": "1. Preferential warrant allotment 2. Warrant conversion into equity shares",
           "summary": "1. The company allotted 16,89,000 warrants on a preferential basis at Rs. 335 per warrant, aggregating to Rs. 56,58,15,000, and received the 25% subscription amount. 2. The company allotted 2,51,324 equity shares upon warrant conversion after receiving the remaining exercise price of Rs. 4,44,84,348."
         },
         {
           "date": "2026-12-03",
           "category": "Fund Raising",
-          "value_cr": "117.25 (equity)",
+          "value_cr": "₹117 Cr (equity)",
           "headline": "Preferential allotment of equity shares",
           "summary": "Swaraj Suiting allotted 35,00,000 equity shares to identified investors at Rs. 335 per share, raising Rs. 1,17,25,00,000."
         },
@@ -1117,11 +1117,11 @@
       "url": "https://thewrap.in/india-data/company/BBL",
       "trigger_category": "earnings",
       "trigger_label": "Earnings / Growth",
-      "outperformance_reason": "Q2 FY27 Rev +55.5% YoY (₹7361600000.0 Cr), EPS +63.1% YoY, OPM 8.0%",
+      "outperformance_reason": "Q2 FY27 Rev +55.5% YoY (₹736 Cr), EPS +63.1% YoY, OPM 8.0%",
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 7361600000.0,
+        "rev_cr": 736.2,
         "rev_qoq_pct": 34.5,
         "rev_qoq_str": "+34.5%",
         "rev_yoy_pct": 55.5,
@@ -1157,7 +1157,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 33369800000.0,
+        "rev_cr": 3337.0,
         "rev_qoq_pct": 22.5,
         "rev_qoq_str": "+22.5%",
         "rev_yoy_pct": 57.9,
@@ -1301,7 +1301,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 418000000.0,
+        "rev_cr": 41.8,
         "rev_qoq_pct": 42.2,
         "rev_qoq_str": "+42.2%",
         "rev_yoy_pct": 24.0,
@@ -1311,7 +1311,7 @@
         "ebitda_margin_qoq_str": "+5.9 pp",
         "ebitda_margin_yoy_pp": null,
         "ebitda_margin_yoy_str": "--",
-        "eps": 32305706.71,
+        "eps": 3.23,
         "eps_qoq_pct": 77.1,
         "eps_qoq_str": "+77.1%",
         "eps_yoy_pct": null,
@@ -1344,7 +1344,7 @@
     "HBLENGINE": {
       "ticker": "HBLENGINE",
       "company": "HBL Engineering Limited",
-      "industry": "Batteries",
+      "industry": "Railways / KAVACH & Batteries",
       "mcap_cr": 21094.5,
       "pe": 36.55,
       "rs": 77,
@@ -1355,11 +1355,11 @@
       "url": "https://thewrap.in/india-data/company/HBLENGINE",
       "trigger_category": "order",
       "trigger_label": "Order Win / Book",
-      "outperformance_reason": "12M order wins at 93% of annual sales (largest order ₹17140000000 Cr)",
+      "outperformance_reason": "₹2,778 Cr KAVACH order wins in 12M (~93% of sales), led by ₹1,714 Cr & ₹800 Cr KAVACH contracts",
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 8715600000.0,
+        "rev_cr": 871.6,
         "rev_qoq_pct": 36.6,
         "rev_qoq_str": "+36.6%",
         "rev_yoy_pct": -28.7,
@@ -1382,6 +1382,27 @@
           "value_cr": null,
           "headline": "CARE Ratings reaffirms and assigns ratings",
           "summary": "CARE Ratings reaffirmed HBL Engineering’s CARE AA- and CARE A1+ ratings and assigned a CARE AA- rating with stable outlook to long-term facilities, with a stable outlook and CARE A1+ rating for the long-term/short-term facilities."
+        },
+        {
+          "date": "2026-05-31",
+          "category": "Order Wins",
+          "value_cr": "₹1,714 Cr",
+          "headline": "Received new KAVACH railway safety system order worth ₹1,714 Cr",
+          "summary": "Largest single KAVACH order in 12M; total 12M KAVACH orders stand at ₹2,778 Cr across 4 awards."
+        },
+        {
+          "date": "2026-04-05",
+          "category": "Order Wins",
+          "value_cr": "₹180 Cr",
+          "headline": "Received KAVACH order worth ₹180 Cr (plus ~₹84 Cr order on 12 Apr)",
+          "summary": ""
+        },
+        {
+          "date": "2026-02-15",
+          "category": "Order Wins",
+          "value_cr": "₹800 Cr",
+          "headline": "Won KAVACH order worth ₹800 Cr",
+          "summary": ""
         }
       ]
     },
@@ -1439,7 +1460,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 1983900000.0,
+        "rev_cr": 198.4,
         "rev_qoq_pct": 28.4,
         "rev_qoq_str": "+28.4%",
         "rev_yoy_pct": 68.6,
@@ -1466,7 +1487,7 @@
         {
           "date": "2026-11-07",
           "category": "Fund Raising",
-          "value_cr": "325.00 (equity)",
+          "value_cr": "₹325 Cr (equity)",
           "headline": "Preferential equity shares and warrants allotted",
           "summary": "The company reported the September 11, 2026 preferential allotment of equity shares and warrants at Rs.2,002 per security, with Rs.287.50 crore received and the remaining warrant consideration payable upon exercise."
         }
@@ -1490,7 +1511,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 15555100000.0,
+        "rev_cr": 1555.5,
         "rev_qoq_pct": 14.1,
         "rev_qoq_str": "+14.1%",
         "rev_yoy_pct": 34.5,
@@ -1517,7 +1538,7 @@
         {
           "date": "2026-11-03",
           "category": "Capacity Expansion or New Ventures",
-          "value_cr": "150.00",
+          "value_cr": "₹150 Cr",
           "headline": "New Mechatronics facility at Manesar",
           "summary": "The board approved a new Mechatronics manufacturing facility at Manesar, Haryana, with capital outlay of around INR 150 crore, expected to be commissioned in two phases starting Q3 FY28."
         }
@@ -1541,7 +1562,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 17459900000.0,
+        "rev_cr": 1746.0,
         "rev_qoq_pct": 24.5,
         "rev_qoq_str": "+24.5%",
         "rev_yoy_pct": 89.9,
@@ -1667,11 +1688,11 @@
       "url": "https://thewrap.in/india-data/company/CAPITALSFB",
       "trigger_category": "earnings",
       "trigger_label": "Earnings / Growth",
-      "outperformance_reason": "Q2 FY27 Rev +17.3% YoY (₹3008200000.0 Cr), EPS +30.3% YoY, OPM 21.6%",
+      "outperformance_reason": "Q2 FY27 Rev +17.3% YoY (₹301 Cr), EPS +30.3% YoY, OPM 21.6%",
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 3008200000.0,
+        "rev_cr": 300.8,
         "rev_qoq_pct": 4.4,
         "rev_qoq_str": "+4.4%",
         "rev_yoy_pct": 17.3,
@@ -1707,7 +1728,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 98015800000.0,
+        "rev_cr": 9801.6,
         "rev_qoq_pct": 20.6,
         "rev_qoq_str": "+20.6%",
         "rev_yoy_pct": 24.4,
@@ -1762,7 +1783,7 @@
         {
           "date": "2026-11-26",
           "category": "Fund Raising",
-          "value_cr": "2,000.00 (debt)",
+          "value_cr": "₹2,000 Cr (debt)",
           "headline": "Allotment of Series 16 NCDs",
           "summary": "Torrent Power allotted 2,00,000 secured, rated, listed, taxable, non-cumulative, redeemable and non-convertible debentures aggregating ₹2,000 crore through private placement."
         }
@@ -1786,7 +1807,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 6498400000.0,
+        "rev_cr": 649.8,
         "rev_qoq_pct": 12.4,
         "rev_qoq_str": "+12.4%",
         "rev_yoy_pct": 51.8,
@@ -1837,7 +1858,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 16080000000.0,
+        "rev_cr": 1608.0,
         "rev_qoq_pct": 12.8,
         "rev_qoq_str": "+12.8%",
         "rev_yoy_pct": 36.2,
@@ -1909,7 +1930,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 47861800000.0,
+        "rev_cr": 4786.2,
         "rev_qoq_pct": 10.9,
         "rev_qoq_str": "+10.9%",
         "rev_yoy_pct": 33.6,
@@ -1964,7 +1985,7 @@
         {
           "date": "2026-12-10",
           "category": "Capacity Expansion or New Ventures",
-          "value_cr": "43.00",
+          "value_cr": "₹43 Cr",
           "headline": "Suspension components capacity expansion",
           "summary": "Endurance Technologies approved a Rs. 43 crore capacity expansion for front fork assemblies at its Kolar, Karnataka plant, to be completed in stages during FY 2026-27 and FY 2027-28."
         }
@@ -1988,7 +2009,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 4564700000.0,
+        "rev_cr": 456.5,
         "rev_qoq_pct": 123.3,
         "rev_qoq_str": "+123.3%",
         "rev_yoy_pct": 43.0,
@@ -1998,7 +2019,7 @@
         "ebitda_margin_qoq_str": "-1.3 pp",
         "ebitda_margin_yoy_pp": 2.3,
         "ebitda_margin_yoy_str": "+2.3 pp",
-        "eps": 4134199.16,
+        "eps": 0.41,
         "eps_qoq_pct": 241.7,
         "eps_qoq_str": "+241.7%",
         "eps_yoy_pct": 192.9,
@@ -2008,7 +2029,7 @@
         {
           "date": "2026-11-04",
           "category": "Capacity Expansion or New Ventures",
-          "value_cr": "650.00",
+          "value_cr": "₹650 Cr",
           "headline": "Silvassa Phase II expansion",
           "summary": "The presentation outlines a Rs. 650 Cr brownfield Phase II expansion at Silvassa, adding polyester yarn, recycled polyester yarn and fabric capacity, with full commissioning targeted for CY 2028."
         }
@@ -2032,7 +2053,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 879500000.0,
+        "rev_cr": 88.0,
         "rev_qoq_pct": 8.1,
         "rev_qoq_str": "+8.1%",
         "rev_yoy_pct": 14.3,
@@ -2042,7 +2063,7 @@
         "ebitda_margin_qoq_str": "-2.6 pp",
         "ebitda_margin_yoy_pp": -7.0,
         "ebitda_margin_yoy_str": "-7.0 pp",
-        "eps": 9631842.03,
+        "eps": 0.96,
         "eps_qoq_pct": 16.3,
         "eps_qoq_str": "+16.3%",
         "eps_yoy_pct": -48.3,
@@ -2059,7 +2080,7 @@
         {
           "date": "2026-09-27",
           "category": "Order Wins",
-          "value_cr": "283",
+          "value_cr": "₹283 Cr",
           "headline": "Secured new geospatial order worth ₹283 Cr",
           "summary": "Genesys International received a new domestic geospatial/3D mapping contract worth ₹283 Cr."
         }
@@ -2083,7 +2104,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 13942300000.0,
+        "rev_cr": 1394.2,
         "rev_qoq_pct": 7.2,
         "rev_qoq_str": "+7.2%",
         "rev_yoy_pct": 24.4,
@@ -2103,14 +2124,14 @@
         {
           "date": "2026-12-24",
           "category": "Fund Raising",
-          "value_cr": "100.00 (debt)",
+          "value_cr": "₹100 Cr (debt)",
           "headline": "Commercial paper issued",
           "summary": "Jubilant Ingrevia allotted commercial papers worth Rs. 100 Crores on December 24, 2026, with a tenure of 70 days."
         },
         {
           "date": "2026-12-23",
           "category": "Order Wins",
-          "value_cr": "~7,000.00",
+          "value_cr": "~₹7,000 Cr",
           "headline": "Specialty molecule manufacturing and supply agreement",
           "summary": "Jubilant Ingrevia entered an exclusive 15-year agreement to contract-manufacture and supply a high-value specialty molecule to a global personal-care customer, with consideration based on revenue of more than ₹7,000 crore from supplies."
         },
@@ -2124,7 +2145,7 @@
         {
           "date": "2026-12-02",
           "category": "Fund Raising",
-          "value_cr": "100.00 (debt)",
+          "value_cr": "₹100 Cr (debt)",
           "headline": "Commercial paper issuance",
           "summary": "Jubilant Ingrevia issued commercial papers worth Rs. 100 Crores on December 2, 2026."
         },
@@ -2234,7 +2255,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 22656100000.0,
+        "rev_cr": 2265.6,
         "rev_qoq_pct": 10.7,
         "rev_qoq_str": "+10.7%",
         "rev_yoy_pct": 11.2,
@@ -2278,7 +2299,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 283500000.0,
+        "rev_cr": 28.4,
         "rev_qoq_pct": 102.0,
         "rev_qoq_str": "+102.0%",
         "rev_yoy_pct": 9.4,
@@ -2288,7 +2309,7 @@
         "ebitda_margin_qoq_str": "-2.0 pp",
         "ebitda_margin_yoy_pp": 5.8,
         "ebitda_margin_yoy_str": "+5.8 pp",
-        "eps": 40451819.71,
+        "eps": 4.05,
         "eps_qoq_pct": 445.9,
         "eps_qoq_str": "+445.9%",
         "eps_yoy_pct": 178.6,
@@ -2465,7 +2486,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 7237100000.0,
+        "rev_cr": 723.7,
         "rev_qoq_pct": 4.6,
         "rev_qoq_str": "+4.6%",
         "rev_yoy_pct": 9.8,
@@ -2485,7 +2506,7 @@
         {
           "date": "2026-12-24",
           "category": "Order Wins",
-          "value_cr": "5,600.99",
+          "value_cr": "₹5,601 Cr",
           "headline": "BharatNet Phase-III work order in Gujarat",
           "summary": "Bondada Engineering Limited, in consortium with another EPC partner, received an advance work order from Gujarat Fibre Grid Network Limited for the Gujarat Amended BharatNet Program Phase-III, with a total contract value of ₹5,600.99 Crores inclusive of applicable taxes."
         },
@@ -2506,14 +2527,14 @@
         {
           "date": "2026-12-09",
           "category": "Order Wins",
-          "value_cr": "1.21",
+          "value_cr": "₹1.21 Cr",
           "headline": "Multiple supply orders received",
           "summary": "Subsidiary BKCS Engineering Technologies received multiple orders to supply items to named customers, aggregating to ₹1.21 Crores inclusive of taxes."
         },
         {
           "date": "2026-11-24",
           "category": "Order Wins",
-          "value_cr": "~1,153.93",
+          "value_cr": "~₹1,154 Cr",
           "headline": "EPC contract for Maharashtra solar project",
           "summary": "Bondada Engineering’s EPC contract with Onix IPP Private Limited for a ground-mounted solar PV project in Maharashtra, valued up to ₹1,153.93 crore inclusive of applicable taxes, was ratified and approved by shareholders."
         },
@@ -2580,7 +2601,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 7599000000.0,
+        "rev_cr": 759.9,
         "rev_qoq_pct": -10.9,
         "rev_qoq_str": "-10.9%",
         "rev_yoy_pct": -21.5,
@@ -2600,14 +2621,14 @@
         {
           "date": "2026-12-19",
           "category": "Fund Raising",
-          "value_cr": "232.43 (equity)",
+          "value_cr": "₹232 Cr (equity)",
           "headline": "Preferential issue—first tranche received",
           "summary": "D. P. Abhushan received approximately ₹232.43 crore in the first tranche of its ₹558.01 crore preferential issue, including proceeds from equity shares and the initial subscription amount for convertible warrants."
         },
         {
           "date": "2026-12-16",
           "category": "Fund Raising",
-          "value_cr": "232.43 (equity)",
+          "value_cr": "₹232 Cr (equity)",
           "headline": "1. Preferential allotment of equity shares 2. Preferential allotment of convertible warrants",
           "summary": "1. D. P. Abhushan allotted 8,66,434 equity shares at Rs. 1,430 per share for an aggregate of Rs. 1,23,90,00,620. 2. D. P. Abhushan allotted 30,35,711 fully convertible equity warrants at Rs. 1,430 per warrant and received upfront payments totalling Rs. 1,08,52,66,686.50."
         },
@@ -2691,11 +2712,11 @@
       "url": "https://thewrap.in/india-data/company/LUMAXIND",
       "trigger_category": "earnings",
       "trigger_label": "Earnings / Growth",
-      "outperformance_reason": "Q2 FY27 Rev +33.0% YoY (₹13418400000.0 Cr), EPS +45.9% YoY, OPM 8.2%",
+      "outperformance_reason": "Q2 FY27 Rev +33.0% YoY (₹1,342 Cr), EPS +45.9% YoY, OPM 8.2%",
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 13418400000.0,
+        "rev_cr": 1341.8,
         "rev_qoq_pct": 9.7,
         "rev_qoq_str": "+9.7%",
         "rev_yoy_pct": 33.0,
@@ -2911,7 +2932,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 43889000000.0,
+        "rev_cr": 4388.9,
         "rev_qoq_pct": 1.2,
         "rev_qoq_str": "+1.2%",
         "rev_yoy_pct": 2.2,
@@ -3206,7 +3227,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 5439300000.0,
+        "rev_cr": 543.9,
         "rev_qoq_pct": 10.4,
         "rev_qoq_str": "+10.4%",
         "rev_yoy_pct": 25.9,
@@ -3216,7 +3237,7 @@
         "ebitda_margin_qoq_str": "-1.5 pp",
         "ebitda_margin_yoy_pp": -2.9,
         "ebitda_margin_yoy_str": "-2.9 pp",
-        "eps": -11491638.67,
+        "eps": -1.15,
         "eps_qoq_pct": null,
         "eps_qoq_str": "--",
         "eps_yoy_pct": null,
@@ -3543,7 +3564,7 @@
         {
           "date": "2026-11-05",
           "category": "Fund Raising",
-          "value_cr": "2,067.00 (equity)",
+          "value_cr": "₹2,067 Cr (equity)",
           "headline": "Allotment of non-convertible preference shares",
           "summary": "The company allotted 206,70,00,000 non-convertible preference shares at Rs. 10 each, aggregating to Rs. 2,067 crore, by converting existing unsecured loans."
         }
@@ -3567,7 +3588,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 2069900000.0,
+        "rev_cr": 207.0,
         "rev_qoq_pct": 8.5,
         "rev_qoq_str": "+8.5%",
         "rev_yoy_pct": 19.7,
@@ -3697,7 +3718,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 1759000000.0,
+        "rev_cr": 175.9,
         "rev_qoq_pct": 6.2,
         "rev_qoq_str": "+6.2%",
         "rev_yoy_pct": 18.9,
@@ -3737,11 +3758,11 @@
       "url": "https://thewrap.in/india-data/company/NINSYS",
       "trigger_category": "order",
       "trigger_label": "Order Win / Book",
-      "outperformance_reason": "12M order wins at 7% of annual sales (largest order ₹121000000 Cr)",
+      "outperformance_reason": "12M order wins at 7% of annual sales (largest order ₹12.1 Cr)",
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 482000000.0,
+        "rev_cr": 48.2,
         "rev_qoq_pct": 5.1,
         "rev_qoq_str": "+5.1%",
         "rev_yoy_pct": 15.6,
@@ -3799,7 +3820,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 2966000000.0,
+        "rev_cr": 296.6,
         "rev_qoq_pct": 19.7,
         "rev_qoq_str": "+19.7%",
         "rev_yoy_pct": 62.3,
@@ -3826,7 +3847,7 @@
         {
           "date": "2026-12-09",
           "category": "Capacity Expansion or New Ventures",
-          "value_cr": "1,000.00",
+          "value_cr": "₹1,000 Cr",
           "headline": "Telangana AI datacenter manufacturing capacity",
           "summary": "Subsidiary GScale Energy signed an MoU with the Government of Telangana to invest approximately ₹1,000 crore to establish and expand manufacturing capacity for AI datacenter infrastructure in the state."
         },
@@ -3854,7 +3875,7 @@
         {
           "date": "2026-11-05",
           "category": "Capacity Expansion or New Ventures",
-          "value_cr": "487.00",
+          "value_cr": "₹487 Cr",
           "headline": "GScale Energy giga-scale factory",
           "summary": "The presentation says GScale Energy is developing a 2.73 lakh sq ft giga-scale factory, expected to be operational by December 2026, under a ₹487 Cr programme."
         }
@@ -3878,7 +3899,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 1919800000.0,
+        "rev_cr": 192.0,
         "rev_qoq_pct": 6.8,
         "rev_qoq_str": "+6.8%",
         "rev_yoy_pct": -41.7,
@@ -3994,7 +4015,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 3120600000.0,
+        "rev_cr": 312.1,
         "rev_qoq_pct": 52.9,
         "rev_qoq_str": "+52.9%",
         "rev_yoy_pct": 7.4,
@@ -4042,14 +4063,14 @@
         {
           "date": "2026-11-04",
           "category": "Order Wins",
-          "value_cr": "82.00",
+          "value_cr": "₹82 Cr",
           "headline": "1. Export electronics systems order 2. Follow-on naval navigation system order",
           "summary": "1. Centum reported securing an export order to design, develop and supply advanced electronics systems valued at ₹305 Mn. 2. Centum reported securing a follow-on order for an advanced naval navigation system valued at approximately ₹515 Mn."
         },
         {
           "date": "2026-09-06",
           "category": "Order Wins",
-          "value_cr": "27",
+          "value_cr": "₹27 Cr",
           "headline": "Received new defence/aerospace order worth USD 3.22M",
           "summary": "Centum Electronics received an export defence/aerospace electronics contract worth USD 3.22M."
         }
@@ -4073,7 +4094,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 22133400000.0,
+        "rev_cr": 2213.3,
         "rev_qoq_pct": -6.1,
         "rev_qoq_str": "-6.1%",
         "rev_yoy_pct": -3.5,
@@ -4100,14 +4121,14 @@
         {
           "date": "2026-12-01",
           "category": "Fund Raising",
-          "value_cr": "~5,554.19 (equity, USD 600 Million)",
+          "value_cr": "~₹5,554 Cr (equity, USD 600 Million)",
           "headline": "ALIPL preference share subscription",
           "summary": "Aegis Logistics approved investing USD 600 million in ALIPL through subscription to 0.1% optionally convertible redeemable preference shares."
         },
         {
           "date": "2026-11-16",
           "category": "Fund Raising",
-          "value_cr": "3,500.00 (equity)",
+          "value_cr": "₹3,500 Cr (equity)",
           "headline": "QIP allotment",
           "summary": "Aegis Logistics allotted 2,89,25,619 equity shares to 33 qualified institutional buyers through its QIP, raising ₹3,50,000 lakhs at ₹1,210 per share."
         },
@@ -4141,11 +4162,11 @@
       "url": "https://thewrap.in/india-data/company/FORCEMOT",
       "trigger_category": "earnings",
       "trigger_label": "Earnings / Growth",
-      "outperformance_reason": "Q2 FY27 Rev +40.5% YoY (₹29246600000.0 Cr), EPS -16.2% YoY, OPM 14.8%",
+      "outperformance_reason": "Q2 FY27 Rev +40.5% YoY (₹2,925 Cr), EPS -16.2% YoY, OPM 14.8%",
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 29246600000.0,
+        "rev_cr": 2924.7,
         "rev_qoq_pct": 19.9,
         "rev_qoq_str": "+19.9%",
         "rev_yoy_pct": 40.5,
@@ -4189,7 +4210,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 1913500000.0,
+        "rev_cr": 191.3,
         "rev_qoq_pct": 7.9,
         "rev_qoq_str": "+7.9%",
         "rev_yoy_pct": 17.1,
@@ -4264,11 +4285,11 @@
       "url": "https://thewrap.in/india-data/company/AJAXENGG",
       "trigger_category": "earnings",
       "trigger_label": "Earnings / Growth",
-      "outperformance_reason": "Q2 FY27 Rev +9.5% YoY (₹4870300000.0 Cr), EPS +30.5% YoY, OPM 10.6% · Completed acquisition of 85% of Veerya Attachments",
+      "outperformance_reason": "Q2 FY27 Rev +9.5% YoY (₹487 Cr), EPS +30.5% YoY, OPM 10.6% · Completed acquisition of 85% of Veerya Attachments",
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 4870300000.0,
+        "rev_cr": 487.0,
         "rev_qoq_pct": 2.6,
         "rev_qoq_str": "+2.6%",
         "rev_yoy_pct": 9.5,
@@ -4347,7 +4368,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 1421400000.0,
+        "rev_cr": 142.1,
         "rev_qoq_pct": 13.2,
         "rev_qoq_str": "+13.2%",
         "rev_yoy_pct": 16.8,
@@ -4383,7 +4404,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 3466500000.0,
+        "rev_cr": 346.6,
         "rev_qoq_pct": 15.3,
         "rev_qoq_str": "+15.3%",
         "rev_yoy_pct": -1.2,
@@ -4438,7 +4459,7 @@
         {
           "date": "2026-09-13",
           "category": "Order Wins",
-          "value_cr": "190",
+          "value_cr": "₹190 Cr",
           "headline": "Received international order worth EUR 20.5 million",
           "summary": "HLE Glascoat secured an international process equipment order worth EUR 20.5M (~₹190 Cr)."
         }
@@ -4462,7 +4483,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 6964600000.0,
+        "rev_cr": 696.5,
         "rev_qoq_pct": 27.9,
         "rev_qoq_str": "+27.9%",
         "rev_yoy_pct": 18.8,
@@ -4496,7 +4517,7 @@
         {
           "date": "2026-11-06",
           "category": "Capacity Expansion or New Ventures",
-          "value_cr": "20.40",
+          "value_cr": "₹20.4 Cr",
           "headline": "Manufacturing capacity investments",
           "summary": "The presentation reports H1 FY27 capital expenditure of INR 204 million, including a new paint-shop building under construction and commissioned production-line equipment to increase capacity."
         },
@@ -4527,7 +4548,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 4059500000.0,
+        "rev_cr": 405.9,
         "rev_qoq_pct": 19.0,
         "rev_qoq_str": "+19.0%",
         "rev_yoy_pct": 35.9,
@@ -4574,11 +4595,11 @@
       "url": "https://thewrap.in/india-data/company/BLS",
       "trigger_category": "earnings",
       "trigger_label": "Earnings / Growth",
-      "outperformance_reason": "Q2 FY27 Rev +32.0% YoY (₹9726800000.0 Cr), EPS +6.1% YoY, OPM 25.5% · Preferential warrant issue allottee revised",
+      "outperformance_reason": "Q2 FY27 Rev +32.0% YoY (₹973 Cr), EPS +6.1% YoY, OPM 25.5% · Preferential warrant issue allottee revised",
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 9726800000.0,
+        "rev_cr": 972.7,
         "rev_qoq_pct": 9.2,
         "rev_qoq_str": "+9.2%",
         "rev_yoy_pct": 32.0,
@@ -4605,14 +4626,14 @@
         {
           "date": "2026-12-22",
           "category": "Fund Raising",
-          "value_cr": "975.00 (equity)",
+          "value_cr": "₹975 Cr (equity)",
           "headline": "Preferential issue of warrants and OCDs",
           "summary": "The board approved a preferential raise of up to ₹975 crore through warrants and optionally convertible debentures, subject to shareholder and other approvals; the promoter proposes to subscribe to warrants worth up to ₹160 crore."
         },
         {
           "date": "2026-12-22",
           "category": "Fund Raising",
-          "value_cr": "974.96 (equity and debt)",
+          "value_cr": "₹975 Cr (equity and debt)",
           "headline": "1. Preferential issue of convertible warrants 2. Preferential issue of optionally convertible debentures",
           "summary": "1. The board approved a preferential issue of up to 2,66,39,019 fully convertible warrants at Rs. 242 per warrant, aggregating up to Rs. 644,66,42,598, subject to shareholder and other approvals; a promoter is among the proposed allottees. 2. The board approved a preferential issue of up to 1,36,48,855 unsecured, unlisted, redeemable optionally convertible debentures at Rs. 242 each, aggregating up to Rs. 330,30,22,910, subject to shareholder and other approvals."
         },
@@ -4657,7 +4678,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 41570900000.0,
+        "rev_cr": 4157.1,
         "rev_qoq_pct": 3.4,
         "rev_qoq_str": "+3.4%",
         "rev_yoy_pct": -31.3,
@@ -4736,7 +4757,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 6585900000.0,
+        "rev_cr": 658.6,
         "rev_qoq_pct": 18.8,
         "rev_qoq_str": "+18.8%",
         "rev_yoy_pct": 22.5,
@@ -4808,7 +4829,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 3734100000.0,
+        "rev_cr": 373.4,
         "rev_qoq_pct": 6.2,
         "rev_qoq_str": "+6.2%",
         "rev_yoy_pct": 17.5,
@@ -4887,7 +4908,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 2973600000.0,
+        "rev_cr": 297.4,
         "rev_qoq_pct": -9.1,
         "rev_qoq_str": "-9.1%",
         "rev_yoy_pct": 27.5,
@@ -4952,7 +4973,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 23700000000.0,
+        "rev_cr": 2370.0,
         "rev_qoq_pct": 6.3,
         "rev_qoq_str": "+6.3%",
         "rev_yoy_pct": 20.5,
@@ -5027,11 +5048,11 @@
       "url": "https://thewrap.in/india-data/company/ARFIN",
       "trigger_category": "order",
       "trigger_label": "Order Win / Book",
-      "outperformance_reason": "12M order wins at 81% of annual sales (largest order ₹3210000000 Cr)",
+      "outperformance_reason": "12M order wins at 81% of annual sales (largest order ₹321 Cr)",
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 2831800000.0,
+        "rev_cr": 283.2,
         "rev_qoq_pct": 33.1,
         "rev_qoq_str": "+33.1%",
         "rev_yoy_pct": 121.3,
@@ -5075,7 +5096,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 45993600000.0,
+        "rev_cr": 4599.4,
         "rev_qoq_pct": 11.7,
         "rev_qoq_str": "+11.7%",
         "rev_yoy_pct": 18.3,
@@ -5085,7 +5106,7 @@
         "ebitda_margin_qoq_str": "+0.6 pp",
         "ebitda_margin_yoy_pp": -0.3,
         "ebitda_margin_yoy_str": "-0.3 pp",
-        "eps": -6068737.48,
+        "eps": -0.61,
         "eps_qoq_pct": null,
         "eps_qoq_str": "--",
         "eps_yoy_pct": null,
@@ -5140,7 +5161,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 1363200000.0,
+        "rev_cr": 136.3,
         "rev_qoq_pct": 14.8,
         "rev_qoq_str": "+14.8%",
         "rev_yoy_pct": 33.6,
@@ -5184,7 +5205,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 2136000000.0,
+        "rev_cr": 213.6,
         "rev_qoq_pct": 13.7,
         "rev_qoq_str": "+13.7%",
         "rev_yoy_pct": -39.1,
@@ -5194,7 +5215,7 @@
         "ebitda_margin_qoq_str": "-1.5 pp",
         "ebitda_margin_yoy_pp": -1.8,
         "ebitda_margin_yoy_str": "-1.8 pp",
-        "eps": -477949.9,
+        "eps": -0.05,
         "eps_qoq_pct": null,
         "eps_qoq_str": "--",
         "eps_yoy_pct": null,
@@ -5263,7 +5284,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 1755600000.0,
+        "rev_cr": 175.6,
         "rev_qoq_pct": 5.3,
         "rev_qoq_str": "+5.3%",
         "rev_yoy_pct": 37.3,
@@ -5364,7 +5385,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 4195300000.0,
+        "rev_cr": 419.5,
         "rev_qoq_pct": 28.1,
         "rev_qoq_str": "+28.1%",
         "rev_yoy_pct": 59.7,
@@ -5374,7 +5395,7 @@
         "ebitda_margin_qoq_str": "-1.2 pp",
         "ebitda_margin_yoy_pp": 4.3,
         "ebitda_margin_yoy_str": "+4.3 pp",
-        "eps": 36926961.71,
+        "eps": 3.69,
         "eps_qoq_pct": 6.6,
         "eps_qoq_str": "+6.6%",
         "eps_yoy_pct": 434.8,
@@ -5384,7 +5405,7 @@
         {
           "date": "2026-11-14",
           "category": "Capacity Expansion or New Ventures",
-          "value_cr": "800.00",
+          "value_cr": "₹800 Cr",
           "headline": "1. Proposed speciality steel investment at Haldia 2. New Colour-Coating Line under development",
           "summary": "1. The company said its board approved a proposed ₹800 crore investment in speciality steel at its Haldia facility in August 2026. 2. Work on the new Colour-Coating Line (CCL II) is progressing and it is expected to strengthen the company’s value-added steel capacity upon commissioning."
         }
@@ -5440,11 +5461,11 @@
       "url": "https://thewrap.in/india-data/company/BLSE",
       "trigger_category": "earnings",
       "trigger_label": "Earnings / Growth",
-      "outperformance_reason": "Q2 FY27 Rev +57.3% YoY (₹4244400000.0 Cr), EPS +12.9% YoY, OPM 6.8% · 1. Acquisition of Atyati Technologies 2. Proposed sale of JLG lending business",
+      "outperformance_reason": "Q2 FY27 Rev +57.3% YoY (₹424 Cr), EPS +12.9% YoY, OPM 6.8% · 1. Acquisition of Atyati Technologies 2. Proposed sale of JLG lending business",
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 4244400000.0,
+        "rev_cr": 424.4,
         "rev_qoq_pct": 39.6,
         "rev_qoq_str": "+39.6%",
         "rev_yoy_pct": 57.3,
@@ -5502,7 +5523,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 1967000000.0,
+        "rev_cr": 196.7,
         "rev_qoq_pct": 24.3,
         "rev_qoq_str": "+24.3%",
         "rev_yoy_pct": 20.9,
@@ -5550,7 +5571,7 @@
         {
           "date": "2026-12-16",
           "category": "Capacity Expansion or New Ventures",
-          "value_cr": "0.02",
+          "value_cr": "₹0.02 Cr",
           "headline": "Battery materials facility in Dahej",
           "summary": "Sudeep Advanced Materials is developing a battery materials manufacturing facility with planned capacity of 2,00,000 MTPA; Phase 1 is under construction and production is expected by June 2027."
         },
@@ -6081,11 +6102,11 @@
       "url": "https://thewrap.in/india-data/company/RUBICON",
       "trigger_category": "earnings",
       "trigger_label": "Earnings / Growth",
-      "outperformance_reason": "Q2 FY27 Rev +39.9% YoY (₹5763800000.0 Cr), EPS +67.3% YoY, OPM 25.0% · USFDA inspection closure",
+      "outperformance_reason": "Q2 FY27 Rev +39.9% YoY (₹576 Cr), EPS +67.3% YoY, OPM 25.0% · USFDA inspection closure",
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 5763800000.0,
+        "rev_cr": 576.4,
         "rev_qoq_pct": 7.9,
         "rev_qoq_str": "+7.9%",
         "rev_yoy_pct": 39.9,
@@ -6489,7 +6510,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 2209600000.0,
+        "rev_cr": 221.0,
         "rev_qoq_pct": 77.5,
         "rev_qoq_str": "+77.5%",
         "rev_yoy_pct": 64.2,
@@ -6568,7 +6589,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 7053500000.0,
+        "rev_cr": 705.4,
         "rev_qoq_pct": -16.1,
         "rev_qoq_str": "-16.1%",
         "rev_yoy_pct": 2.5,
@@ -6619,7 +6640,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 1115700000.0,
+        "rev_cr": 111.6,
         "rev_qoq_pct": 40.6,
         "rev_qoq_str": "+40.6%",
         "rev_yoy_pct": 128.8,
@@ -6720,7 +6741,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 983300000.0,
+        "rev_cr": 98.3,
         "rev_qoq_pct": 7.1,
         "rev_qoq_str": "+7.1%",
         "rev_yoy_pct": 57.3,
@@ -6771,7 +6792,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 1296000000.0,
+        "rev_cr": 129.6,
         "rev_qoq_pct": 154.9,
         "rev_qoq_str": "+154.9%",
         "rev_yoy_pct": 231.8,
@@ -6791,7 +6812,7 @@
         {
           "date": "2026-12-25",
           "category": "Order Wins",
-          "value_cr": "0.05",
+          "value_cr": "₹0.05 Cr",
           "headline": "Tablet design and manufacturing agreement",
           "summary": "Panache Digilife entered into an agreement to design and manufacture 5 lakh tablets over three years for the Indian subsidiary of a Taiwan-based company."
         },
@@ -6805,7 +6826,7 @@
         {
           "date": "2026-11-02",
           "category": "Order Wins",
-          "value_cr": "51.43",
+          "value_cr": "₹51.43 Cr",
           "headline": "Work order for laptop supply",
           "summary": "Panache Digilife received a domestic work order to supply laptops with accessories worth Rs. 51.43 crore excluding GST, for execution in approximately 30 days."
         },
@@ -6836,7 +6857,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 8633700000.0,
+        "rev_cr": 863.4,
         "rev_qoq_pct": 21.8,
         "rev_qoq_str": "+21.8%",
         "rev_yoy_pct": 79.7,
@@ -6887,7 +6908,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 13041900000.0,
+        "rev_cr": 1304.2,
         "rev_qoq_pct": 13.9,
         "rev_qoq_str": "+13.9%",
         "rev_yoy_pct": 21.2,
@@ -7027,11 +7048,11 @@
       "url": "https://thewrap.in/india-data/company/RAYMOND",
       "trigger_category": "order",
       "trigger_label": "Order Win / Book",
-      "outperformance_reason": "12M order wins at 1% of annual sales (largest order ₹330000000 Cr)",
+      "outperformance_reason": "12M order wins at 1% of annual sales (largest order ₹33.0 Cr)",
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 6551600000.0,
+        "rev_cr": 655.2,
         "rev_qoq_pct": 8.2,
         "rev_qoq_str": "+8.2%",
         "rev_yoy_pct": 24.2,
@@ -7146,7 +7167,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 10319000000.0,
+        "rev_cr": 1031.9,
         "rev_qoq_pct": 49.6,
         "rev_qoq_str": "+49.6%",
         "rev_yoy_pct": 135.4,
@@ -7166,28 +7187,28 @@
         {
           "date": "2026-12-18",
           "category": "Order Wins",
-          "value_cr": "570.55",
+          "value_cr": "₹571 Cr",
           "headline": "Cable supply order from Cemindia Projects",
           "summary": "Diamond Power Infrastructure received a Letter of Award from Cemindia Projects for HT and LT cable supplies worth approximately Rs 570.55 crore including GST for data centre projects in Navi Mumbai."
         },
         {
           "date": "2026-12-02",
           "category": "Order Wins",
-          "value_cr": "2,314.38",
+          "value_cr": "₹2,314 Cr",
           "headline": "Supply MoU with Adani Energy Solutions",
           "summary": "Diamond Power Infrastructure signed an MoU to supply conductors and related electrical equipment for Adani Energy Solutions projects, with an approximate basic value of Rs 2,314.38 crore excluding GST."
         },
         {
           "date": "2026-11-25",
           "category": "Order Wins",
-          "value_cr": "488.18",
+          "value_cr": "₹488 Cr",
           "headline": "Two conductor purchase orders from Adani Energy Solutions",
           "summary": "Diamond Power Infrastructure received two purchase orders from Adani Energy Solutions for AL-59 conductors for the Bhadla–Fatehpur HVDC project, with an aggregate value of Rs. 488.18 crore including GST."
         },
         {
           "date": "2026-11-19",
           "category": "Order Wins",
-          "value_cr": "707.80",
+          "value_cr": "₹708 Cr",
           "headline": "Rs. 707.80 crore conductor supply order from Adani Energy Solutions",
           "summary": "Diamond Power Infrastructure received a purchase order from Adani Energy Solutions Limited worth Rs. 707.80 crore including GST to supply 9,059.33 km of AL-59 conductors for the ±800 kV HVDC Bhadla–Fatehpur project, with deliveries due by 31 December 2027."
         },
@@ -7305,7 +7326,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 7025400000.0,
+        "rev_cr": 702.5,
         "rev_qoq_pct": 32.0,
         "rev_qoq_str": "+32.0%",
         "rev_yoy_pct": 15.6,
@@ -7565,7 +7586,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 22063700000.0,
+        "rev_cr": 2206.4,
         "rev_qoq_pct": 8.9,
         "rev_qoq_str": "+8.9%",
         "rev_yoy_pct": 33.4,
@@ -7676,11 +7697,11 @@
       "url": "https://thewrap.in/india-data/company/SKYGOLD",
       "trigger_category": "earnings",
       "trigger_label": "Earnings / Growth",
-      "outperformance_reason": "Q2 FY27 Rev +61.0% YoY (₹23906600000.0 Cr), EPS +90.8% YoY, OPM 7.9% · 1. Growth strategy and FY30 ambitions 2. Potential acquisitions under evaluation 3. Land sale delayed",
+      "outperformance_reason": "Q2 FY27 Rev +61.0% YoY (₹2,391 Cr), EPS +90.8% YoY, OPM 7.9% · 1. Growth strategy and FY30 ambitions 2. Potential acquisitions under evaluation 3. Land sale delayed",
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 23906600000.0,
+        "rev_cr": 2390.7,
         "rev_qoq_pct": 18.8,
         "rev_qoq_str": "+18.8%",
         "rev_yoy_pct": 61.0,
@@ -7721,7 +7742,7 @@
         {
           "date": "2026-12-08",
           "category": "Fund Raising",
-          "value_cr": "1,701.00 (equity)",
+          "value_cr": "₹1,701 Cr (equity)",
           "headline": "QIP allotment completed",
           "summary": "Sky Gold and Diamonds allotted 2,01,06,382 equity shares to qualified institutional buyers through a QIP, raising ₹1701.00 crores."
         },
@@ -7735,7 +7756,7 @@
         {
           "date": "2026-11-18",
           "category": "Fund Raising",
-          "value_cr": "1,800.00 (equity)",
+          "value_cr": "₹1,800 Cr (equity)",
           "headline": "Approval for equity fund-raising",
           "summary": "Shareholders approved raising up to ₹1,800 crores through one or more public or private offerings, including a QIP of equity shares or other eligible securities."
         }
@@ -7903,7 +7924,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 4170700000.0,
+        "rev_cr": 417.1,
         "rev_qoq_pct": 11.4,
         "rev_qoq_str": "+11.4%",
         "rev_yoy_pct": null,
@@ -7937,7 +7958,7 @@
         {
           "date": "2026-11-06",
           "category": "Order Wins",
-          "value_cr": "3,915.64 (GBP 125M, US$104.9M, US$19.7M, US$102.23M)",
+          "value_cr": "₹3,916 Cr (GBP 125M, US$104.9M, US$19.7M, US$102.23M)",
           "headline": "1. Rolls-Royce long-term agreement 2. Ammunition export order 3. Artillery ammunition subsystems export order 4. Base Bleed Units export order 5. Indrajaal Ranger orders",
           "summary": "1. Bromford secured a further long-term agreement with Rolls-Royce valued at nearly GBP 125 million (approximately Rs. 1,600 Cr). 2. The company reported a USD 104.9 million (approximately Rs. 1,013 Cr) export order from a North American customer for 155 mm base bleed artillery shell bodies. 3. The company reported a USD 19.7 million (approximately Rs. 174 Cr) export order from a North American NATO customer for 155 mm artillery ammunition subsystems. 4. The company reported a USD 102.23 million (approximately Rs. 973.64 Cr) export order from a NATO customer for Base Bleed Units. 5. Sigma and Indrajaal Autonomous Defense Systems secured orders aggregating approximately Rs. 155 Cr from the Government of India for the Indrajaal Ranger anti-drone patrol vehicle."
         },
@@ -8126,7 +8147,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 928100000.0,
+        "rev_cr": 92.8,
         "rev_qoq_pct": 6.8,
         "rev_qoq_str": "+6.8%",
         "rev_yoy_pct": 46.0,
@@ -8601,7 +8622,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 25290000000.0,
+        "rev_cr": 2529.0,
         "rev_qoq_pct": 32.4,
         "rev_qoq_str": "+32.4%",
         "rev_yoy_pct": 144.6,
@@ -8621,21 +8642,21 @@
         {
           "date": "2026-12-24",
           "category": "Order Wins",
-          "value_cr": "~1,000.63 (~USD 108 million)",
+          "value_cr": "~₹1,001 Cr (~USD 108 million)",
           "headline": "Purchase orders for optical connectivity products",
           "summary": "A wholly owned subsidiary received multiple purchase orders from an international hyperscale partner, worth approximately USD 108 million, for deliveries through June 2027."
         },
         {
           "date": "2026-10-01",
           "category": "Order Wins",
-          "value_cr": "11,518",
+          "value_cr": "₹11,518 Cr",
           "headline": "Long-term optical connectivity supply agreement (~USD 1.2B)",
           "summary": "Wholly owned subsidiary received international long-term optical connectivity supply agreement (~USD 1.2B through Dec 2030)."
         },
         {
           "date": "2026-09-06",
           "category": "Capacity Expansion",
-          "value_cr": "3,000",
+          "value_cr": "₹3,000 Cr",
           "headline": "₹3,000 Cr manufacturing capacity expansion + AI data-centre fiber",
           "summary": "Expanding manufacturing capacity at ₹3,000 Cr cost and foraying into fiber trunk assemblies for AI data centers."
         }
@@ -8659,7 +8680,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 3133700000.0,
+        "rev_cr": 313.4,
         "rev_qoq_pct": 9.7,
         "rev_qoq_str": "+9.7%",
         "rev_yoy_pct": 28.2,
@@ -8746,7 +8767,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 13196500000.0,
+        "rev_cr": 1319.7,
         "rev_qoq_pct": 13.3,
         "rev_qoq_str": "+13.3%",
         "rev_yoy_pct": 85.3,
@@ -8766,7 +8787,7 @@
         {
           "date": "2026-12-03",
           "category": "Order Wins",
-          "value_cr": "1,850.00",
+          "value_cr": "₹1,850 Cr",
           "headline": "Three-year magnet winding wires supply contract",
           "summary": "KSH International secured a three-year contract with Virginia Transformer Corporation to supply specialized magnet winding wires for its US and Mexico operations, valued at approximately Rs. 1,850 Crores, subject to changes in copper prices and foreign exchange rates."
         },
@@ -8854,7 +8875,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 46437200000.0,
+        "rev_cr": 4643.7,
         "rev_qoq_pct": 13.8,
         "rev_qoq_str": "+13.8%",
         "rev_yoy_pct": 6.2,
@@ -8881,14 +8902,14 @@
         {
           "date": "2026-12-17",
           "category": "Order Wins",
-          "value_cr": "2,200.00",
+          "value_cr": "₹2,200 Cr",
           "headline": "US line-pipe supply order",
           "summary": "Welspun Tubular LLC, Welspun Corp’s US subsidiary, secured an order worth approximately ₹2,200 crore to supply line pipes in the USA, to be executed during FY30."
         },
         {
           "date": "2026-12-17",
           "category": "Order Wins, Business Updates",
-          "value_cr": "2,200.00",
+          "value_cr": "₹2,200 Cr",
           "headline": "1. US line-pipe supply order 2. Record global order book",
           "summary": "1. Welspun Tubular LLC, Welspun Corp’s US subsidiary, secured an order worth approximately ₹2,200 crore to supply line pipes in the USA, to be executed during FY30. 2. Welspun Corp said its global order book reached a record approximately USD 5.4 billion (~₹50,000 crore)."
         },
@@ -8933,7 +8954,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 5291200000.0,
+        "rev_cr": 529.1,
         "rev_qoq_pct": 13.6,
         "rev_qoq_str": "+13.6%",
         "rev_yoy_pct": 43.0,
@@ -9048,7 +9069,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 1878600000.0,
+        "rev_cr": 187.9,
         "rev_qoq_pct": 21.4,
         "rev_qoq_str": "+21.4%",
         "rev_yoy_pct": 122.5,
@@ -9567,7 +9588,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 16726500000.0,
+        "rev_cr": 1672.7,
         "rev_qoq_pct": 38.6,
         "rev_qoq_str": "+38.6%",
         "rev_yoy_pct": 57.5,
@@ -9587,7 +9608,7 @@
         {
           "date": "2026-11-04",
           "category": "Capacity Expansion or New Ventures",
-          "value_cr": "95.00",
+          "value_cr": "₹95 Cr",
           "headline": "1. Planned spinning capacity expansion 2. Effluent treatment plant capex",
           "summary": "1. The company outlined FY27 capex of Rs. 85 crores for a brownfield spinning expansion adding 24,000 spindles and modernization, expected to be completed within 12 to 18 months. 2. The presentation included planned FY27 capex of Rs. 95 crores for an effluent treatment plant at the Bhilad Unit."
         }
@@ -9863,7 +9884,7 @@
       "financials": {
         "quarter": "Q2 FY27",
         "is_lender": false,
-        "rev_cr": 1011400000.0,
+        "rev_cr": 101.1,
         "rev_qoq_pct": 24.5,
         "rev_qoq_str": "+24.5%",
         "rev_yoy_pct": 36.6,
@@ -9963,11 +9984,47 @@
         {
           "date": "2026-12-14",
           "category": "Capacity Expansion or New Ventures",
-          "value_cr": "100.00",
+          "value_cr": "₹100 Cr",
           "headline": "Proposed Panvel mixed-use development",
           "summary": "The company is progressing with plans to develop a proposed residential and retail project at Koproli, Panvel, with an estimated GDV of approximately ₹100 crore."
         }
       ]
+    },
+    "DIXON": {
+      "ticker": "DIXON",
+      "company": "Dixon Technologies (India) Limited",
+      "industry": "Contract Manufacturing - Electronics",
+      "mcap_cr": 71607.6,
+      "pe": 46.18,
+      "rs": 37,
+      "stage": "S1",
+      "ret_1y": "-3.1%",
+      "sales_growth": "+46.7%",
+      "profit_growth": "-48.7%",
+      "url": "https://thewrap.in/india-data/company/DIXON",
+      "trigger_category": "capacity",
+      "trigger_label": "Capacity Expansion",
+      "outperformance_reason": "EMS mobile & IT hardware scale-up · Latest Qtr Sales +46.7% YoY",
+      "financials": {
+        "quarter": "Q2 FY27",
+        "is_lender": false,
+        "rev_cr": 11534.0,
+        "rev_qoq_pct": 12.1,
+        "rev_qoq_str": "+12.1%",
+        "rev_yoy_pct": 46.7,
+        "rev_yoy_str": "+46.7%",
+        "ebitda_margin_pct": 3.9,
+        "ebitda_margin_qoq_pp": 0.1,
+        "ebitda_margin_qoq_str": "+0.1 pp",
+        "ebitda_margin_yoy_pp": -0.2,
+        "ebitda_margin_yoy_str": "-0.2 pp",
+        "eps": 34.2,
+        "eps_qoq_pct": 8.4,
+        "eps_qoq_str": "+8.4%",
+        "eps_yoy_pct": -48.7,
+        "eps_yoy_str": "-48.7%"
+      },
+      "filings": []
     }
   }
 }

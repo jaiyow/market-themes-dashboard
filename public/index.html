@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261231a" />
+  <link rel="stylesheet" href="./styles.css?v=20261231b" />
 </head>
 <body>
   <div class="sidebar-backdrop hidden" id="sidebar-backdrop"></div>
@@ -43,8 +43,21 @@
         <div id="sb-india-tools" class="sb-region-block hidden">
           <div class="sb-section-hdr">
             <span>INDIA TOOLS</span>
-            <span class="sb-section-total">2</span>
+            <span class="sb-section-total">3</span>
           </div>
+
+          <button type="button" class="sb-nav-item" id="btn-market-india-summary" data-market="india-summary">
+            <span class="sb-nav-left">
+              <svg class="sb-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+              <span>Market Summary</span>
+            </span>
+            <span class="sb-subtag">PRE-OPEN</span>
+          </button>
 
           <button type="button" class="sb-nav-item" id="btn-market-india" data-market="india">
             <span class="sb-nav-left">
@@ -71,8 +84,21 @@
         <div id="sb-us-tools" class="sb-region-block">
           <div class="sb-section-hdr">
             <span>US TOOLS</span>
-            <span class="sb-section-total">2</span>
+            <span class="sb-section-total">3</span>
           </div>
+
+          <button type="button" class="sb-nav-item" id="btn-market-us-summary" data-market="us-summary">
+            <span class="sb-nav-left">
+              <svg class="sb-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+              <span>Market Summary</span>
+            </span>
+            <span class="sb-subtag">PRE-OPEN</span>
+          </button>
 
           <button type="button" class="sb-nav-item active" id="btn-market-us" data-market="us">
             <span class="sb-nav-left">
@@ -186,6 +212,11 @@
             </div>
           </div>
         </header>
+
+        <!-- 5-Minute Pre-Open Market Summary View (India & US Separately) -->
+        <section id="market-summary-view" class="msum-shell hidden" aria-label="5-Minute Pre-Open Market Summary">
+          <div class="wl-empty">Loading 5-Minute Pre-Open Market Summary...</div>
+        </section>
 
         <!-- Themes Dashboard Container -->
         <div id="themes-dashboard-view" class="themes-view">
@@ -568,6 +599,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261231a" defer></script>
+  <script src="./app.js?v=20261231b" defer></script>
 </body>
 </html>

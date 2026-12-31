@@ -2,7 +2,8 @@ name: India Twice-Daily Market Themes Update (NSE MCP)
 
 on:
   schedule:
-    # Off-quarter-hour UTC minutes avoid GitHub Actions cron queue drops:
+    # 0) Daily Pre-Open 5-Min India Market Summary Refresh: 07:30 AM Asia/Dubai (03:30 UTC / 09:00 IST, Mon-Fri)
+    - cron: "30 3 * * 1-5"
     # 1) Morning: ~38 min after NSE open (09:53 IST = 04:23 UTC, Mon-Fri)
     - cron: "23 4 * * 1-5"
     # 2) Mid-Session: (12:47 IST = 07:17 UTC, Mon-Fri)
@@ -52,6 +53,8 @@ jobs:
             echo "tag=Live Refresh" >> "$GITHUB_OUTPUT"
           elif [ "$DOW_UTC" = "7" ]; then
             echo "tag=Sunday RS Refresh" >> "$GITHUB_OUTPUT"
+          elif [ "$HOUR_UTC" -lt 4 ]; then
+            echo "tag=Pre-Open 07:30 Dubai (09:00 IST)" >> "$GITHUB_OUTPUT"
           elif [ "$HOUR_UTC" -lt 6 ]; then
             echo "tag=Morning 09:53 IST" >> "$GITHUB_OUTPUT"
           elif [ "$HOUR_UTC" -lt 9 ]; then
@@ -67,6 +70,9 @@ jobs:
 
       - name: Refresh India Watchlists (Fundamental, Technical, HVE/HV52W 6D & Relative Strength vs Nifty 500)
         run: python pipeline/build_india_watchlist.py
+
+      - name: Refresh India 5-Minute Pre-Open Market Summary (4-Quadrant Breadth + Top 3 Sub-Themes + Watchlists)
+        run: python pipeline/build_market_summary.py --markets india
 
       - name: Validate India JSON datasets
         run: |
@@ -93,13 +99,17 @@ jobs:
                   seen.add(it['ticker'])
                   assert it['alpha_vs_nifty500_pct'] > 5.0, f\"{it['ticker']} alpha <= 5%\"
           print(f\"INDIA WATCHLIST OK: Fund={w['meta']['fundamental_count']} | Tech={w['meta']['technical_count']} | HVE/HV52W(6D)={w['meta']['hve_count']} | RS={len(seen)}\")
+          with open('public/data/market_summary.json', encoding='utf-8') as f:
+              ms = json.load(f)
+          assert 'india' in ms and len(ms['india']['breadth']['quadrants']) == 4, 'India Market Summary missing 4 quadrants'
+          print(f\"INDIA SUMMARY OK: {ms['india']['breadth']['risk_stance']} | Top Subthemes={len(ms['india']['top_subthemes_by_horizon']['1m'])}\")
           "
 
       - name: Commit updated India datasets if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/india.json public/data/india_watchlist.json
+          git add public/data/india.json public/data/india_watchlist.json public/data/market_summary.json
           if git diff --staged --quiet; then
             echo "No India dataset changes to commit."
           else

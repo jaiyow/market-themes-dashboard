@@ -77,6 +77,33 @@ NSE_ANN_HEADERS = {
 }
 
 
+def _normalize_filing_value_label(val_raw: Any) -> Optional[str]:
+    if val_raw is None:
+        return None
+    s = str(val_raw).strip()
+    if not s or s in ("—", "-", "None", "null"):
+        return None
+    if re.match(r"^(upto\s+)?(USD|EUR|GBP|\$|€)", s, flags=re.I):
+        return s
+    m_dual = re.match(r"^(~?)\s*₹?\s*([\d,]+(?:\.\d+)?)\s*(?:Cr|cr)?\s*\((.+)\)$", s)
+    if m_dual:
+        tilde, num_s, extra = m_dual.groups()
+        num_f = float(num_s.replace(",", ""))
+        if num_f >= 1e7:
+            num_f /= 1e7
+        cr_fmt = f"{num_f:,.0f}" if num_f >= 100 else f"{num_f:,.1f}"
+        return f"{tilde}₹{cr_fmt} Cr ({extra})"
+    m_num = re.match(r"^(~?)\s*₹?\s*([\d,]+(?:\.\d+)?)\s*(?:Cr|cr)?$", s)
+    if m_num:
+        tilde, num_s = m_num.groups()
+        num_f = float(num_s.replace(",", ""))
+        if num_f >= 1e7:
+            num_f /= 1e7
+        cr_fmt = f"{num_f:,.0f}" if (num_f >= 100 or num_f.is_integer()) else f"{num_f:,.2f}".rstrip("0").rstrip(".")
+        return f"{tilde}₹{cr_fmt} Cr"
+    return s
+
+
 def compute_filing_impact(category: str, value_str: str, filing_date: str, mcap_cr: float, now_date: datetime) -> int:
     cat_l = (category or "").lower()
     base = 55
@@ -644,7 +671,7 @@ def build_india_watchlist() -> Dict[str, Any]:
                 continue
 
             nse_anns = nse_anns_map.get(sym, [])
-            if rs_section_meta is not None:
+            if rs_section_meta is not None or not entry.get("mcap_cr"):
                 _fallback_enrich_from_yfinance(sym, entry, nse_anns)
 
             mcap = float(entry.get("mcap_cr") or 0.0)
@@ -666,15 +693,16 @@ def build_india_watchlist() -> Dict[str, Any]:
 
             filings_enriched = []
             for f in raw_filings[:5]:
+                norm_val = _normalize_filing_value_label(f.get("value_cr"))
                 impact = compute_filing_impact(
                     f.get("category", ""),
-                    f.get("value_cr") or "",
+                    norm_val or "",
                     f.get("date", ""),
                     mcap,
                     now_naive,
                 )
                 filing_url = f.get("url") or _match_nse_pdf_url(f, nse_anns, nse_quote_url)
-                filings_enriched.append({**f, "impact": impact, "url": filing_url})
+                filings_enriched.append({**f, "value_cr": norm_val, "impact": impact, "url": filing_url})
 
             top_filing = filings_enriched[0] if filings_enriched else None
             tv_sym = "NSE:" + sym.replace("&", "_").replace("-", "_")
@@ -742,6 +770,17 @@ def build_india_watchlist() -> Dict[str, Any]:
                     if rm["qual_ytd"]:
                         also_qualified.append("200D > Nifty 500 +5%")
 
+                fin_clean = dict(entry.get("financials") or {})
+                if fin_clean.get("rev_cr") is not None and float(fin_clean["rev_cr"]) > 500000:
+                    fin_clean["rev_cr"] = round(float(fin_clean["rev_cr"]) / 1e7, 1)
+                if fin_clean.get("eps") is not None and abs(float(fin_clean["eps"])) > 5000:
+                    fin_clean["eps"] = round(float(fin_clean["eps"]) / 1e7, 2)
+                reason_clean = re.sub(
+                    r"₹\s*([\d,]{7,}(?:\.\d+)?)\s*Cr",
+                    lambda m: f"₹{(float(m.group(1).replace(',', '')) / 1e7):,.0f} Cr",
+                    str(entry.get("outperformance_reason") or ""),
+                )
+
                 rec_out.update(
                     {
                         "rs_rank_in_section": rank_idx,
@@ -763,8 +802,8 @@ def build_india_watchlist() -> Dict[str, Any]:
                         "also_qualified_tags": also_qualified,
                         "trigger_category": entry.get("trigger_category") or "earnings",
                         "trigger_label": entry.get("trigger_label") or "Earnings / Growth",
-                        "outperformance_reason": entry.get("outperformance_reason") or "",
-                        "financials": entry.get("financials") or {},
+                        "outperformance_reason": reason_clean,
+                        "financials": fin_clean,
                     }
                 )
             out.append(rec_out)
